@@ -252,23 +252,26 @@ form .intro{color:var(--muted);margin-bottom:24px}
 .sugg button{border:1px solid var(--line-d);background:rgba(255,255,255,.04);color:var(--text);font:inherit;font-size:.86rem;padding:.45rem .8rem;border-radius:999px;cursor:pointer;min-height:36px}
 .sugg button:hover,.sugg button:focus-visible{border-color:var(--gold);color:var(--gold-2)}
 .sugg button b{color:var(--gold-2);font-weight:700}
-.locbtn{background:none;border:0;color:var(--gold-2);font:inherit;font-size:.78rem;font-weight:700;letter-spacing:0;text-transform:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-.locbtn svg{width:14px;height:14px}
-.mapbox{margin-top:10px;border:1px solid var(--line,rgba(255,255,255,.18));border-radius:12px;padding:10px}
-.maprow{display:flex;gap:8px}.maprow input{flex:1;min-width:0}.maprow .btn{padding:.5rem 1rem}
-.mapres button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.1);color:inherit;font:inherit;font-size:.88rem;padding:9px 4px;cursor:pointer}
-.mapbox iframe{width:100%;height:240px;border:0;border-radius:8px;margin-top:8px;background:#222}
-.mapbox a{display:inline-block;margin-top:8px;font-size:.82rem;color:var(--gold-2)}
-.mapbox [hidden]{display:none}
-.found{border:1px solid var(--gold);border-radius:10px;padding:12px;background:rgba(214,176,114,.08)}
-.found b{display:block;color:var(--gold-2);margin-bottom:8px}
-.found-row{display:flex;align-items:center;gap:10px}
-.field .found-row input{width:7.5em;flex:none;border-color:var(--gold)}
-.found-row span{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.found-row small{display:block;font-weight:400;color:var(--muted)}
-.found p{font-size:.85rem;margin-top:8px}
-.found-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.found-btns .btn{flex:1 1 150px;padding:.6rem 1rem}
+.addr{position:relative}
+.field .addr input{padding-right:8.4rem}
+.locbtn{z-index:2;position:absolute;right:6px;top:6px;height:40px;padding:0 .7rem;border-radius:9px;border:1px solid var(--line-d);background:rgba(214,176,114,.12);color:var(--gold-2);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.locbtn svg{width:15px;height:15px}
+.locbtn[hidden]{display:none}
+.field .addr input:not(:placeholder-shown){padding-right:3.6rem}
+.addr input:not(:placeholder-shown)+.locbtn{width:40px;justify-content:center;padding:0}
+.addr input:not(:placeholder-shown)+.locbtn span{display:none}
+.addrlist{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--night);border:1px solid var(--gold);border-radius:12px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.addrlist[hidden]{display:none}
+.addrlist button{display:block;width:100%;min-height:50px;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.1);color:var(--text);font:inherit;font-size:.95rem;line-height:1.3;padding:8px 14px;cursor:pointer}
+.addrlist button small{display:block;color:var(--muted);font-size:.8rem}
+.addrlist button:hover,.addrlist button[aria-selected=true]{background:rgba(214,176,114,.14)}
+.addrlist p{font-size:.7rem;color:var(--muted);padding:4px 14px}
+.linkbtn{background:none;border:0;padding:.35rem .2rem;color:var(--gold-2);font:inherit;font-size:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.mapbox{margin-top:8px}
+.mapbox[hidden]{display:none}
+.mapbox iframe{display:block;width:100%;height:170px;border:0;border-radius:12px;background:#222}
+.mapbox a{display:inline-block;margin-top:6px;font-size:.82rem;color:var(--gold-2)}
+.saved{font-size:.85rem;color:#8fd6a5;margin:-14px 0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chips label{cursor:pointer;position:relative}
 .chips input{position:absolute;opacity:0;pointer-events:none}
@@ -286,8 +289,9 @@ form .intro{color:var(--muted);margin-bottom:24px}
 .thumbs div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--night)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .thumbs button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(8,18,29,.85);color:#fff;cursor:pointer;font-size:.9rem;line-height:1}
-.send{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:8px}
+.send{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .send .btn{width:100%}
+#sendMain{grid-column:1/-1}
 .fine{margin-top:14px;font-size:.82rem;color:var(--muted);text-align:center}
 .invalid{border-color:#e07a6a!important}
 #photoHint{margin-top:8px}
@@ -340,6 +344,9 @@ footer{background:#050b12;border-top:1px solid var(--line-d);padding:70px 0 40px
 .mbar a.g{flex:1.3;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--night)}
 .mbar a.c{flex:.7;color:var(--muted)}
 @media(max-width:860px){.mbar{display:flex}}
+/* out of the way while they type, so it never covers a box or a suggestion */
+.mbar{transition:visibility 0s .4s}   /* come back late, so it never lands under a finger mid-tap */
+body:has(#qf input:not([type=checkbox],[type=radio],[type=file]):focus) .mbar,body:has(#qf textarea:focus) .mbar{visibility:hidden;transition:none}
 
 /* Phone preview (only shown inside the Claude viewer, never on the live site) */
 .pv-toggle{position:fixed;right:16px;bottom:16px;z-index:100;display:none;align-items:center;gap:8px;padding:.7rem 1.1rem;border-radius:999px;border:1px solid var(--gold);background:var(--night);color:var(--gold-2);font:700 .88rem var(--sans);cursor:pointer;box-shadow:0 20px 40px -20px #000}
@@ -625,7 +632,7 @@ section{padding:64px 0}
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="kicker">06 · Contact</span><h2 class="h2">Reach us <em>any time.</em></h2></div>
-      <p>Text, email or send the form whenever it suits you: day, night or weekend. Choose “Send both” and it reaches us by text and email.</p>
+      <p>Text, email or send the form whenever it suits you: day, night or weekend. Choose “Send both ways” and it reaches us by text and email.</p>
     </div>
     <div class="anytime rv"><span><b>Mornings</b></span><span><b>Evenings</b></span><span><b>Weekends</b></span><span>Send it whenever it's convenient for you</span></div>
     <div class="contact-grid">
@@ -639,11 +646,12 @@ section{padding:64px 0}
 
       <form id="qf" class="rv" novalidate autocomplete="on">
         <h3>Quote request</h3>
-        <p class="intro">Takes about a minute. Your phone can fill most of it in.</p>
+        <p class="intro">Only your name and phone are needed. Tap a box and your phone can fill it in.</p>
+        <p class="saved" id="saved" hidden>Filled in from last time, saved only on this device. <button type="button" class="linkbtn" id="clearSaved">Clear</button></p>
 
         <div class="row">
           <div class="field"><label class="lbl" for="name">Name</label><input id="name" name="name" required autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="First and last name"></div>
-          <div class="field"><label class="lbl" for="phone">Phone</label><input id="phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel-national" enterkeyhint="next" placeholder="(269) 555-0123"></div>
+          <div class="field"><label class="lbl" for="phone">Phone</label><input id="phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" enterkeyhint="next" placeholder="(269) 555-0123"></div>
         </div>
 
         <div class="field">
@@ -653,24 +661,17 @@ section{padding:64px 0}
         </div>
 
         <div class="field">
-          <label class="lbl" for="street">Street address <button type="button" class="locbtn" id="locBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Use my location</button></label>
-          <input id="street" name="street" autocomplete="address-line1" enterkeyhint="next" placeholder="123 Main St">
+          <label class="lbl" for="street">Address</label>
+          <div class="addr">
+            <input id="street" name="street" autocomplete="address-line1" enterkeyhint="next" placeholder="Street address" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="addrList">
+            <button type="button" class="locbtn" id="locBtn" aria-label="Fill in my address from my location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg><span>Locate me</span></button>
+            <div class="addrlist" id="addrList" role="listbox" aria-label="Address suggestions" hidden></div>
+          </div>
           <div class="hint" id="streetHint" aria-live="polite"></div>
-        <button type="button" class="locbtn" id="mapBtn" aria-expanded="false" aria-controls="mapBox" style="margin-top:8px">Find my address on a map</button>
-        <div class="mapbox" id="mapBox" hidden>
-          <div id="mapSearchBox">
-            <div class="maprow"><input id="mapQ" type="search" placeholder="Search your address" autocomplete="off" enterkeyhint="search"><button type="button" class="btn btn-line" id="mapGo">Search</button></div>
-            <div class="mapres" id="mapRes" aria-live="polite"></div>
+          <div class="mapbox" id="mapBox" hidden>
+            <iframe id="mapFrame" title="Google map of the address" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
+            <a id="mapOpen" href="https://www.google.com/maps" target="_blank" rel="noopener">Open in Google Maps</a>
           </div>
-          <div class="found" id="found" hidden>
-            <b>Not added yet. Is this your address?</b>
-            <div class="found-row"><input id="fNum" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="House no." aria-label="House number"><span id="fRoad"></span></div>
-            <p id="fNote" aria-live="polite"></p>
-          </div>
-          <iframe id="mapFrame" title="Google map of the address" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
-          <div class="found-btns" id="foundBtns" hidden><button type="button" class="btn btn-gold" id="fYes">Use this address</button><button type="button" class="btn btn-line" id="fNo">No, I'll type it</button></div>
-          <a id="mapOpen" href="https://www.google.com/maps" target="_blank" rel="noopener">Open in Google Maps</a>
-        </div>
         </div>
         <div class="row3">
           <div class="field"><label class="lbl" for="town">Town</label><input id="town" name="town" list="townList" autocomplete="address-level2" autocapitalize="words" enterkeyhint="next" placeholder="Marshall"></div>
@@ -717,11 +718,11 @@ section{padding:64px 0}
         <div class="field"><label class="lbl" for="msg">Details <span class="opt">optional</span></label><textarea id="msg" name="message" placeholder="Approximate number of windows, anything we should know…"></textarea></div>
 
         <div class="send" id="sendBtns">
-          <button type="submit" class="btn btn-gold" data-via="both"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Send both (text + email)</button>
-          <button type="submit" class="btn btn-line" data-via="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Send as a text</button>
-          <button type="submit" class="btn btn-line" data-via="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send as email</button>
+          <button type="submit" class="btn btn-gold" data-via="auto" id="sendMain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Send my request</button>
+          <button type="submit" class="btn btn-line" data-via="email" id="sendAlt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email instead</span></button>
+          <button type="submit" class="btn btn-line" data-via="both">Send both ways</button>
         </div>
-        <p class="fine" id="fine">Your request opens in your messages or email app, filled in. Tap send there, and “Send both” does the text and the email.</p>
+        <p class="fine" id="fine">Your messages or email app opens with everything filled in. Tap send there.</p>
       </form>
     </div>
   </div>
@@ -979,19 +980,27 @@ zip.addEventListener('input', () => { zip.value = zip.value.replace(/\D/g,'').sl
 town.addEventListener('input', () => { const t = byName(town.value); if (t && !zip.value) zip.value = t[1]; areaHint(); });
 town.addEventListener('change', areaHint);
 
-// Address helpers. A lookup is only a guess: nothing goes into the street box until the customer picks it,
-// and whatever they typed themselves is kept. Pins are Google Maps; the free lookup is OpenStreetMap (Nominatim).
+// One address field: type-ahead suggestions (Photon), "Locate me" (the phone's GPS + OpenStreetMap) and a Google pin.
+// A located house number is only a guess: it says so and is one tap to change. Whatever they typed is kept.
 const locBtn = $('#locBtn'), streetEl = $('#street'), streetHint = $('#streetHint');
-const mapBox = $('#mapBox'), mapFrame = $('#mapFrame'), mapRes = $('#mapRes'), mapQ = $('#mapQ'), mapBtn = $('#mapBtn');
-const found = $('#found'), fNum = $('#fNum'), fNote = $('#fNote'), fYes = $('#fYes');
+const mapBox = $('#mapBox'), mapFrame = $('#mapFrame'), list = $('#addrList');
 if (!('geolocation' in navigator)) locBtn.hidden = true;
 const setLoc = t => { locBtn.lastChild.textContent = t; };
-const say = (t, cls) => { streetHint.textContent = t; streetHint.className = cls ? 'hint ' + cls : 'hint'; };
+const say = (t, cls, btn, act) => {
+  streetHint.textContent = t; streetHint.className = cls ? 'hint ' + cls : 'hint';
+  if (btn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'linkbtn'; b.textContent = btn; b.onclick = act; streetHint.append(' ', b); }
+};
 const auto = new Set();   // town/ZIP filled by a lookup: safe to replace until the customer types in them
 [town, zip].forEach(el => el.addEventListener('input', () => auto.delete(el)));
 const offer = (el, v) => { if (v && (!el.value.trim() || auto.has(el))) { el.value = v; auto.add(el); } };
 const fillPlace = s => { offer(town, s.town); offer(zip, s.zip); areaHint(); };
-const parts = a => ({ road: a.road || a.pedestrian || '', town: a.city || a.town || a.village || a.hamlet || '', zip: (String(a.postcode || '').match(/^\d{5}/) || [''])[0] });
+// The street is being replaced, so town and ZIP have to match it
+const setPlace = s => {
+  if (!s.town && !s.zip) return;
+  town.value = s.town; zip.value = s.zip || (byName(s.town) || [])[1] || ''; auto.add(town); auto.add(zip); areaHint();
+};
+const zip5 = v => (String(v || '').match(/^\d{5}/) || [''])[0];
+const parts = a => ({ road: a.road || a.pedestrian || '', town: a.city || a.town || a.village || a.hamlet || '', zip: zip5(a.postcode) });
 const nearest = (la, lo) => {
   const rad = x => x * Math.PI / 180;
   const dist = t => { const dLa = rad(t[2]-la), dLo = rad(t[3]-lo); const a = Math.sin(dLa/2)**2 + Math.cos(rad(la))*Math.cos(rad(t[2]))*Math.sin(dLo/2)**2; return 3959*2*Math.asin(Math.sqrt(a)); };
@@ -1000,43 +1009,81 @@ const nearest = (la, lo) => {
 const nom = async (path) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 8000);
   try { const r = await fetch('https://nominatim.openstreetmap.org/' + path, {signal:c.signal, headers:{'Accept':'application/json'}}); if (!r.ok) throw 0; return await r.json(); } finally { clearTimeout(t); } };
 
-function showMap(q, z = 17) {
-  mapBox.hidden = false; mapBtn.setAttribute('aria-expanded','true');
+function showMap(q, z = 19) {
+  mapBox.hidden = false;
   mapFrame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(q) + '&t=h&z=' + z + '&output=embed';
   $('#mapOpen').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 }
-function closeMap() { mapBox.hidden = true; mapBtn.setAttribute('aria-expanded','false'); }
 const typedAddr = () => [streetEl.value.trim(), town.value.trim(), 'MI', zip.value.trim()].filter(Boolean).join(', ');
-const mode = confirming => { found.hidden = $('#foundBtns').hidden = !confirming; $('#mapSearchBox').hidden = confirming; };
 
-/* The "is this your address?" box: the house number is editable and the pin follows it */
-let spot = null, pinTimer;
-const spotAddr = n => [[n, spot.road].filter(Boolean).join(' '), spot.town, 'MI', spot.zip].filter(Boolean).join(', ');
-function confirmSpot(s, num) {
-  spot = s; mode(true); fNum.value = num;
-  $('#fRoad').innerHTML = `${esc(s.road)}<small>${esc([s.town, s.zip].filter(Boolean).join(' '))}</small>`;
-  fNote.textContent = (num ? 'This is a guess and can be several houses off. Check the house number.' : 'Type your house number. Check the street too.')
-    + (/\d/.test(streetEl.value) ? ` What you typed (${streetEl.value.trim()}) stays unless you tap “Use this address”.` : '');
-  if (num) showMap(spotAddr(num), 19); else showMap(s.ll || spotAddr(''), s.ll ? 18 : 17);
+let placed = '';     // the street we last wrote ourselves
+let guessed = '';    // the street whose house number came from the phone's location, until it's changed
+function takeAddress(s, num, located) {
+  streetEl.value = placed = num ? `${num} ${s.road}` : ' ' + s.road; streetEl.classList.remove('invalid');
+  guessed = located && num ? placed : '';
+  setPlace(s); closeList(); save();
+  if (num) showMap(typedAddr()); else showMap(s.ll || typedAddr(), 17);
+  if (!num) { say('Type your house number.', 'warn'); streetEl.focus(); streetEl.setSelectionRange(0, 0); }
+  else if (located) say('Number guessed from your location.', 'warn', 'Change it', () => { streetEl.focus(); streetEl.setSelectionRange(0, num.length); });
+  else say('✓ Address filled in', 'ok');
 }
-fNum.addEventListener('input', () => { clearTimeout(pinTimer); pinTimer = setTimeout(() => { if (!found.hidden && /\d/.test(fNum.value)) showMap(spotAddr(fNum.value.trim()), 19); }, 800); });
-fNum.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fYes.click(); } });
-fYes.addEventListener('click', () => {
-  const n = fNum.value.trim();
-  if (!/\d/.test(n)) { fNote.textContent = 'Type your house number first.'; fNum.focus(); return; }
-  clearTimeout(pinTimer); streetEl.value = `${n} ${spot.road}`; streetEl.classList.remove('invalid');
-  fillPlace(spot); closeMap(); mode(false); say(`Added: ${streetEl.value}`, 'ok'); save();
+
+/* Suggestions while they type */
+let rows = [], at = -1, timer, asking;
+function closeList() { clearTimeout(timer); if (asking) asking.abort(); list.hidden = true; list.innerHTML = ''; rows = []; at = -1; streetEl.setAttribute('aria-expanded', 'false'); }
+async function suggest(q) {
+  const num = (q.match(/^(\d+[A-Za-z]?)\s+/) || [])[1] || '';
+  asking = new AbortController();
+  let hits = [];
+  try {
+    const r = await fetch('https://photon.komoot.io/api/?limit=10&lang=en&lat=42.2723&lon=-84.9633&bbox=-90.5,41.6,-82.1,47.6&q=' + encodeURIComponent(q.slice(num.length).trim()), {signal:asking.signal});
+    hits = (await r.json()).features || [];
+  } catch { return; }   // no suggestions: the box still works as a plain address box
+  if (document.activeElement !== streetEl || streetEl.value.trim() !== q) return;
+  const seen = new Set(); list.innerHTML = ''; rows = []; at = -1;
+  for (const f of hits) {
+    const p = f.properties || {};
+    const road = p.street || (p.osm_key === 'highway' ? p.name : '');
+    if (p.state !== 'Michigan' || !road) continue;
+    const s = {road, town: p.city || p.town || p.village || p.locality || '', zip: zip5(p.postcode), ll: f.geometry.coordinates[1] + ',' + f.geometry.coordinates[0]};
+    const n = num || p.housenumber || '', top = [n, road].filter(Boolean).join(' '), low = [s.town, s.zip].filter(Boolean).join(' ');
+    if (seen.has(top + low)) continue; seen.add(top + low);
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'option'); b.tabIndex = -1;
+    b.innerHTML = `${esc(top)}<small>${esc(low || 'Michigan')}</small>`;
+    b.onpointerdown = e => e.preventDefault();   // keep the keyboard up and the list open until the tap lands
+    b.onclick = () => { takeAddress(s, n, false); if (n) streetEl.blur(); };
+    list.appendChild(b); rows.push(b);
+    if (rows.length === 4) break;
+  }
+  if (!rows.length) return;
+  list.insertAdjacentHTML('beforeend', '<p>Suggestions © OpenStreetMap contributors</p>');
+  list.hidden = false; streetEl.setAttribute('aria-expanded', 'true');
+}
+streetEl.addEventListener('input', e => {
+  streetEl.classList.remove('invalid'); say(''); closeList(); placed = guessed = '';
+  if (!e.inputType || e.inputType === 'insertReplacementText') return;   // filled by the browser from a saved contact
+  const q = streetEl.value.trim(); if (q.replace(/[^a-z]/gi, '').length < 3) return;
+  timer = setTimeout(() => suggest(q), 350);
 });
-$('#fNo').addEventListener('click', () => {
-  closeMap(); mode(false);
-  const empty = !streetEl.value.trim();
-  if (empty) streetEl.value = ' ' + spot.road;
-  streetEl.focus(); if (empty) streetEl.setSelectionRange(0, 0);
-  say(empty ? 'Type your house number in front of the street name, or replace it all.' : '', 'warn'); save();
+streetEl.addEventListener('blur', closeList);
+streetEl.addEventListener('keydown', e => {
+  if (list.hidden) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : at < 0 ? 0 : -1) + rows.length) % rows.length;
+    rows.forEach((b, i) => b.setAttribute('aria-selected', i === at));
+  } else if (e.key === 'Enter' && at >= 0) { e.preventDefault(); rows[at].click(); }
+  else if (e.key === 'Escape') closeList();
 });
-// Typing an address by hand always wins over a pending guess
-streetEl.addEventListener('input', () => { streetEl.classList.remove('invalid'); say(''); if (!found.hidden) { closeMap(); mode(false); } });
-[streetEl, town, zip].forEach(el => el.addEventListener('change', () => { if (!mapBox.hidden && found.hidden && streetEl.value.trim()) showMap(typedAddr(), 19); }));
+// "123 Main St, Marshall 49068" typed or autofilled into one box -> street, town, ZIP
+function splitTyped(q) {
+  const z = (q.match(/\s(\d{5})$/) || [])[1] || '';
+  const rest = q.replace(/\s\d{5}$/, '').replace(/[,\s]+(mi|michigan)$/i, '');
+  const m = rest.match(/^([^,]+),\s*(.+)$/) || rest.match(/^(.*\b(?:st|street|rd|road|dr|drive|ave|avenue|ln|lane|ct|court|blvd|hwy|way|pl|trail|cir|circle)\b\.?)\s+(.+)$/i);
+  const t = m && byName(m[2]);
+  return t ? [m[1].trim(), {town:t[0], zip:z || t[1]}] : null;
+}
+streetEl.addEventListener('change', () => { const x = splitTyped(streetEl.value.trim()); if (x) { streetEl.value = x[0]; fillPlace(x[1]); save(); } });
+[streetEl, town, zip].forEach(el => el.addEventListener('change', () => { if (!mapBox.hidden) { if (streetEl.value.trim()) showMap(typedAddr()); else mapBox.hidden = true; } }));
 
 // Watch for a few seconds and keep the most accurate fix: the first one is often rough
 const bestFix = () => new Promise((res, rej) => {
@@ -1048,67 +1095,35 @@ const bestFix = () => new Promise((res, rej) => {
   }, end, {enableHighAccuracy:true, timeout:10000, maximumAge:0});
 });
 locBtn.addEventListener('click', async () => {
-  locBtn.disabled = true; setLoc('Finding you…'); say(''); if (!found.hidden) { closeMap(); mode(false); }
+  locBtn.disabled = true; setLoc('Finding…'); closeList(); say('');
+  const before = streetEl.value;
   try {
     const {latitude:la, longitude:lo, accuracy:acc} = await bestFix();
     let a = {};
     if (acc <= 3000) try { a = (await nom(`reverse?format=jsonv2&addressdetails=1&zoom=18&lat=${la}&lon=${lo}`)).address || {}; } catch {}
     const s = {...parts(a), ll: la + ',' + lo};
     if (acc <= 3000 && !s.town) { const near = nearest(la, lo); if (near[1] < 12) { s.town = near[0][0]; s.zip = s.zip || near[0][1]; } }
-    if (acc <= 3000) { fillPlace(s); save(); }
     // A house number is only suggested from a phone with a tight GPS fix
-    if (s.road && acc <= 200) confirmSpot(s, IS_PHONE && acc <= 40 ? a.house_number || '' : '');
-    else { say('Your location is only approximate, so please type your street address.', 'warn'); streetEl.focus(); }
-  } catch { say('We couldn’t get your location. Type your address, or find it on the map.', 'warn'); }
-  locBtn.disabled = false; setLoc('Use my location');
+    const num = IS_PHONE && acc <= 40 ? a.house_number || '' : '';
+    const own = streetEl.value.trim() && (streetEl.value !== placed || streetEl.value !== before);
+    if (s.road && acc <= 200 && !own) takeAddress(s, num, true);
+    else {
+      if (acc <= 3000) { fillPlace(s); save(); }
+      if (s.road && acc <= 200) say('Kept what you typed.', '', `Use ${[num, s.road].filter(Boolean).join(' ')} instead`, () => takeAddress(s, num, true));
+      else { say('Your location is only approximate, so please type your street address.', 'warn'); streetEl.focus(); }
+    }
+  } catch { say('We couldn’t get your location. Please type your address.', 'warn'); streetEl.focus(); }
+  locBtn.disabled = false; setLoc('Locate me');
 });
 
-mapBtn.addEventListener('click', () => {
-  if (!mapBox.hidden) { closeMap(); mode(false); return; }
-  mode(false); mapRes.textContent = '';
-  mapQ.value = streetEl.value.trim() ? [streetEl.value.trim(), town.value.trim()].filter(Boolean).join(', ') : '';
-  if (streetEl.value.trim()) showMap(typedAddr(), 19); else showMap([town.value, zip.value].filter(Boolean).join(' ') + ' MI', 13);
-  mapQ.focus();
+// The keyboard's Next/Enter key moves to the next empty box instead of sending the form early
+form.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.defaultPrevented || !e.target.matches('input:not([type=checkbox]):not([type=radio]):not([type=file])')) return;
+  e.preventDefault();
+  const boxes = ['name','phone','email','street','town','zip'].map(id => $('#' + id));
+  const next = boxes.slice(boxes.indexOf(e.target) + 1).find(x => !x.value.trim());
+  if (next) next.focus(); else e.target.blur();
 });
-const addResult = (label, pick) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = pick; mapRes.appendChild(b); };
-// The customer chose this one, house number and all
-function useTyped(street, s) {
-  streetEl.value = street; streetEl.classList.remove('invalid'); fillPlace(s); save();
-  mapRes.textContent = ''; say(`Added: ${street}. Check the pin.`, 'ok'); showMap(typedAddr(), 19);
-}
-// "123 Main St, Marshall 49068" -> street, town, ZIP
-function splitTyped(q) {
-  const z = (q.match(/\s(\d{5})$/) || [])[1] || '';
-  const rest = q.replace(/\s\d{5}$/, '').replace(/[,\s]+(mi|michigan)$/i, '');
-  const m = rest.match(/^([^,]+),\s*(.+)$/) || rest.match(/^(.*\b(?:st|street|rd|road|dr|drive|ave|avenue|ln|lane|ct|court|blvd|hwy|way|pl|trail|cir|circle)\b\.?)\s+(.+)$/i);
-  const t = m && byName(m[2]);
-  return t ? [m[1].trim(), {town:t[0], zip:z || t[1]}] : [m && rest.includes(',') ? m[1].trim() : rest, {town:'', zip:z}];
-}
-async function mapSearch() {
-  const q = mapQ.value.trim(); if (!q) return;
-  mode(false); mapRes.textContent = 'Searching…';
-  const area = /\b(mi|michigan)\b|\d{5}$/i.test(q) ? q : q + ', MI';
-  showMap(area);
-  const num = (q.match(/^(\d+[A-Za-z]?)\s+\S/) || [])[1] || '';
-  const look = async text => (await nom('search?format=jsonv2&addressdetails=1&limit=5&countrycodes=us&q=' + encodeURIComponent(text))).filter(x => x.address && x.address.road);
-  let hits = [], down = false;
-  try {
-    hits = await look(area);
-    if (!hits.length && num) { await new Promise(r => setTimeout(r, 1100)); hits = await look(area.slice(num.length).trim()); }
-  } catch { down = true; }
-  mapRes.textContent = '';
-  const seen = new Set();
-  hits.forEach(x => {
-    const s = parts(x.address), own = num || '';
-    const label = [[own || x.address.house_number, s.road].filter(Boolean).join(' '), [s.town, s.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
-    if (seen.has(label)) return; seen.add(label);
-    addResult(label, () => own ? useTyped(`${own} ${s.road}`, s) : confirmSpot({...s, ll: x.lat + ',' + x.lon}, x.address.house_number || ''));
-  });
-  if (num) { const [street, s] = splitTyped(q); addResult(`Use what I typed: ${street}`, () => useTyped(street, s)); }
-  else if (!hits.length) mapRes.textContent = down ? 'Search is unavailable. Type your address in the box above.' : 'No match. Add your house number and town, then search again.';
-}
-$('#mapGo').addEventListener('click', mapSearch);
-mapQ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); mapSearch(); } });
 
 // Photos: preview, remove, and shrink in the background so they're ready the moment the customer taps send
 let PHOTOS = [], seq = 0;
@@ -1159,6 +1174,21 @@ const KEY = 'gwl-quote-draft', TXT = ['name','phone','email','street','town','zi
 function save(){ try { const d = {}; TXT.forEach(n => d[n] = form.elements[n].value); d.service = $$('#chips input:checked').map(i => i.value); ['property_type','stories','contact_preference'].forEach(n => d[n] = (form.querySelector(`input[name=${n}]:checked`)||{}).value); localStorage.setItem(KEY, JSON.stringify(d)); } catch {} }
 try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { TXT.forEach(n => { if (d[n]) form.elements[n].value = d[n]; }); (d.service||[]).forEach(v => { const b = form.querySelector(`#chips input[value="${v}"]`); if (b) b.checked = true; }); ['property_type','stories','contact_preference'].forEach(n => { if (d[n]) { const r = form.querySelector(`input[name=${n}][value="${d[n]}"]`); if (r) r.checked = true; } }); areaHint(); } } catch {}
 form.addEventListener('input', save); form.addEventListener('change', save);
+// Next visit: show that the details came from this device, with a way to wipe them
+if (form.elements.name.value || phone.value) $('#saved').hidden = false;
+$('#clearSaved').onclick = () => {
+  try { localStorage.removeItem(KEY); } catch {}
+  form.reset(); PHOTOS.splice(0).forEach(p => URL.revokeObjectURL(p.url)); drawThumbs();
+  areaHint(); say(''); mapBox.hidden = true; placed = guessed = ''; $('#saved').hidden = true; channel();
+};
+// After sending, keep who they are and where they live; forget this job's services and details
+function keepContact(){ save(); try { const d = JSON.parse(localStorage.getItem(KEY)); delete d.message; delete d.service; localStorage.setItem(KEY, JSON.stringify(d)); } catch {} }
+
+// The main button follows "Best way to reach you": email if they asked for it (or on a computer), otherwise a text
+const IS_PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+const mainWay = () => IS_PHONE && (form.querySelector('input[name=contact_preference]:checked')||{}).value !== 'Email' ? 'text' : 'email';
+function channel(){ const other = mainWay() === 'text' ? 'email' : 'text'; const b = $('#sendAlt'); b.dataset.via = other; b.querySelector('span').textContent = other === 'email' ? 'Email instead' : 'Text instead'; }
+form.addEventListener('change', channel); channel();
 
 // Preferred contact: Email needs an email address
 form.addEventListener('change', e => { if (e.target.name === 'contact_preference') email.closest('.field').querySelector('.opt').textContent = e.target.value === 'Email' ? 'needed for email replies' : 'optional'; });
@@ -1166,14 +1196,14 @@ form.addEventListener('change', e => { if (e.target.name === 'contact_preference
 function summary(){
   const f = form.elements, svc = $$('#chips input:checked').map(i => i.value).join(', ') || 'Not sure yet';
   const val = n => (form.querySelector(`input[name=${n}]:checked`)||{}).value || '';
-  const addr = [f.street.value.trim(), f.town.value.trim(), f.zip.value.trim()].filter(Boolean).join(', ');
+  const addr = [f.street.value.trim(), f.town.value.trim(), f.zip.value.trim()].filter(Boolean).join(', ') + (guessed && f.street.value === guessed ? ' (house number from phone location)' : '');
   return [`Quote request`, `Name: ${f.name.value.trim()}`, `Phone: ${f.phone.value.trim()}`, f.email.value.trim() && `Email: ${f.email.value.trim()}`, addr && `Address: ${addr}`, `Services: ${svc}`, `Property: ${val('property_type')}${val('stories') ? `, ${val('stories')} stories` : ''}`, `Reach me by: ${val('contact_preference')}`, f.message.value.trim() && `Details: ${f.message.value.trim()}`].filter(Boolean).join('\n');
 }
 
 let addrAsked = false;
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  let via = (e.submitter && e.submitter.dataset.via) || 'both'; const both = via === 'both'; if (both) via = IS_PHONE ? 'text' : 'email';
+  let via = (e.submitter && e.submitter.dataset.via) || 'auto'; const both = via === 'both'; if (both) via = IS_PHONE ? 'text' : 'email'; else if (via === 'auto') via = mainWay();
   const name = form.elements.name.value.trim(), ph = phone.value.replace(/\D/g,''), em = email.value.trim();
   const pref = (form.querySelector('input[name=contact_preference]:checked')||{}).value;
   form.elements.name.classList.toggle('invalid', !name); phone.classList.toggle('invalid', ph.length < 10);
@@ -1182,18 +1212,16 @@ form.addEventListener('submit', async e => {
   if (!name) return form.elements.name.focus();
   if (ph.length < 10) return phone.focus();
   if (emBad) return email.focus();
-  // Ask once about an address that would be missing or has no house number; a second tap sends it as it is
+  // Ask once about an address with no house number; a second tap sends it as it is
   const st = streetEl.value.trim();
-  if (!addrAsked && (st ? !/\d/.test(st) : !found.hidden)) {
-    addrAsked = true;
-    if (st) { say('No house number yet. Add it, or tap send again to send it as it is.', 'warn'); streetEl.classList.add('invalid'); return streetEl.focus(); }
-    say('That address isn’t added yet. Tap “Use this address”, or tap send again to send without it.', 'warn'); return fNum.focus();
+  if (!addrAsked && st && !/\d/.test(st)) {
+    addrAsked = true; say('No house number yet. Add it, or tap send again to send it as it is.', 'warn'); streetEl.classList.add('invalid'); return streetEl.focus();
   }
 
   const text = summary(), first = name.split(' ')[0], n = PHOTOS.length;
   const subject = 'Quote request from ' + name;
   const files = n ? await photoFiles() : [];
-  const done = (app, mode) => { thanks(first, pref, app, mode, n, files); try { localStorage.removeItem(KEY); } catch {}
+  const done = (app, mode) => { thanks(first, pref, app, mode, n, files); keepContact();
           const also = $('#tyAlso');
           if (both) { const other = via === 'text' ? 'email' : 'text'; also.hidden = false; also.textContent = other === 'email' ? 'Now also send the email' : 'Now also send the text';
             also.onclick = () => { location.href = other === 'email' ? `mailto:${BIZ_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}` : `sms:${BIZ_PHONE}?&body=${encodeURIComponent(text)}`; also.hidden = true; }; }
@@ -1229,7 +1257,6 @@ function askShare(files, text, via, openApp, done){
   sp.showModal ? sp.showModal() : sp.setAttribute('open','');
 }
 
-const IS_PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
 const MAILERS = [
   {id:'gmail', name:'Gmail', icon:'G', note:'Opens a new Gmail message', match:/^(gmail|googlemail)\./,
     url:(s,b) => `https://mail.google.com/mail/?view=cm&fs=1&to=${BIZ_EMAIL}&su=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`},
