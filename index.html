@@ -259,6 +259,16 @@ form .intro{color:var(--muted);margin-bottom:24px}
 .mapres button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.1);color:inherit;font:inherit;font-size:.88rem;padding:9px 4px;cursor:pointer}
 .mapbox iframe{width:100%;height:240px;border:0;border-radius:8px;margin-top:8px;background:#222}
 .mapbox a{display:inline-block;margin-top:8px;font-size:.82rem;color:var(--gold-2)}
+.mapbox [hidden]{display:none}
+.found{border:1px solid var(--gold);border-radius:10px;padding:12px;background:rgba(214,176,114,.08)}
+.found b{display:block;color:var(--gold-2);margin-bottom:8px}
+.found-row{display:flex;align-items:center;gap:10px}
+.field .found-row input{width:7.5em;flex:none;border-color:var(--gold)}
+.found-row span{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.found-row small{display:block;font-weight:400;color:var(--muted)}
+.found p{font-size:.85rem;margin-top:8px}
+.found-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.found-btns .btn{flex:1 1 150px;padding:.6rem 1rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chips label{cursor:pointer;position:relative}
 .chips input{position:absolute;opacity:0;pointer-events:none}
@@ -645,11 +655,20 @@ section{padding:64px 0}
         <div class="field">
           <label class="lbl" for="street">Street address <button type="button" class="locbtn" id="locBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Use my location</button></label>
           <input id="street" name="street" autocomplete="address-line1" enterkeyhint="next" placeholder="123 Main St">
+          <div class="hint" id="streetHint" aria-live="polite"></div>
         <button type="button" class="locbtn" id="mapBtn" aria-expanded="false" aria-controls="mapBox" style="margin-top:8px">Find my address on a map</button>
         <div class="mapbox" id="mapBox" hidden>
-          <div class="maprow"><input id="mapQ" type="search" placeholder="Search your address" autocomplete="off" enterkeyhint="search"><button type="button" class="btn btn-line" id="mapGo">Search</button></div>
-          <div class="mapres" id="mapRes" aria-live="polite"></div>
-          <iframe id="mapFrame" title="Map to find your address" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
+          <div id="mapSearchBox">
+            <div class="maprow"><input id="mapQ" type="search" placeholder="Search your address" autocomplete="off" enterkeyhint="search"><button type="button" class="btn btn-line" id="mapGo">Search</button></div>
+            <div class="mapres" id="mapRes" aria-live="polite"></div>
+          </div>
+          <div class="found" id="found" hidden>
+            <b>Not added yet. Is this your address?</b>
+            <div class="found-row"><input id="fNum" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="House no." aria-label="House number"><span id="fRoad"></span></div>
+            <p id="fNote" aria-live="polite"></p>
+          </div>
+          <iframe id="mapFrame" title="Google map of the address" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
+          <div class="found-btns" id="foundBtns" hidden><button type="button" class="btn btn-gold" id="fYes">Use this address</button><button type="button" class="btn btn-line" id="fNo">No, I'll type it</button></div>
           <a id="mapOpen" href="https://www.google.com/maps" target="_blank" rel="noopener">Open in Google Maps</a>
         </div>
         </div>
@@ -960,20 +979,19 @@ zip.addEventListener('input', () => { zip.value = zip.value.replace(/\D/g,'').sl
 town.addEventListener('input', () => { const t = byName(town.value); if (t && !zip.value) zip.value = t[1]; areaHint(); });
 town.addEventListener('change', areaHint);
 
-// Address helpers: GPS or typed search -> street, town and ZIP (Nominatim, OpenStreetMap)
-const locBtn = $('#locBtn'), streetEl = $('#street');
+// Address helpers. A lookup is only a guess: nothing goes into the street box until the customer picks it,
+// and whatever they typed themselves is kept. Pins are Google Maps; the free lookup is OpenStreetMap (Nominatim).
+const locBtn = $('#locBtn'), streetEl = $('#street'), streetHint = $('#streetHint');
+const mapBox = $('#mapBox'), mapFrame = $('#mapFrame'), mapRes = $('#mapRes'), mapQ = $('#mapQ'), mapBtn = $('#mapBtn');
+const found = $('#found'), fNum = $('#fNum'), fNote = $('#fNote'), fYes = $('#fYes');
 if (!('geolocation' in navigator)) locBtn.hidden = true;
 const setLoc = t => { locBtn.lastChild.textContent = t; };
-const fillAddr = a => {
-  const road = a.road || a.pedestrian || a.footway || '';
-  const st = [a.house_number, road].filter(Boolean).join(' ');
-  if (st) streetEl.value = st;
-  const tw = a.city || a.town || a.village || a.hamlet || '';
-  if (tw) town.value = tw;
-  const z = (a.postcode || '').slice(0,5); if (/^\d{5}$/.test(z)) zip.value = z;
-  areaHint(); save();
-  return !!st;
-};
+const say = (t, cls) => { streetHint.textContent = t; streetHint.className = cls ? 'hint ' + cls : 'hint'; };
+const auto = new Set();   // town/ZIP filled by a lookup: safe to replace until the customer types in them
+[town, zip].forEach(el => el.addEventListener('input', () => auto.delete(el)));
+const offer = (el, v) => { if (v && (!el.value.trim() || auto.has(el))) { el.value = v; auto.add(el); } };
+const fillPlace = s => { offer(town, s.town); offer(zip, s.zip); areaHint(); };
+const parts = a => ({ road: a.road || a.pedestrian || '', town: a.city || a.town || a.village || a.hamlet || '', zip: (String(a.postcode || '').match(/^\d{5}/) || [''])[0] });
 const nearest = (la, lo) => {
   const rad = x => x * Math.PI / 180;
   const dist = t => { const dLa = rad(t[2]-la), dLo = rad(t[3]-lo); const a = Math.sin(dLa/2)**2 + Math.cos(rad(la))*Math.cos(rad(t[2]))*Math.sin(dLo/2)**2; return 3959*2*Math.asin(Math.sqrt(a)); };
@@ -981,42 +999,113 @@ const nearest = (la, lo) => {
 };
 const nom = async (path) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 8000);
   try { const r = await fetch('https://nominatim.openstreetmap.org/' + path, {signal:c.signal, headers:{'Accept':'application/json'}}); if (!r.ok) throw 0; return await r.json(); } finally { clearTimeout(t); } };
-locBtn.addEventListener('click', () => {
-  setLoc('Finding you…');
-  navigator.geolocation.getCurrentPosition(async p => {
-    const {latitude:la, longitude:lo} = p.coords;
-    let gotStreet = false;
-    try { const j = await nom(`reverse?format=jsonv2&addressdetails=1&zoom=18&lat=${la}&lon=${lo}`); if (j && j.address) gotStreet = fillAddr(j.address); } catch {}
-    if (!town.value) { const near = nearest(la, lo); if (near[1] < 12) { town.value = near[0][0]; if (!zip.value) zip.value = near[0][1]; } }
-    areaHint(); save();
-    setLoc(gotStreet ? 'Address added. Please check it' : (town.value ? 'Town added. Please type your street' : 'Please type your address'));
-    if (!gotStreet) streetEl.focus();
-    showMap(la + ',' + lo);
-  }, () => { setLoc('Location unavailable. Try the map'); $('#mapBox').hidden = false; }, {timeout:10000, maximumAge:60000, enableHighAccuracy:true});
-});
-// Small map window to find an address
-const mapBox = $('#mapBox'), mapFrame = $('#mapFrame'), mapRes = $('#mapRes'), mapQ = $('#mapQ'), mapBtn = $('#mapBtn');
-function showMap(q) {
+
+function showMap(q, z = 17) {
   mapBox.hidden = false; mapBtn.setAttribute('aria-expanded','true');
-  mapFrame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(q) + '&z=16&output=embed';
+  mapFrame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(q) + '&t=h&z=' + z + '&output=embed';
   $('#mapOpen').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 }
-mapBtn.addEventListener('click', () => {
-  if (mapBox.hidden) { showMap([streetEl.value, town.value, zip.value, 'MI'].filter(Boolean).join(' ') || 'Marshall, MI'); mapQ.value = streetEl.value ? [streetEl.value, town.value].join(' ') : ''; mapQ.focus(); }
-  else { mapBox.hidden = true; mapBtn.setAttribute('aria-expanded','false'); }
+function closeMap() { mapBox.hidden = true; mapBtn.setAttribute('aria-expanded','false'); }
+const typedAddr = () => [streetEl.value.trim(), town.value.trim(), 'MI', zip.value.trim()].filter(Boolean).join(', ');
+const mode = confirming => { found.hidden = $('#foundBtns').hidden = !confirming; $('#mapSearchBox').hidden = confirming; };
+
+/* The "is this your address?" box: the house number is editable and the pin follows it */
+let spot = null, pinTimer;
+const spotAddr = n => [[n, spot.road].filter(Boolean).join(' '), spot.town, 'MI', spot.zip].filter(Boolean).join(', ');
+function confirmSpot(s, num) {
+  spot = s; mode(true); fNum.value = num;
+  $('#fRoad').innerHTML = `${esc(s.road)}<small>${esc([s.town, s.zip].filter(Boolean).join(' '))}</small>`;
+  fNote.textContent = (num ? 'This is a guess and can be several houses off. Check the house number.' : 'Type your house number. Check the street too.')
+    + (/\d/.test(streetEl.value) ? ` What you typed (${streetEl.value.trim()}) stays unless you tap “Use this address”.` : '');
+  if (num) showMap(spotAddr(num), 19); else showMap(s.ll || spotAddr(''), s.ll ? 18 : 17);
+}
+fNum.addEventListener('input', () => { clearTimeout(pinTimer); pinTimer = setTimeout(() => { if (!found.hidden && /\d/.test(fNum.value)) showMap(spotAddr(fNum.value.trim()), 19); }, 800); });
+fNum.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fYes.click(); } });
+fYes.addEventListener('click', () => {
+  const n = fNum.value.trim();
+  if (!/\d/.test(n)) { fNote.textContent = 'Type your house number first.'; fNum.focus(); return; }
+  clearTimeout(pinTimer); streetEl.value = `${n} ${spot.road}`; streetEl.classList.remove('invalid');
+  fillPlace(spot); closeMap(); mode(false); say(`Added: ${streetEl.value}`, 'ok'); save();
 });
+$('#fNo').addEventListener('click', () => {
+  closeMap(); mode(false);
+  const empty = !streetEl.value.trim();
+  if (empty) streetEl.value = ' ' + spot.road;
+  streetEl.focus(); if (empty) streetEl.setSelectionRange(0, 0);
+  say(empty ? 'Type your house number in front of the street name, or replace it all.' : '', 'warn'); save();
+});
+// Typing an address by hand always wins over a pending guess
+streetEl.addEventListener('input', () => { streetEl.classList.remove('invalid'); say(''); if (!found.hidden) { closeMap(); mode(false); } });
+[streetEl, town, zip].forEach(el => el.addEventListener('change', () => { if (!mapBox.hidden && found.hidden && streetEl.value.trim()) showMap(typedAddr(), 19); }));
+
+// Watch for a few seconds and keep the most accurate fix: the first one is often rough
+const bestFix = () => new Promise((res, rej) => {
+  let best = null, wait = 0, over = false;
+  const end = err => { if (over) return; over = true; clearTimeout(wait); navigator.geolocation.clearWatch(id); best ? res(best) : rej(err); };
+  const id = navigator.geolocation.watchPosition(p => {
+    if (!best || p.coords.accuracy < best.accuracy) best = p.coords;
+    if (best.accuracy <= 20) end(); else if (!wait) wait = setTimeout(end, 5000);
+  }, end, {enableHighAccuracy:true, timeout:10000, maximumAge:0});
+});
+locBtn.addEventListener('click', async () => {
+  locBtn.disabled = true; setLoc('Finding you…'); say(''); if (!found.hidden) { closeMap(); mode(false); }
+  try {
+    const {latitude:la, longitude:lo, accuracy:acc} = await bestFix();
+    let a = {};
+    if (acc <= 3000) try { a = (await nom(`reverse?format=jsonv2&addressdetails=1&zoom=18&lat=${la}&lon=${lo}`)).address || {}; } catch {}
+    const s = {...parts(a), ll: la + ',' + lo};
+    if (acc <= 3000 && !s.town) { const near = nearest(la, lo); if (near[1] < 12) { s.town = near[0][0]; s.zip = s.zip || near[0][1]; } }
+    if (acc <= 3000) { fillPlace(s); save(); }
+    // A house number is only suggested from a phone with a tight GPS fix
+    if (s.road && acc <= 200) confirmSpot(s, IS_PHONE && acc <= 40 ? a.house_number || '' : '');
+    else { say('Your location is only approximate, so please type your street address.', 'warn'); streetEl.focus(); }
+  } catch { say('We couldn’t get your location. Type your address, or find it on the map.', 'warn'); }
+  locBtn.disabled = false; setLoc('Use my location');
+});
+
+mapBtn.addEventListener('click', () => {
+  if (!mapBox.hidden) { closeMap(); mode(false); return; }
+  mode(false); mapRes.textContent = '';
+  mapQ.value = streetEl.value.trim() ? [streetEl.value.trim(), town.value.trim()].filter(Boolean).join(', ') : '';
+  if (streetEl.value.trim()) showMap(typedAddr(), 19); else showMap([town.value, zip.value].filter(Boolean).join(' ') + ' MI', 13);
+  mapQ.focus();
+});
+const addResult = (label, pick) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = pick; mapRes.appendChild(b); };
+// The customer chose this one, house number and all
+function useTyped(street, s) {
+  streetEl.value = street; streetEl.classList.remove('invalid'); fillPlace(s); save();
+  mapRes.textContent = ''; say(`Added: ${street}. Check the pin.`, 'ok'); showMap(typedAddr(), 19);
+}
+// "123 Main St, Marshall 49068" -> street, town, ZIP
+function splitTyped(q) {
+  const z = (q.match(/\s(\d{5})$/) || [])[1] || '';
+  const rest = q.replace(/\s\d{5}$/, '').replace(/[,\s]+(mi|michigan)$/i, '');
+  const m = rest.match(/^([^,]+),\s*(.+)$/) || rest.match(/^(.*\b(?:st|street|rd|road|dr|drive|ave|avenue|ln|lane|ct|court|blvd|hwy|way|pl|trail|cir|circle)\b\.?)\s+(.+)$/i);
+  const t = m && byName(m[2]);
+  return t ? [m[1].trim(), {town:t[0], zip:z || t[1]}] : [m && rest.includes(',') ? m[1].trim() : rest, {town:'', zip:z}];
+}
 async function mapSearch() {
   const q = mapQ.value.trim(); if (!q) return;
-  mapRes.textContent = 'Searching…';
+  mode(false); mapRes.textContent = 'Searching…';
+  const area = /\b(mi|michigan)\b|\d{5}$/i.test(q) ? q : q + ', MI';
+  showMap(area);
+  const num = (q.match(/^(\d+[A-Za-z]?)\s+\S/) || [])[1] || '';
+  const look = async text => (await nom('search?format=jsonv2&addressdetails=1&limit=5&countrycodes=us&q=' + encodeURIComponent(text))).filter(x => x.address && x.address.road);
+  let hits = [], down = false;
   try {
-    const r = await nom('search?format=jsonv2&addressdetails=1&limit=5&countrycodes=us&q=' + encodeURIComponent(q));
-    mapRes.textContent = '';
-    if (!r.length) { mapRes.textContent = 'No match. Try adding the town.'; showMap(q); return; }
-    r.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.textContent = x.display_name;
-      b.onclick = () => { fillAddr(x.address || {}); showMap(x.lat + ',' + x.lon); mapRes.textContent = 'Address added. Please check it.'; };
-      mapRes.appendChild(b); });
-    showMap(q);
-  } catch { mapRes.textContent = 'Search is unavailable. Type your address in the box above.'; showMap(q); }
+    hits = await look(area);
+    if (!hits.length && num) { await new Promise(r => setTimeout(r, 1100)); hits = await look(area.slice(num.length).trim()); }
+  } catch { down = true; }
+  mapRes.textContent = '';
+  const seen = new Set();
+  hits.forEach(x => {
+    const s = parts(x.address), own = num || '';
+    const label = [[own || x.address.house_number, s.road].filter(Boolean).join(' '), [s.town, s.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+    if (seen.has(label)) return; seen.add(label);
+    addResult(label, () => own ? useTyped(`${own} ${s.road}`, s) : confirmSpot({...s, ll: x.lat + ',' + x.lon}, x.address.house_number || ''));
+  });
+  if (num) { const [street, s] = splitTyped(q); addResult(`Use what I typed: ${street}`, () => useTyped(street, s)); }
+  else if (!hits.length) mapRes.textContent = down ? 'Search is unavailable. Type your address in the box above.' : 'No match. Add your house number and town, then search again.';
 }
 $('#mapGo').addEventListener('click', mapSearch);
 mapQ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); mapSearch(); } });
@@ -1081,6 +1170,7 @@ function summary(){
   return [`Quote request`, `Name: ${f.name.value.trim()}`, `Phone: ${f.phone.value.trim()}`, f.email.value.trim() && `Email: ${f.email.value.trim()}`, addr && `Address: ${addr}`, `Services: ${svc}`, `Property: ${val('property_type')}${val('stories') ? `, ${val('stories')} stories` : ''}`, `Reach me by: ${val('contact_preference')}`, f.message.value.trim() && `Details: ${f.message.value.trim()}`].filter(Boolean).join('\n');
 }
 
+let addrAsked = false;
 form.addEventListener('submit', async e => {
   e.preventDefault();
   let via = (e.submitter && e.submitter.dataset.via) || 'both'; const both = via === 'both'; if (both) via = IS_PHONE ? 'text' : 'email';
@@ -1092,6 +1182,13 @@ form.addEventListener('submit', async e => {
   if (!name) return form.elements.name.focus();
   if (ph.length < 10) return phone.focus();
   if (emBad) return email.focus();
+  // Ask once about an address that would be missing or has no house number; a second tap sends it as it is
+  const st = streetEl.value.trim();
+  if (!addrAsked && (st ? !/\d/.test(st) : !found.hidden)) {
+    addrAsked = true;
+    if (st) { say('No house number yet. Add it, or tap send again to send it as it is.', 'warn'); streetEl.classList.add('invalid'); return streetEl.focus(); }
+    say('That address isn’t added yet. Tap “Use this address”, or tap send again to send without it.', 'warn'); return fNum.focus();
+  }
 
   const text = summary(), first = name.split(' ')[0], n = PHOTOS.length;
   const subject = 'Quote request from ' + name;
