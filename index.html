@@ -779,7 +779,7 @@ section{padding:64px 0}
 <dialog class="thanks" id="fail" aria-labelledby="failH">
   <div class="ty">
     <h3 id="failH">Not sent</h3>
-    <p class="lead">We couldn’t send your request from this page. Your details are still here. Send it one of these ways:</p>
+    <p class="lead" id="failLead">We couldn’t send your request from this page. Your details are still here. Send it one of these ways:</p>
     <a class="btn btn-gold" id="failText">Text it to (734) 757-0915</a>
     <a class="btn btn-line" id="failMail">Email it to us</a>
     <a class="btn btn-line" href="tel:+17347570915">Call (734) 757-0915</a>
@@ -1252,7 +1252,7 @@ form.addEventListener('submit', async e => {
   const btn = $('#sendMain'), label = btn.querySelector('span');
   sending = true; btn.disabled = true; label.textContent = 'Sending…';
   const files = n ? await photoFiles() : [];
-  let ok = false;
+  let ok = false, slow = false;
   if (!$('#honey').value) {
     const data = {_subject: subject, _template: 'table', _captcha: 'false', _honey: ''};
     text.split('\n').slice(1).forEach(line => {
@@ -1263,21 +1263,23 @@ form.addEventListener('submit', async e => {
     if (em) { data.email = em; data._replyto = em; }
     const msg = form.elements.message.value.trim(); if (msg) data.Details = msg;
     if (n) data.Photos = `${n} picked on the form, not attached. The customer was asked to send them separately.`;
-    const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 45000);
     try {
       const r = await fetch(RELAY, {method:'POST', signal:c.signal, headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body:JSON.stringify(data)});
       const j = await r.json();
       ok = r.ok && String(j.success) === 'true';   // anything else counts as not sent
-    } catch {}
+    } catch (err) { slow = err.name === 'AbortError'; }   // no answer: it may or may not have arrived
     clearTimeout(t);
   }
   sending = false; btn.disabled = false; label.textContent = 'Send my request';
   if (ok) { thanks(first, pref, '', 'sent', n, files); return keepContact(); }
-  showFail(subject, text, em, files);
+  showFail(subject, text, em, files, slow);
 });
 
 const fail = $('#fail');
-function showFail(subject, text, em, files){
+function showFail(subject, text, em, files, slow){
+  $('#failH').textContent = slow ? 'Not confirmed' : 'Not sent';
+  $('#failLead').textContent = (slow ? 'We didn’t get an answer, so your request may not have reached us.' : 'We couldn’t send your request from this page.') + ' Your details are still here. Send it one of these ways:';
   const t = $('#failText'), m = $('#failMail');
   t.hidden = !IS_PHONE; t.href = smsLink(text); m.href = mailLink(subject, text);
   t.onclick = () => setTimeout(() => fail.close(), 200);
