@@ -256,6 +256,7 @@ form .intro{color:var(--muted);margin-bottom:24px}
 .field .addr input{padding-right:8.4rem}
 .locbtn{z-index:2;position:absolute;right:6px;top:6px;height:40px;padding:0 .7rem;border-radius:9px;border:1px solid var(--line-d);background:rgba(214,176,114,.12);color:var(--gold-2);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .locbtn svg{width:15px;height:15px}
+.btn[hidden]{display:none}
 .locbtn[hidden]{display:none}
 .field .addr input:not(:placeholder-shown){padding-right:3.6rem}
 .addr input:not(:placeholder-shown)+.locbtn{width:40px;justify-content:center;padding:0}
@@ -291,6 +292,8 @@ form .intro{color:var(--muted);margin-bottom:24px}
 .thumbs button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(8,18,29,.85);color:#fff;cursor:pointer;font-size:.9rem;line-height:1}
 .send{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .send .btn{width:100%}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#fail .btn{width:100%;margin-top:10px}
 #sendMain{grid-column:1/-1}
 .fine{margin-top:14px;font-size:.82rem;color:var(--muted);text-align:center}
 .invalid{border-color:#e07a6a!important}
@@ -632,13 +635,13 @@ section{padding:64px 0}
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="kicker">06 · Contact</span><h2 class="h2">Reach us <em>any time.</em></h2></div>
-      <p>Text, email or send the form whenever it suits you: day, night or weekend. Choose “Send both ways” and it reaches us by text and email.</p>
+      <p>Text, email or send the form whenever it suits you: day, night or weekend. The form emails your request to us straight from this page.</p>
     </div>
     <div class="anytime rv"><span><b>Mornings</b></span><span><b>Evenings</b></span><span><b>Weekends</b></span><span>Send it whenever it's convenient for you</span></div>
     <div class="contact-grid">
       <div class="ways rv">
         <a class="way top" href="sms:+17347570915?&amp;body=Hi!%20I'd%20like%20a%20quote%20for%20"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><small>Text</small><b>(734) 757-0915</b><i>Send photos right from your phone</i></div><span class="tag">Best</span></a>
-        <a class="way" href="mailto:guywithladder@gmail.com?subject=Quote%20request"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>Email</small><b>guywithladder@gmail.com</b><i>Attach photos and details</i></div></a>
+        <a class="way" href="mailto:guywithladder@gmail.com?subject=Quote%20request&amp;body=Hi!%20I%27d%20like%20a%20quote%20for%20"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>Email</small><b>guywithladder@gmail.com</b><i>Attach photos and details</i></div></a>
         <a class="way small" href="tel:+17347570915"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>Call</small><b>(734) 757-0915</b></div></a>
         <div class="why"><b>Why text or email?</b> You can include photos and details in one message, and you'll have the quote in writing.</div>
         <div class="social"><a href="https://www.facebook.com/guywithladder" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2V2.2h-2.8C11 2.2 10.3 4.4 10.3 6v2.5H8v3.7h2.3V22H14v-9.8h2.7l.4-3.7z"/></svg>Facebook</a><a href="https://www.instagram.com/guywithladder/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a></div>
@@ -646,7 +649,7 @@ section{padding:64px 0}
 
       <form id="qf" class="rv" novalidate autocomplete="on">
         <h3>Quote request</h3>
-        <p class="intro">Only your name and phone are needed. Tap a box and your phone can fill it in.</p>
+        <p class="intro">Only your name and a phone or email are needed. Tap a box and your phone can fill it in.</p>
         <p class="saved" id="saved" hidden>Filled in from last time, saved only on this device. <button type="button" class="linkbtn" id="clearSaved">Clear</button></p>
 
         <div class="row">
@@ -717,12 +720,12 @@ section{padding:64px 0}
 
         <div class="field"><label class="lbl" for="msg">Details <span class="opt">optional</span></label><textarea id="msg" name="message" placeholder="Approximate number of windows, anything we should know…"></textarea></div>
 
+        <input class="hp" type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="send" id="sendBtns">
-          <button type="submit" class="btn btn-gold" data-via="auto" id="sendMain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Send my request</button>
-          <button type="submit" class="btn btn-line" data-via="email" id="sendAlt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email instead</span></button>
-          <button type="submit" class="btn btn-line" data-via="both">Send both ways</button>
+          <button type="submit" class="btn btn-gold" data-via="send" id="sendMain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Send my request</span></button>
+          <button type="submit" class="btn btn-line" data-via="text" id="sendAlt">Text it instead</button>
         </div>
-        <p class="fine" id="fine">Your messages or email app opens with everything filled in. Tap send there.</p>
+        <p class="fine" id="fine">“Send my request” emails it to us straight from this page, using FormSubmit.</p>
       </form>
     </div>
   </div>
@@ -765,11 +768,22 @@ section{padding:64px 0}
 <dialog class="thanks" id="sp" aria-labelledby="spH">
   <div class="ty">
     <h3 id="spH">Add your photos</h3>
-    <p class="lead" id="spLead">Next, your phone asks which app to use. Pick Messages to text us or your email app to email us, then send it to:</p>
+    <p class="lead" id="spLead">Next, your phone asks which app to use. Pick Messages, then send it to:</p>
     <div class="last" id="spTo"></div>
     <button class="btn btn-gold" id="spGo" type="button">Choose app and attach photos</button>
     <button class="btn btn-line" id="spNo" type="button">Send without photos</button>
     <button class="btn btn-line" id="spBack" type="button">Back to the form</button>
+  </div>
+</dialog>
+
+<dialog class="thanks" id="fail" aria-labelledby="failH">
+  <div class="ty">
+    <h3 id="failH">Not sent</h3>
+    <p class="lead">We couldn’t send your request from this page. Your details are still here. Send it one of these ways:</p>
+    <a class="btn btn-gold" id="failText">Text it to (734) 757-0915</a>
+    <a class="btn btn-line" id="failMail">Email it to us</a>
+    <a class="btn btn-line" href="tel:+17347570915">Call (734) 757-0915</a>
+    <button class="btn btn-line" id="failBack" type="button">Back to the form</button>
   </div>
 </dialog>
 
@@ -778,7 +792,7 @@ section{padding:64px 0}
     <h3 id="pickH">Send it your way</h3>
     <p class="lead" id="pickLead">Pick the email you use. It opens a new email to us with your request already filled in.</p>
     <div class="picks" id="picks"></div>
-    <button class="btn btn-line" id="pickBack" type="button" style="width:100%">Back to the form</button>
+    <button class="btn btn-line" id="pickBack" type="button" style="width:100%">Close</button>
   </div>
 </dialog>
 
@@ -790,7 +804,7 @@ section{padding:64px 0}
         <p style="margin-top:14px;max-width:300px">Window, gutter and solar panel cleaning in Marshall, Michigan and the surrounding area.</p>
       </div>
       <div><h4>Services</h4><ul><li><a href="#services">Window cleaning</a></li><li><a href="#services">Storefront windows</a></li><li><a href="#services">Gutter cleaning</a></li><li><a href="#services">Solar panel cleaning</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="sms:+17347570915">Text (734) 757-0915</a></li><li><a href="mailto:guywithladder@gmail.com">guywithladder@gmail.com</a></li><li><a href="#area">Service area</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="sms:+17347570915">Text (734) 757-0915</a></li><li><a href="mailto:guywithladder@gmail.com?subject=Quote%20request&amp;body=Hi!%20I%27d%20like%20a%20quote%20for%20">guywithladder@gmail.com</a></li><li><a href="#area">Service area</a></li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="https://www.facebook.com/guywithladder" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/guywithladder/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://search.google.com/local/reviews?placeid=ChIJU--HwPLjF4gRxasgp0ArVFM" target="_blank" rel="noopener">Google reviews</a></li></ul></div>
     </div>
     <div class="foot-bot"><span>© <span id="yr"></span> Guy With Ladder L.L.C.</span><span>Marshall, Michigan</span></div>
@@ -813,9 +827,13 @@ section{padding:64px 0}
 <script>
 {
 /* ============ SETTINGS ============ */
-// Requests are sent from the customer's own texts or email (Gmail, Outlook, Yahoo or their mail app),
-// already filled in, so no outside form service is needed.
+// The quote form emails itself to BIZ_EMAIL through FormSubmit (free, no account). The first
+// request ever sent makes FormSubmit mail an "Activate Form" link there: it must be clicked once.
+// Text, and the backup if sending fails, use the customer's own apps with everything filled in.
 const BIZ_PHONE = "+17347570915", BIZ_EMAIL = "guywithladder@gmail.com";
+const RELAY = 'https://formsubmit.co/ajax/' + BIZ_EMAIL;
+const mailLink = (subject, body) => `mailto:${BIZ_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
+const smsLink = body => `sms:${BIZ_PHONE}?&body=${encodeURIComponent(body)}`;
 /* ================================== */
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -1179,16 +1197,14 @@ if (form.elements.name.value || phone.value) $('#saved').hidden = false;
 $('#clearSaved').onclick = () => {
   try { localStorage.removeItem(KEY); } catch {}
   form.reset(); PHOTOS.splice(0).forEach(p => URL.revokeObjectURL(p.url)); drawThumbs();
-  areaHint(); say(''); mapBox.hidden = true; placed = guessed = ''; $('#saved').hidden = true; channel();
+  areaHint(); say(''); mapBox.hidden = true; placed = guessed = ''; $('#saved').hidden = true;
 };
 // After sending, keep who they are and where they live; forget this job's services and details
 function keepContact(){ save(); try { const d = JSON.parse(localStorage.getItem(KEY)); delete d.message; delete d.service; localStorage.setItem(KEY, JSON.stringify(d)); } catch {} }
 
-// The main button follows "Best way to reach you": email if they asked for it (or on a computer), otherwise a text
 const IS_PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
-const mainWay = () => IS_PHONE && (form.querySelector('input[name=contact_preference]:checked')||{}).value !== 'Email' ? 'text' : 'email';
-function channel(){ const other = mainWay() === 'text' ? 'email' : 'text'; const b = $('#sendAlt'); b.dataset.via = other; b.querySelector('span').textContent = other === 'email' ? 'Email instead' : 'Text instead'; }
-form.addEventListener('change', channel); channel();
+$('#sendAlt').hidden = !IS_PHONE;   // computers can't open a text message
+if (!IS_PHONE) $('#sendMain').style.marginBottom = '0';
 
 // Preferred contact: Email needs an email address
 form.addEventListener('change', e => { if (e.target.name === 'contact_preference') email.closest('.field').querySelector('.opt').textContent = e.target.value === 'Email' ? 'needed for email replies' : 'optional'; });
@@ -1197,21 +1213,26 @@ function summary(){
   const f = form.elements, svc = $$('#chips input:checked').map(i => i.value).join(', ') || 'Not sure yet';
   const val = n => (form.querySelector(`input[name=${n}]:checked`)||{}).value || '';
   const addr = [f.street.value.trim(), f.town.value.trim(), f.zip.value.trim()].filter(Boolean).join(', ') + (guessed && f.street.value === guessed ? ' (house number from phone location)' : '');
-  return [`Quote request`, `Name: ${f.name.value.trim()}`, `Phone: ${f.phone.value.trim()}`, f.email.value.trim() && `Email: ${f.email.value.trim()}`, addr && `Address: ${addr}`, `Services: ${svc}`, `Property: ${val('property_type')}${val('stories') ? `, ${val('stories')} stories` : ''}`, `Reach me by: ${val('contact_preference')}`, f.message.value.trim() && `Details: ${f.message.value.trim()}`].filter(Boolean).join('\n');
+  return [`Quote request`, `Name: ${f.name.value.trim()}`, f.phone.value.trim() && `Phone: ${f.phone.value.trim()}`, f.email.value.trim() && `Email: ${f.email.value.trim()}`, addr && `Address: ${addr}`, `Services: ${svc}`, `Property: ${val('property_type')}${val('stories') ? `, ${val('stories')} stories` : ''}`, `Reach me by: ${val('contact_preference')}`, f.message.value.trim() && `Details: ${f.message.value.trim()}`].filter(Boolean).join('\n');
 }
 
-let addrAsked = false;
+let addrAsked = false, sending = false;
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  let via = (e.submitter && e.submitter.dataset.via) || 'auto'; const both = via === 'both'; if (both) via = IS_PHONE ? 'text' : 'email'; else if (via === 'auto') via = mainWay();
+  if (sending) return;
+  const via = (e.submitter && e.submitter.dataset.via) || 'send';
   const name = form.elements.name.value.trim(), ph = phone.value.replace(/\D/g,''), em = email.value.trim();
-  const pref = (form.querySelector('input[name=contact_preference]:checked')||{}).value;
-  form.elements.name.classList.toggle('invalid', !name); phone.classList.toggle('invalid', ph.length < 10);
-  const emBad = (em && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)) || (pref === 'Email' && !em);
+  let pref = (form.querySelector('input[name=contact_preference]:checked')||{}).value;
+  const emOk = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em);
+  // A name plus a phone number or an email address is enough
+  const phBad = ph.length ? ph.length < 10 : !emOk;
+  const emBad = (em && !emOk) || (pref === 'Email' && !em);
+  form.elements.name.classList.toggle('invalid', !name); phone.classList.toggle('invalid', phBad);
   email.classList.toggle('invalid', emBad);
   if (!name) return form.elements.name.focus();
-  if (ph.length < 10) return phone.focus();
+  if (phBad) return phone.focus();
   if (emBad) return email.focus();
+  if (!ph && pref !== 'Email') { pref = 'Email'; const r = form.querySelector('input[name=contact_preference][value=Email]'); r.checked = true; r.dispatchEvent(new Event('change', {bubbles:true})); }
   // Ask once about an address with no house number; a second tap sends it as it is
   const st = streetEl.value.trim();
   if (!addrAsked && st && !/\d/.test(st)) {
@@ -1220,31 +1241,58 @@ form.addEventListener('submit', async e => {
 
   const text = summary(), first = name.split(' ')[0], n = PHOTOS.length;
   const subject = 'Quote request from ' + name;
-  const files = n ? await photoFiles() : [];
-  const done = (app, mode) => { thanks(first, pref, app, mode, n, files); keepContact();
-          const also = $('#tyAlso');
-          if (both) { const other = via === 'text' ? 'email' : 'text'; also.hidden = false; also.textContent = other === 'email' ? 'Now also send the email' : 'Now also send the text';
-            also.onclick = () => { location.href = other === 'email' ? `mailto:${BIZ_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}` : `sms:${BIZ_PHONE}?&body=${encodeURIComponent(text)}`; also.hidden = true; }; }
-          else also.hidden = true; };
-  const openApp = () => {
-    location.href = via === 'email'
-      ? `mailto:${BIZ_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`
-      : `sms:${BIZ_PHONE}?&body=${encodeURIComponent(text)}`;
-    done(via === 'email' ? 'email app' : 'messages app', 'app');
-  };
-
-  if (IS_PHONE) {
-    // Phones: the share sheet is the only way to send the photos with the message, so ask the customer to tap once more
-    if (n && CAN_FILES && navigator.canShare({files})) return askShare(files, text, via, openApp, done);
+  if (via === 'text') {
+    const files = n ? await photoFiles() : [];
+    const done = (app, mode) => { thanks(first, pref, app, mode, n, files); keepContact(); };
+    const openApp = () => { location.href = smsLink(text); done('messages app', 'app'); };
+    if (n && CAN_FILES && navigator.canShare({files})) return askShare(files, text, openApp, done);
     return openApp();
   }
-  // Computers: most people use email in a browser, so open a filled-in draft in theirs
-  openPicker(via, subject, text, em, done, files);
+
+  const btn = $('#sendMain'), label = btn.querySelector('span');
+  sending = true; btn.disabled = true; label.textContent = 'Sending…';
+  const files = n ? await photoFiles() : [];
+  let ok = false;
+  if (!$('#honey').value) {
+    const data = {_subject: subject, _template: 'table', _captcha: 'false', _honey: ''};
+    text.split('\n').slice(1).forEach(line => {
+      const i = line.indexOf(': ');
+      if (i > 0 && !/^(Email|Details|Reach me by): /.test(line)) data[line.slice(0, i)] = line.slice(i + 2);
+    });
+    data['Reach me by'] = pref;
+    if (em) { data.email = em; data._replyto = em; }
+    const msg = form.elements.message.value.trim(); if (msg) data.Details = msg;
+    if (n) data.Photos = `${n} picked on the form, not attached. The customer was asked to send them separately.`;
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+    try {
+      const r = await fetch(RELAY, {method:'POST', signal:c.signal, headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body:JSON.stringify(data)});
+      const j = await r.json();
+      ok = r.ok && String(j.success) === 'true';   // anything else counts as not sent
+    } catch {}
+    clearTimeout(t);
+  }
+  sending = false; btn.disabled = false; label.textContent = 'Send my request';
+  if (ok) { thanks(first, pref, '', 'sent', n, files); return keepContact(); }
+  showFail(subject, text, em, files);
 });
 
+const fail = $('#fail');
+function showFail(subject, text, em, files){
+  const t = $('#failText'), m = $('#failMail');
+  t.hidden = !IS_PHONE; t.href = smsLink(text); m.href = mailLink(subject, text);
+  t.onclick = () => setTimeout(() => fail.close(), 200);
+  m.onclick = e => {
+    if (IS_PHONE) return setTimeout(() => fail.close(), 200);
+    e.preventDefault(); fail.close();   // computers: offer Gmail, Outlook, Yahoo, mail app or copy
+    openPicker(subject, text, em, (app, mode) => thanks(form.elements.name.value.trim().split(' ')[0], (form.querySelector('input[name=contact_preference]:checked')||{}).value, app, mode, files.length, files), files);
+  };
+  fail.showModal ? fail.showModal() : fail.setAttribute('open','');
+}
+$('#failBack').onclick = () => fail.close();
+
 const sp = $('#sp');
-function askShare(files, text, via, openApp, done){
-  $('#spTo').innerHTML = via === 'email' ? `Send to <b>${BIZ_EMAIL}</b>` : `Send to <b>(734) 757-0915</b>`;
+function askShare(files, text, openApp, done){
+  $('#spTo').innerHTML = `Send to <b>(734) 757-0915</b>`;
   $('#spGo').onclick = async () => {
     try { await navigator.share({files, text, title:'Quote request'}); sp.close(); return done('the app you picked', 'shared'); }
     catch (err) {
@@ -1265,21 +1313,19 @@ const MAILERS = [
   {id:'yahoo', name:'Yahoo Mail', icon:'Y', note:'Opens a new Yahoo message', match:/^(yahoo|ymail|rocketmail)\./,
     url:(s,b) => `https://compose.mail.yahoo.com/?to=${BIZ_EMAIL}&subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`},
   {id:'app', name:'Email app on this computer', icon:'@', note:'Mail, Outlook desktop, Apple Mail and others', match:/^$/,
-    url:(s,b) => `mailto:${BIZ_EMAIL}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`},
+    url:mailLink},
   {id:'copy', name:'Copy my request', icon:'⧉', note:'Paste it into a text to (734) 757-0915 or any email', match:/^$/}
 ];
 const pick = $('#pick');
-function openPicker(via, subject, text, em, done, files){
+function openPicker(subject, text, em, done, files){
   const dom = (em.split('@')[1] || '').toLowerCase();
   const guess = MAILERS.find(m => m.match.test(dom) && m.match.source !== '^$');
   const hasPhotos = files && files.length, canShare = hasPhotos && CAN_FILES && navigator.canShare({files});
   const SHARE = {id:'share', name:'Share with my ' + files.length + ' photo' + (files.length > 1 ? 's' : ''), icon:'↗', note:'Pick Mail, Outlook or Messages: the photos go along', match:/^$/};
   const base = guess ? [guess, ...MAILERS.filter(m => m !== guess)] : MAILERS;
   const list = canShare ? [SHARE, ...base] : base;
-  $('#pickH').textContent = via === 'text' ? 'Texting works best from a phone' : 'Send it from your email';
-  $('#pickLead').textContent = via === 'text'
-    ? 'On a computer, the quickest way is email. Pick the one you use and your request opens already filled in, or copy it and text it from your phone.'
-    : 'Pick the email you use. It opens a new email to us with your request already filled in.';
+  $('#pickH').textContent = 'Send it from your email';
+  $('#pickLead').textContent = 'Pick the email you use. It opens a new email to us, already filled in.';
   if (hasPhotos && !canShare) $('#pickLead').textContent += ' Email websites can\'t attach photos on their own, so your photos show up next, ready to save and add.';
   // Real links (not script-opened windows) so they work everywhere, including framed previews
   $('#picks').innerHTML = list.map(m => {
@@ -1306,6 +1352,10 @@ function openPicker(via, subject, text, em, done, files){
   pick.showModal ? pick.showModal() : pick.setAttribute('open','');
 }
 $('#pickBack').onclick = () => pick.close();
+// Email links on a computer: many people only have webmail, where a plain mailto does nothing
+if (!IS_PHONE) $$('a[href^="mailto:"]').filter(a => a.id !== 'failMail' && !a.closest('#picks')).forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); openPicker('Quote request', 'Hi! I\'d like a quote for ', email.value.trim(), () => {}, []);
+}));
 
 const ty = $('#ty');
 function thanks(first, pref, app, mode, nPhotos, files){
@@ -1318,7 +1368,24 @@ function thanks(first, pref, app, mode, nPhotos, files){
     $('#tySave').onclick = () => files.forEach((f, i) => setTimeout(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }, i * 300));
   }
   const last = $('#tyLast'); last.hidden = false;
-  if (mode === 'copied') {
+  const also = $('#tyAlso'); also.hidden = true;
+  if (mode === 'sent') {
+    $('#tyLead').textContent = 'Your quote request is sent.';
+    last.textContent = `It went to ${BIZ_EMAIL}. There’s nothing else you need to do.`;
+    if (nPhotos) {
+      const many = `${nPhotos} photo${nPhotos>1?'s':''}`, note = `Photos for my quote request. Name: ${form.elements.name.value.trim()}`;
+      last.textContent = `Your details went to ${BIZ_EMAIL}. Your ${many} did not go with them.`;
+      if (IS_PHONE) {
+        const share = CAN_FILES && navigator.canShare({files});
+        also.hidden = false; also.textContent = `Text your ${many}`;
+        also.onclick = async () => {
+          if (share) { try { await navigator.share({files, text:note}); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
+          location.href = smsLink(note);
+        };
+        last.textContent += share ? ' Tap below, pick Messages and send them to (734) 757-0915.' : ' Tap below and attach them to the text.';
+      } else last.textContent += ` Save them below and email them to us, or text them to (734) 757-0915.`;
+    }
+  } else if (mode === 'copied') {
     $('#tyLead').textContent = app === 'copied' ? 'Your quote request is copied.' : 'Your quote request is ready to send.';
     last.textContent = app === 'copied'
       ? `One last step: paste it into a text to (734) 757-0915 or an email to ${BIZ_EMAIL}.` + (nPhotos ? ' Add your photos too.' : '')
@@ -1333,7 +1400,7 @@ function thanks(first, pref, app, mode, nPhotos, files){
   }
   const how = {Text:'text', Email:'email', Call:'phone call'}[pref] || 'text';
   $('#tySteps').innerHTML = [
-    ['We look over your request', nPhotos ? 'Including the photos you sent.' : 'Photos help. You can text them to us any time.'],
+    ['We look over your request', nPhotos ? 'Photos help, so do send them.' : 'Photos help. You can text them to us any time.'],
     ['We reach out with a quote', `By ${how}, the way you asked.`],
     ['You pick a time', 'We schedule the job when it works for you.']
   ].map(([b,s]) => `<li><div><b>${b}</b><span>${s}</span></div></li>`).join('');
