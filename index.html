@@ -189,6 +189,7 @@ dialog.lightbox::backdrop{background:rgba(4,9,15,.94)}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .map .nb{fill:#0b1724;stroke:rgba(237,242,247,.18);stroke-width:1;vector-effect:non-scaling-stroke}
 .map .land{fill:url(#landFill);filter:drop-shadow(0 0 7px rgba(214,176,114,.45));stroke:var(--gold-2);stroke-width:2.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.map image{mix-blend-mode:hard-light;opacity:.6;pointer-events:none}
 .map text{fill:rgba(237,242,247,.4);font:600 3.6px var(--sans);letter-spacing:.6px;text-anchor:middle}
 .pin{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
 .pin::before{content:"";position:absolute;left:6px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #08121d;transition:transform .2s,background .2s}
@@ -624,9 +625,11 @@ body,.dark,.dark-2,.facts,footer,.rev-score{background-image:url("data:image/svg
     <div class="mapcard rv">
       <div class="map" id="map" role="group" aria-label="Map of the towns we serve in southern Michigan. Use the arrow keys to move between towns.">
         <svg id="mapSvg" aria-hidden="true" preserveAspectRatio="none">
-          <defs><radialGradient id="landFill" gradientUnits="userSpaceOnUse" cx="155" cy="120" r="110"><stop offset="0" stop-color="#1d3550"/><stop offset="1" stop-color="#122335"/></radialGradient></defs>
+          <defs><radialGradient id="landFill" gradientUnits="userSpaceOnUse" cx="155" cy="120" r="110"><stop offset="0" stop-color="#1d3550"/><stop offset="1" stop-color="#122335"/></radialGradient><clipPath id="landClip"><use href="#land"/></clipPath></defs>
           <path class="nb" d="M0 250L0 181.5L5.7 178.7L6.7 177.3L13 174L64.6 173.9L162.4 174L162.6 250ZM162.6 250L162.4 180.4L262.4 176.7L262.3 177.2L261.5 177.7L260.6 179.7L260.7 180.2L261.3 180.4L260.2 181.5L260.5 181.8L262.3 180.2L264.8 181.1L266.8 180.8L268 181.4L270 181.3L270.7 180.8L271.2 179.5L273.4 181.2L273.1 181.7L273.4 182.3L275.1 182.4L280.7 186.5L284.8 188.1L288.4 188.7L289.7 189.4L291.1 190.5L293.2 193.8L296 196L296.1 203.8L295.4 203.1L293.2 203.5L293 204.9L294.2 204.7L294.2 205.2L295.3 205.9L295.4 207.2L296 207.1L296.1 206.1L296.1 250Z"/>
-          <path class="land" d="M13 174L23.4 166L28 160.8L29.8 158.2L33.1 149.4L36.9 141.5L37.8 138.4L45.5 128.3L49.7 120.2L52 114.2L52.9 109.8L54.6 105.8L55.8 101L56.2 96L57.3 90.5L57.1 86.2L58.1 83.5L58.7 79L58.6 73.8L58.3 72.7L58.4 63.1L57.3 51.2L55.4 44L55.2 41.7L52 33.4L44.7 18.4L42.4 12.5L39.1 0L296.1 0L296.1 116.8L294.1 117.1L291.4 118.3L290.1 119.3L288.7 121.3L286.7 126.2L286.1 132.5L287.3 137.5L286.3 141L284.4 141.4L284.1 141L283.6 141.1L283.3 141.3L283.5 142.5L282.6 141.7L281.9 142.3L282.2 145.6L281.3 146.1L280.3 145.7L281.8 147.3L282.3 147.3L282.6 148.1L282.3 149.1L281.8 149.3L281.9 148.9L281.2 148.2L280.6 148.5L281 149.1L280.6 150.4L280.8 150.8L280.1 151.2L279.7 150.4L278.8 150.5L278.6 150.9L279.6 151.1L277.6 152.6L276.9 154.7L277.3 155.5L276.6 156L276.5 156.9L276.1 156L274.5 155.5L273.8 155.6L272.4 156.7L271.5 158.6L270.7 162.1L269.6 162.6L268.6 162.3L267.7 163L265.7 167.2L263.5 168.7L263.2 171L264.4 175.8L263.6 175.4L263.5 174.1L261.8 174.2L261.3 173.7L260.6 174.3L260.6 174.9L261.4 175L261 175.2L261.3 175.9L262.6 175.9L262.4 176.7L162.4 180.4L162.4 174L13 174Z"/>
+          <path class="land" id="land" d="M13 174L23.4 166L28 160.8L29.8 158.2L33.1 149.4L36.9 141.5L37.8 138.4L45.5 128.3L49.7 120.2L52 114.2L52.9 109.8L54.6 105.8L55.8 101L56.2 96L57.3 90.5L57.1 86.2L58.1 83.5L58.7 79L58.6 73.8L58.3 72.7L58.4 63.1L57.3 51.2L55.4 44L55.2 41.7L52 33.4L44.7 18.4L42.4 12.5L39.1 0L296.1 0L296.1 116.8L294.1 117.1L291.4 118.3L290.1 119.3L288.7 121.3L286.7 126.2L286.1 132.5L287.3 137.5L286.3 141L284.4 141.4L284.1 141L283.6 141.1L283.3 141.3L283.5 142.5L282.6 141.7L281.9 142.3L282.2 145.6L281.3 146.1L280.3 145.7L281.8 147.3L282.3 147.3L282.6 148.1L282.3 149.1L281.8 149.3L281.9 148.9L281.2 148.2L280.6 148.5L281 149.1L280.6 150.4L280.8 150.8L280.1 151.2L279.7 150.4L278.8 150.5L278.6 150.9L279.6 151.1L277.6 152.6L276.9 154.7L277.3 155.5L276.6 156L276.5 156.9L276.1 156L274.5 155.5L273.8 155.6L272.4 156.7L271.5 158.6L270.7 162.1L269.6 162.6L268.6 162.3L267.7 163L265.7 167.2L263.5 168.7L263.2 171L264.4 175.8L263.6 175.4L263.5 174.1L261.8 174.2L261.3 173.7L260.6 174.3L260.6 174.9L261.4 175L261 175.2L261.3 175.9L262.6 175.9L262.4 176.7L162.4 180.4L162.4 174L13 174Z"/>
+          <!-- shaded relief from USGS 3D Elevation Program (public domain) -->
+          <image id="terrain" x="59.22" y="55" width="185.05" height="130" preserveAspectRatio="none" clip-path="url(#landClip)"/>
           <text id="nbLabel" x="135">INDIANA</text>
         </svg>
       </div>
@@ -975,6 +978,10 @@ const pins = TOWNS.map(t => {
 });
 const rank = p => MAIN.includes(p.name) ? MAIN.indexOf(p.name) : MAIN.length;
 let picked = null;
+// the terrain picture only loads when the map is about to come on screen
+const relief = () => $('#terrain').setAttribute('href', 'photos/w/mi-terrain.webp');
+if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { relief(); o.disconnect(); } }, {rootMargin:'900px 0px'}).observe(map);
+else relief();
 function layout(){
   const W = map.clientWidth, H = map.clientHeight; if (!W) return;
   // keep every town (and the state line below them) in view, then fill the rest of the box with Michigan
