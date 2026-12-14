@@ -1273,27 +1273,54 @@ const CAN_FILES = (() => { try { return !!(navigator.canShare && navigator.share
 const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|Snapchat|Line\/|MicroMessenger|GSA\//i.test(navigator.userAgent);
 const photoFiles = () => Promise.all(PHOTOS.map(p => p.ready));
 
-// Remember what's been typed (on this device only) so nothing is lost
-const KEY = 'gwl-quote-draft', TXT = ['name','phone','email','street','town','zip','message'];
-function save(){ try { const d = {}; TXT.forEach(n => d[n] = form.elements[n].value); d.service = $$('#chips input:checked').map(i => i.value); ['property_type','stories','contact_preference'].forEach(n => d[n] = (form.querySelector(`input[name=${n}]:checked`)||{}).value); localStorage.setItem(KEY, JSON.stringify(d)); } catch {} }
-try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { TXT.forEach(n => { if (d[n]) form.elements[n].value = d[n]; }); (d.service||[]).forEach(v => { const b = form.querySelector(`#chips input[value="${v}"]`); if (b) b.checked = true; }); ['property_type','stories','contact_preference'].forEach(n => { if (d[n]) { const r = form.querySelector(`input[name=${n}][value="${d[n]}"]`); if (r) r.checked = true; } }); areaHint(); } } catch {}
-form.addEventListener('input', save); form.addEventListener('change', save);
+// Remember the form on this device only, so a refresh or a later visit keeps it. It expires 7 days after the last change.
+const KEY = 'gwl-quote-draft', TXT = ['name','phone','email','street','town','zip','message'], RADIOS = ['property_type','stories','contact_preference'];
+const KEEP = 7 * 24 * 60 * 60 * 1000;
+let sentDone = false;   // set by a confirmed send, so leaving the page doesn't save it again
+const stored = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
+const forget = () => { try { localStorage.removeItem(KEY); } catch {} };
+function save(){
+  try {
+    const d = {}; TXT.forEach(n => d[n] = form.elements[n].value);
+    d.service = $$('#chips input:checked').map(i => i.value);
+    RADIOS.forEach(n => d[n] = (form.querySelector(`input[name=${n}]:checked`)||{}).value);
+    d.guessed = guessed;
+    if (!d.service.length && !TXT.some(n => d[n])) return forget();   // nothing typed yet
+    const old = stored() || {}, at = old.at; delete old.at;
+    d.at = at && JSON.stringify(old) === JSON.stringify(d) ? at : Date.now();   // only a real change restarts the 7 days
+    localStorage.setItem(KEY, JSON.stringify(d));
+  } catch {}
+}
+try {
+  const d = stored();
+  if (d && d.at && Date.now() - d.at > KEEP) forget();
+  else if (d) {
+    TXT.forEach(n => { if (d[n]) form.elements[n].value = d[n]; });
+    (d.service||[]).forEach(v => { const b = form.querySelector(`#chips input[value="${v}"]`); if (b) b.checked = true; });
+    RADIOS.forEach(n => { if (d[n]) { const r = form.querySelector(`input[name=${n}][value="${d[n]}"]`); if (r) r.checked = true; } });
+    guessed = d.guessed || ''; areaHint(); save();
+  }
+} catch {}
+const changed = () => { sentDone = false; save(); };
+form.addEventListener('input', changed); form.addEventListener('change', changed);
+// Also save on the way out: buttons that fill boxes for the customer don't raise input events
+const leaving = () => { if (!sentDone) save(); };
+addEventListener('pagehide', leaving);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leaving(); });
 // Next visit: show that the details came from this device, with a way to wipe them
 if (form.elements.name.value || phone.value) $('#saved').hidden = false;
 $('#clearSaved').onclick = () => {
-  try { localStorage.removeItem(KEY); } catch {}
+  forget();
   form.reset(); PHOTOS.splice(0).forEach(p => URL.revokeObjectURL(p.url)); drawThumbs();
   areaHint(); say(''); mapBox.hidden = true; placed = guessed = ''; $('#saved').hidden = true;
 };
-// After sending, keep who they are and where they live; forget this job's services and details
-function keepContact(){ save(); try { const d = JSON.parse(localStorage.getItem(KEY)); delete d.message; delete d.service; localStorage.setItem(KEY, JSON.stringify(d)); } catch {} }
-
 const IS_PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
 $('#sendAlt').hidden = !IS_PHONE;   // computers can't open a text message
 if (!IS_PHONE) $('#sendMain').style.marginBottom = '0';
 
 // Preferred contact: Email needs an email address
 form.addEventListener('change', e => { if (e.target.name === 'contact_preference') email.closest('.field').querySelector('.opt').textContent = e.target.value === 'Email' ? 'needed for email replies' : 'optional'; });
+{ const r = form.querySelector('input[name=contact_preference][value=Email]'); if (r.checked) r.dispatchEvent(new Event('change', {bubbles:true})); }
 
 function summary(){
   const f = form.elements, svc = $$('#chips input:checked').map(i => i.value).join(', ') || 'Not sure yet';
@@ -1329,14 +1356,14 @@ form.addEventListener('submit', async e => {
   const subject = 'Quote request from ' + name;
   if (via === 'text') {
     const files = n ? await photoFiles() : [];
-    const done = (app, mode) => { thanks(first, pref, app, mode, n, files); keepContact(); };
+    const done = (app, mode) => { thanks(first, pref, app, mode, n, files); save(); };
     const openApp = () => { location.href = smsLink(text); done('messages app', 'app'); };
     if (n && CAN_FILES && navigator.canShare({files})) return askShare(files, text, openApp, done);
     return openApp();
   }
 
   const btn = $('#sendMain'), label = btn.querySelector('span');
-  if (!SEND_URL) { keepContact(); return showFail(subject, text, em, n ? await photoFiles() : [], 'choose'); }
+  if (!SEND_URL) { save(); return showFail(subject, text, em, n ? await photoFiles() : [], 'choose'); }
   sending = true; btn.disabled = true; label.textContent = 'Sending…';
   const files = n ? await photoFiles() : [];
   let ok = false, slow = false;
@@ -1360,8 +1387,8 @@ form.addEventListener('submit', async e => {
     clearTimeout(t);
   }
   sending = false; btn.disabled = false; label.textContent = 'Send my request';
-  if (ok) { thanks(first, pref, '', 'sent', n, files); return keepContact(); }
-  showFail(subject, text, em, files, slow);
+  if (ok) { thanks(first, pref, '', 'sent', n, files); sentDone = true; $('#saved').hidden = true; return forget(); }
+  save(); showFail(subject, text, em, files, slow);
 });
 
 const fail = $('#fail');
