@@ -1405,11 +1405,18 @@ function showFail(subject, text, em, files, why){   // why: 'choose' (no sender 
     : (why ? 'We didn’t get an answer, so your request may not have reached us.' : 'We couldn’t send your request from this page.') + ' Your details are still here. Send it one of these ways:';
   const t = $('#failText'), m = $('#failMail');
   t.hidden = !IS_PHONE; t.href = smsLink(text); m.href = mailLink(subject, text);
-  t.onclick = () => setTimeout(() => fail.close(), 200);
+  // a text or email link can't carry photos, so with photos picked the phone's share sheet does it
+  const share = IS_PHONE && files.length > 0 && CAN_FILES && navigator.canShare({files});
+  const done = (app, mode) => { thanks(form.elements.name.value.trim().split(' ')[0], (form.querySelector('input[name=contact_preference]:checked')||{}).value, app, mode, files.length, files); save(); };
+  t.onclick = e => {
+    if (!share) return setTimeout(() => fail.close(), 200);
+    e.preventDefault(); fail.close();
+    askShare(files, text, () => { location.href = smsLink(text); done('messages app', 'app'); }, done);
+  };
   m.onclick = e => {
-    if (IS_PHONE) return setTimeout(() => fail.close(), 200);
+    if (IS_PHONE && !share) return setTimeout(() => fail.close(), 200);
     e.preventDefault(); fail.close();   // computers: offer Gmail, Outlook, Yahoo, mail app or copy
-    openPicker(subject, text, em, (app, mode) => thanks(form.elements.name.value.trim().split(' ')[0], (form.querySelector('input[name=contact_preference]:checked')||{}).value, app, mode, files.length, files), files);
+    openPicker(subject, text, em, done, files);
   };
   fail.showModal ? fail.showModal() : fail.setAttribute('open','');
 }
