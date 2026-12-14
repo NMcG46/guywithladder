@@ -1273,7 +1273,7 @@ form.addEventListener('keydown', e => {
 });
 
 // Photos: preview, remove, and shrink in the background so they're ready the moment the customer taps send
-let PHOTOS = [], seq = 0;
+let PHOTOS = [], seq = 0, queue = Promise.resolve();
 const pin = $('#photos'), thumbs = $('#thumbs'), drop = $('#drop'), photoHint = $('#photoHint');
 const isImg = f => /^image\//.test(f.type) || /\.(jpe?g|png|gif|webp|heic|heif|avif|bmp)$/i.test(f.name || '');
 function drawThumbs(){
@@ -1299,7 +1299,8 @@ function addFiles(files){
   photoHint.textContent = list.length > room ? 'Up to 8 photos can be added. Extra photos were skipped.' : ''; photoHint.className = 'hint warn';
   list.slice(0, Math.max(0, room)).forEach(f => {
     const p = {file:f, url:URL.createObjectURL(f)};
-    p.ready = shrink(f, 'photo-' + (++seq));
+    const name = 'photo-' + (++seq);
+    p.ready = queue = queue.then(() => shrink(f, name));
     // if the shrunk copy differs (for example an iPhone HEIC photo), show that one so the preview always displays
     p.ready.then(g => { if (g !== f && PHOTOS.includes(p)) { URL.revokeObjectURL(p.url); p.url = URL.createObjectURL(g); drawThumbs(); } });
     PHOTOS.push(p);
@@ -1315,6 +1316,23 @@ drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
 const CAN_FILES = (() => { try { return !!(navigator.canShare && navigator.share && navigator.canShare({files:[new File(['x'], 'a.jpg', {type:'image/jpeg'})]})); } catch { return false; } })();
 const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|Snapchat|Line\/|MicroMessenger|GSA\//i.test(navigator.userAgent);
 const photoFiles = () => Promise.all(PHOTOS.map(p => p.ready));
+// Photos travel inside the request as text. Anything that would push the email past its size limit is left out.
+const MAX_BYTES = 18 * 1024 * 1024;
+const readPhoto = f => new Promise(res => {
+  const r = new FileReader();
+  r.onload = () => res({name:f.name, type:f.type || (/\.hei[cf]$/i.test(f.name) ? 'image/heic' : 'image/jpeg'), data:String(r.result).split(',')[1]});
+  r.onerror = () => res(null);   // the file can't be read any more
+  r.readAsDataURL(f);
+});
+async function packPhotos(files){
+  const sent = [], list = []; let total = 0;
+  for (const f of files) {
+    if (total + f.size > MAX_BYTES) continue;
+    const p = await readPhoto(f);
+    if (p) { total += f.size; sent.push(f); list.push(p); }
+  }
+  return {sent, list};
+}
 
 // Remember the form on this device only, so a refresh or a later visit keeps it. It expires 7 days after the last change.
 const KEY = 'gwl-quote-draft', TXT = ['name','phone','email','street','town','zip','message'], RADIOS = ['property_type','stories','contact_preference'];
@@ -1409,7 +1427,7 @@ form.addEventListener('submit', async e => {
   if (!SEND_URL) { save(); return showFail(subject, text, em, n ? await photoFiles() : [], 'choose'); }
   sending = true; btn.disabled = true; label.textContent = 'Sending…';
   const files = n ? await photoFiles() : [];
-  let ok = false, slow = false;
+  let ok = false, slow = false, missed = files;
   if (!$('#honey').value) {
     const data = {_subject: subject};
     text.split('\n').slice(1).forEach(line => {
@@ -1419,18 +1437,25 @@ form.addEventListener('submit', async e => {
     data['Reach me by'] = pref;
     if (em) data.email = em;
     const msg = form.elements.message.value.trim(); if (msg) data.Details = msg;
-    if (n) data.Photos = `${n} picked on the form, not attached. The customer was asked to send them separately.`;
-    const c = new AbortController(), t = setTimeout(() => c.abort(), 10000);
+    const {sent, list} = await packPhotos(files);
+    if (n) {
+      label.textContent = 'Sending photos…';
+      data._photos = list;
+      data.Photos = `${list.length} of ${n} attached` + (list.length < n ? '. The customer was asked to send the rest separately.' : '');
+    }
+    const c = new AbortController(), t = setTimeout(() => c.abort(), n ? 90000 : 20000);
     try {
       // text/plain keeps this a "simple" request, which Apps Script needs
       const r = await fetch(SEND_URL, {method:'POST', signal:c.signal, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)});
       const j = await r.json();
       ok = r.ok && String(j.success) === 'true';   // anything else counts as not sent
+      // only call photos sent when the script says it attached every one we gave it
+      if (ok && j.photos === sent.length) missed = files.filter(f => !sent.includes(f));
     } catch (err) { slow = err.name === 'AbortError'; }   // no answer: it may or may not have arrived
     clearTimeout(t);
   }
   sending = false; btn.disabled = false; label.textContent = 'Send my request';
-  if (ok) { thanks(first, pref, '', 'sent', n, files); sentDone = true; $('#saved').hidden = true; return forget(); }
+  if (ok) { thanks(first, pref, '', 'sent', n, missed); sentDone = true; $('#saved').hidden = true; return forget(); }
   save(); showFail(subject, text, em, files, slow);
 });
 
@@ -1540,8 +1565,10 @@ function thanks(first, pref, app, mode, nPhotos, files){
   if (mode === 'sent') {
     $('#tyLead').textContent = 'Your quote request is sent.';
     last.textContent = `It went to ${BIZ_EMAIL}. There’s nothing else you need to do.`;
-    if (nPhotos) {
-      const many = `${nPhotos} photo${nPhotos>1?'s':''}`, note = `Photos for my quote request. Name: ${form.elements.name.value.trim()}`;
+    if (nPhotos && !files.length) {
+      last.textContent = `Your details and ${nPhotos} photo${nPhotos>1?'s':''} went to ${BIZ_EMAIL}. There’s nothing else you need to do.`;
+    } else if (nPhotos) {
+      const many = `${files.length} photo${files.length>1?'s':''}`, note = `Photos for my quote request. Name: ${form.elements.name.value.trim()}`;
       last.textContent = `Your details went to ${BIZ_EMAIL}. Your ${many} did not go with them.`;
       if (IS_PHONE) {
         const share = CAN_FILES && navigator.canShare({files});
@@ -1568,14 +1595,14 @@ function thanks(first, pref, app, mode, nPhotos, files){
   }
   const how = {Text:'text', Email:'email', Call:'phone call'}[pref] || 'text';
   $('#tySteps').innerHTML = [
-    ['We look over your request', nPhotos ? 'Photos help, so do send them.' : 'Photos help. You can text them to us any time.'],
+    ['We look over your request', mode === 'sent' && nPhotos && !files.length ? 'Your photos are with it.' : nPhotos ? 'Photos help, so do send them.' : 'Photos help. You can text them to us any time.'],
     ['We reach out with a quote', `By ${how}, the way you asked.`],
     ['You pick a time', 'We schedule the job when it works for you.']
   ].map(([b,s]) => `<li><div><b>${b}</b><span>${s}</span></div></li>`).join('');
   ty.showModal ? ty.showModal() : ty.setAttribute('open','');
 }
 $('#tyClose').onclick = () => ty.close();
-if (IN_APP) { photoHint.textContent = 'Tip: you\'re in an app\'s built-in browser. To attach photos automatically, tap the ••• menu and choose Open in browser.'; photoHint.className = 'hint warn'; }
+if (IN_APP && !SEND_URL) { photoHint.textContent = 'Tip: you\'re in an app\'s built-in browser. To attach photos automatically, tap the ••• menu and choose Open in browser.'; photoHint.className = 'hint warn'; }
 
 /* ---------- Show the page straight away; photos further down load as they are reached ---------- */
 requestAnimationFrame(() => requestAnimationFrame(() => { document.documentElement.classList.add('ready'); dispatchEvent(new Event('scroll')); }));
