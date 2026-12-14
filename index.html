@@ -9,9 +9,7 @@
 <meta name="description" content="Guy With Ladder: residential and commercial window, gutter and solar panel cleaning in Marshall, Michigan and surrounding towns. Rated 5.0 on Google. Text or call (734) 757-0915.">
 <meta name="theme-color" content="#08121d">
 <link rel="preload" as="image" href="photos/w/g8-hero.webp" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..800&display=swap" rel="stylesheet">
+<script>if (!/Mac|iP(hone|ad|od)/.test(navigator.userAgent)) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..800&display=swap'; document.head.append(l); }</script>
 <style>
 /*
 VOICE: confident local trade, premium but plain-spoken; facts only, no promises.
@@ -317,7 +315,6 @@ form .intro{color:var(--muted);margin-bottom:24px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 #fail .btn{width:100%;margin-top:10px}
 #sendMain{grid-column:1/-1}
-.fine{margin-top:14px;font-size:.82rem;color:var(--muted);text-align:center}
 .invalid{border-color:#e07a6a!important}
 #photoHint{margin-top:8px}
 @media(max-width:940px){.contact-grid{grid-template-columns:1fr}form{padding:28px 20px}}
@@ -374,27 +371,10 @@ footer{background:#050b12;border-top:1px solid var(--line-d);padding:70px 0 40px
 body:has(#qf input:not([type=checkbox],[type=radio],[type=file]):focus) .mbar,body:has(#qf textarea:focus) .mbar{visibility:hidden;transition:none}
 
 /* Phone preview (only shown inside the Claude viewer, never on the live site) */
-.pv-toggle{position:fixed;right:16px;bottom:16px;z-index:100;display:none;align-items:center;gap:8px;padding:.7rem 1.1rem;border-radius:999px;border:1px solid var(--gold);background:var(--night);color:var(--gold-2);font:700 .88rem var(--sans);cursor:pointer;box-shadow:0 20px 40px -20px #000}
-.pv-toggle svg{width:16px;height:16px}
-.pv-on .pv-toggle{display:inline-flex}
-@media(max-width:860px){.pv-toggle{bottom:84px}}
-.pv{position:fixed;inset:0;z-index:95;background:radial-gradient(circle at 50% 30%,#16283b,#04090f);display:none;place-items:center;padding:20px}
-.pv.open{display:grid}
-.pv-phone{width:390px;height:min(844px,calc(100vh - 40px));border-radius:46px;padding:12px;background:#000;box-shadow:0 0 0 2px #2a3a4c,0 60px 120px -30px #000}
-.pv-phone iframe{width:100%;height:100%;border:0;border-radius:36px;background:var(--night)}
 
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 /* ---- Intro: everything loads first, then the whole page arrives together ---- */
-#intro{display:none}
-.js #intro{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:18px;background:#08121d;transition:opacity .7s cubic-bezier(.4,0,.2,1),visibility 0s .7s;animation:introBail 0s 6s forwards}
-.js #intro svg{width:64px;height:64px;animation:introPulse 1.6s ease-in-out infinite}
-.js #intro b{font:600 1.7rem/1 var(--serif);color:var(--text);letter-spacing:-.01em}
-.js #intro i{display:block;width:160px;height:2px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
-.js #intro i span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-2));transition:width .35s ease}
-.js.ready #intro{opacity:0;visibility:hidden;pointer-events:none}
-@keyframes introPulse{50%{opacity:.55;transform:scale(.94)}}
-@keyframes introBail{to{opacity:0;visibility:hidden;pointer-events:none}}
 .js:not(.ready) .rv.in{opacity:0;transform:translateY(36px) scale(.985)}
 .js:not(.ready) .gal.rv.in>*{opacity:0;transform:translateY(40px) scale(.94)}
 .js.ready .hero .rv{transition-delay:.15s}
@@ -453,7 +433,6 @@ section{padding:64px 0}
 .sec-head{margin-bottom:24px;padding-bottom:16px}
 .mbar{display:flex;left:auto;width:340px;padding:5px;bottom:8px}
 .mbar a{min-height:38px;font-size:.84rem}
-.pv-toggle{bottom:66px}
 }
 h1,h2,h3{font-weight:700}
 .hero h1{font-size:clamp(2.4rem,5vw,4.6rem)}
@@ -464,16 +443,11 @@ h1,h2,h3{font-weight:700}
 @media (max-width:370px){.brand-txt b{font-size:1.05rem}.nav-links .btn{padding:.5rem .75rem}}
 @media (max-width:900px) and (orientation:landscape){.badge{gap:8px;padding:10px 12px}.badge .num{font-size:1.8rem}.badge small{font-size:.72rem}}
 /* ---- Fabric texture on the navy and night areas (brand kit) ---- */
-body,.dark,.dark-2,.facts,footer,.rev-score,.js #intro{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75 .35' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='.9'/></svg>");background-blend-mode:soft-light}
+body,.dark,.dark-2,.facts,footer,.rev-score{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75 .35' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='.9'/></svg>");background-blend-mode:soft-light}
 </style>
 </head>
 <body>
 <div class="bgs" aria-hidden="true"><i></i><i></i><i></i><svg class="mi" viewBox="0 0 574 667" preserveAspectRatio="xMaxYMid meet"><path id="miPath" d=""/></svg></div>
-<div id="intro" aria-hidden="true">
-  <svg viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="11" fill="none" stroke="#d6b072" stroke-opacity=".55"/><path d="M13 32 19 8M20 32 26 8" stroke="#efd3a0" stroke-width="2" stroke-linecap="round"/><path d="M14.3 27h6.2M15.6 22h6.2M16.9 17h6.2M18.2 12h6.2" stroke="#d6b072" stroke-width="1.8" stroke-linecap="round"/></svg>
-  <b>Guy With Ladder</b>
-  <i><span id="introBar"></span></i>
-</div>
 
 <!-- QUICK EDIT: phone (734) 757-0915 / +17347570915 · email guywithladder@gmail.com · settings are at the top of the script near the bottom -->
 
@@ -766,7 +740,6 @@ body,.dark,.dark-2,.facts,footer,.rev-score,.js #intro{background-image:url("dat
           <button type="submit" class="btn btn-gold" data-via="send" id="sendMain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Send my request</span></button>
           <button type="submit" class="btn btn-line" data-via="text" id="sendAlt">Text it instead</button>
         </div>
-        <p class="fine" id="fine">“Send my request” emails it to us straight from this page, using FormSubmit.</p>
       </form>
     </div>
   </div>
@@ -858,8 +831,6 @@ body,.dark,.dark-2,.facts,footer,.rev-score,.js #intro{background-image:url("dat
   <a href="tel:+17347570915" class="c">Call</a>
 </nav>
 
-<button class="pv-toggle" id="pvBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span>Phone view</span></button>
-<div class="pv" id="pv"><div class="pv-phone"><iframe id="pvFrame" name="gwl-phone" title="Phone preview"></iframe></div></div>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Guy With Ladder L.L.C","description":"Residential and commercial window, gutter and solar panel cleaning","telephone":"+1-734-757-0915","email":"guywithladder@gmail.com","image":"photos/g5.jpg","sameAs":["https://www.facebook.com/guywithladder","https://www.instagram.com/guywithladder/"],"address":{"@type":"PostalAddress","addressLocality":"Marshall","addressRegion":"MI","postalCode":"49068","addressCountry":"US"},"areaServed":["Marshall, MI","Battle Creek, MI","Albion, MI","Kalamazoo, MI","Jackson, MI","Coldwater, MI","Charlotte, MI","Hastings, MI"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"29"}}
@@ -868,11 +839,11 @@ body,.dark,.dark-2,.facts,footer,.rev-score,.js #intro{background-image:url("dat
 <script>
 {
 /* ============ SETTINGS ============ */
-// The quote form emails itself to BIZ_EMAIL through FormSubmit (free, no account). The first
-// request ever sent makes FormSubmit mail an "Activate Form" link there: it must be clicked once.
+// The quote form sends through SEND_URL (below) once it is set.
 // Text, and the backup if sending fails, use the customer's own apps with everything filled in.
 const BIZ_PHONE = "+17347570915", BIZ_EMAIL = "guywithladder@gmail.com";
-const RELAY = 'https://formsubmit.co/ajax/' + BIZ_EMAIL;
+// The business's own Google Apps Script web app address (ends in /exec). While empty, "Send" goes straight to text / email / call.
+const SEND_URL = '';
 const mailLink = (subject, body) => `mailto:${BIZ_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
 const smsLink = body => `sms:${BIZ_PHONE}?&body=${encodeURIComponent(body)}`;
 /* ================================== */
@@ -931,7 +902,7 @@ const ALL = GAL.map(g => g[0]);
 // widths of the small and large file for each photo, so high-resolution screens load the sharper one
 const PW = {g3:[800,1600],g1:[600,1200],fb2:[450,900],g5:[800,1600],fb3:[600,1200],g7:[450,720],fb7:[450,900],fb24:[800,1440]};
 const ALT = Object.fromEntries(GAL.map(g => [g[0], g[1]]));
-$('#gal').innerHTML = GAL.map(([f,a,c], i) => `<button class="${c}" style="--i:${i}" data-i="${f}" aria-label="View photo: ${esc(a)}"><img src="photos/w/${f}-sm.webp" srcset="photos/w/${f}-sm.webp ${PW[f][0]}w, photos/w/${f}.webp ${PW[f][1]}w" sizes="${c === 'w' ? '(max-width:860px) 90vw, 600px' : '(max-width:860px) 45vw, 300px'}" alt="${esc(a)}" decoding="async"></button>`).join('');
+$('#gal').innerHTML = GAL.map(([f,a,c], i) => `<button class="${c}" style="--i:${i}" data-i="${f}" aria-label="View photo: ${esc(a)}"><img src="photos/w/${f}-sm.webp" srcset="photos/w/${f}-sm.webp ${PW[f][0]}w, photos/w/${f}.webp ${PW[f][1]}w" sizes="${c === 'w' ? '(max-width:860px) 90vw, 600px' : '(max-width:860px) 45vw, 300px'}" alt="${esc(a)}" loading="lazy" decoding="async"></button>`).join('');
 const lb = $('#lb'); let cur = 0;
 const show = i => { cur = (i + ALL.length) % ALL.length; const f = ALL[cur]; $('#lbImg').src = `photos/w/${f}.webp`; $('#lbImg').alt = ALT[f]; };
 $$('[data-i]').forEach(b => b.addEventListener('click', () => { show(ALL.indexOf(b.dataset.i)); lb.showModal ? lb.showModal() : lb.setAttribute('open',''); }));
@@ -950,7 +921,7 @@ const REVIEWS = [
 ];
 const GLOGO = '<svg class="g" viewBox="0 0 48 48" aria-label="Google"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8a10 10 0 0 1-4.4 6.6v5.5h7.1C42.7 36.7 45 31.1 45 24.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7A22 22 0 0 0 24 46z"/><path fill="#FBBC05" d="M11.7 28.1a13 13 0 0 1 0-8.2v-5.7H4.4a22 22 0 0 0 0 19.6z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3A22 22 0 0 0 4.4 14.2l7.3 5.7C13.4 14.7 18.3 10.8 24 10.8z"/></svg>';
 const COLORS = ['#1a73e8','#d93025','#188038','#e37400','#9334e6','#00897b'];
-const avatar = (r, cls) => r.pic ? `<img class="${cls}" src="${esc(r.pic)}" alt="" decoding="async" referrerpolicy="no-referrer">`
+const avatar = (r, cls) => r.pic ? `<img class="${cls}" src="${esc(r.pic)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
   : `<span class="${cls} ini" style="background:${COLORS[r.name.length % COLORS.length]}">${esc(r.name.trim()[0].toUpperCase())}</span>`;
 // Profile photos of more Google reviewers, for the row of faces
 const MORE_FACES = [{name:'Tina Clevenger', pic:'photos/w/rev-tc.webp'},{name:'Justin Girard', pic:'photos/w/rev-jg.webp'},{name:'susan driscoll', pic:'photos/w/rev-sd.webp'},{name:'K King', pic:'photos/w/rev-kk.webp'}];
@@ -1064,6 +1035,7 @@ $('#pickQuote').addEventListener('click', () => {
 });
 new ResizeObserver(layout).observe(map);
 document.fonts.ready.then(layout);
+  document.fonts.addEventListener('loadingdone', layout);   // the web font can arrive after the map is drawn
 
 /* ---------- Quote form ---------- */
 const form = $('#qf');
@@ -1364,22 +1336,24 @@ form.addEventListener('submit', async e => {
   }
 
   const btn = $('#sendMain'), label = btn.querySelector('span');
+  if (!SEND_URL) { keepContact(); return showFail(subject, text, em, n ? await photoFiles() : [], 'choose'); }
   sending = true; btn.disabled = true; label.textContent = 'Sending…';
   const files = n ? await photoFiles() : [];
   let ok = false, slow = false;
   if (!$('#honey').value) {
-    const data = {_subject: subject, _template: 'table', _captcha: 'false', _honey: ''};
+    const data = {_subject: subject};
     text.split('\n').slice(1).forEach(line => {
       const i = line.indexOf(': ');
       if (i > 0 && !/^(Email|Details|Reach me by): /.test(line)) data[line.slice(0, i)] = line.slice(i + 2);
     });
     data['Reach me by'] = pref;
-    if (em) { data.email = em; data._replyto = em; }
+    if (em) data.email = em;
     const msg = form.elements.message.value.trim(); if (msg) data.Details = msg;
     if (n) data.Photos = `${n} picked on the form, not attached. The customer was asked to send them separately.`;
-    const c = new AbortController(), t = setTimeout(() => c.abort(), 45000);
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 10000);
     try {
-      const r = await fetch(RELAY, {method:'POST', signal:c.signal, headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body:JSON.stringify(data)});
+      // text/plain keeps this a "simple" request, which Apps Script needs
+      const r = await fetch(SEND_URL, {method:'POST', signal:c.signal, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)});
       const j = await r.json();
       ok = r.ok && String(j.success) === 'true';   // anything else counts as not sent
     } catch (err) { slow = err.name === 'AbortError'; }   // no answer: it may or may not have arrived
@@ -1391,9 +1365,10 @@ form.addEventListener('submit', async e => {
 });
 
 const fail = $('#fail');
-function showFail(subject, text, em, files, slow){
-  $('#failH').textContent = slow ? 'Not confirmed' : 'Not sent';
-  $('#failLead').textContent = (slow ? 'We didn’t get an answer, so your request may not have reached us.' : 'We couldn’t send your request from this page.') + ' Your details are still here. Send it one of these ways:';
+function showFail(subject, text, em, files, why){   // why: 'choose' (no sender set up), true (no answer) or false (refused)
+  $('#failH').textContent = why === 'choose' ? 'One more tap' : why ? 'Not confirmed' : 'Not sent';
+  $('#failLead').textContent = why === 'choose' ? 'Your request is written up. It isn’t sent yet. Send it one of these ways:'
+    : (why ? 'We didn’t get an answer, so your request may not have reached us.' : 'We couldn’t send your request from this page.') + ' Your details are still here. Send it one of these ways:';
   const t = $('#failText'), m = $('#failMail');
   t.hidden = !IS_PHONE; t.href = smsLink(text); m.href = mailLink(subject, text);
   t.onclick = () => setTimeout(() => fail.close(), 200);
@@ -1525,35 +1500,8 @@ function thanks(first, pref, app, mode, nPhotos, files){
 $('#tyClose').onclick = () => ty.close();
 if (IN_APP) { photoHint.textContent = 'Tip: you\'re in an app\'s built-in browser. To attach photos automatically, tap the ••• menu and choose Open in browser.'; photoHint.className = 'hint warn'; }
 
-/* ---------- Intro: wait for fonts and every photo, then show the whole page at once ---------- */
-{
-  const bar = $('#introBar');
-  const imgs = [...document.images].filter(i => i.id !== 'lbImg' && i.getAttribute('src'));
-  const total = imgs.length + 1; let got = 0;
-  const tick = () => { got++; bar.style.width = Math.min(100, got / total * 100) + '%'; };
-  const loaded = img => (img.complete && img.naturalWidth ? Promise.resolve() : new Promise(r => { img.addEventListener('load', r, {once:true}); img.addEventListener('error', r, {once:true}); }))
-    .then(() => img.decode ? img.decode().catch(() => {}) : 0).then(tick);
-  const fonts = (document.fonts ? document.fonts.ready : Promise.resolve()).then(tick);
-  const everything = Promise.all([fonts, ...imgs.map(loaded), new Promise(r => setTimeout(r, 400))]);
-  Promise.race([everything, new Promise(r => setTimeout(r, 3200))]).then(() => {
-    bar.style.width = '100%';
-    setTimeout(() => { document.documentElement.classList.add('ready'); dispatchEvent(new Event('scroll')); }, 120);
-    // Then quietly fetch the full-size photos so the gallery viewer opens instantly
-    setTimeout(() => ALL.forEach(f => { const im = new Image(); im.decoding = 'async'; im.src = `photos/w/${f}.webp`; }), 1500);
-  });
-}
-
-/* ---------- Phone view (only inside the Claude viewer) ---------- */
-let framed = false; try { framed = window.self !== window.top; } catch { framed = true; }
-if (framed && window.name !== 'gwl-phone') {
-  document.documentElement.classList.add('pv-on');
-  const pv = $('#pv'), btn = $('#pvBtn');
-  btn.addEventListener('click', () => {
-    const open = !pv.classList.contains('open');
-    if (open && !$('#pvFrame').src) $('#pvFrame').src = location.href.split('#')[0];
-    pv.classList.toggle('open', open); btn.querySelector('span').textContent = open ? 'Desktop view' : 'Phone view';
-  });
-}
+/* ---------- Show the page straight away; photos further down load as they are reached ---------- */
+requestAnimationFrame(() => requestAnimationFrame(() => { document.documentElement.classList.add('ready'); dispatchEvent(new Event('scroll')); }));
 }
 </script>
 </body>
