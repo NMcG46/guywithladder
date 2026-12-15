@@ -853,7 +853,7 @@ img,picture,video{filter:none!important;opacity:1;forced-color-adjust:none;color
 // Text, and the backup if sending fails, use the customer's own apps with everything filled in.
 const BIZ_PHONE = "+17347570915", BIZ_EMAIL = "guywithladder@gmail.com";
 // The business's own Google Apps Script web app address (ends in /exec). While empty, "Send" goes straight to text / email / call.
-const SEND_URL = '';
+const SEND_URL = 'https://script.google.com/macros/s/AKfycbxag-mLIdAV-5XAtRfsXc3Q67YN1J1B75vbL0kvAScEdqF4aBZtQjmHZ_nuTUVx0O1yNQ/exec';
 const mailLink = (subject, body) => `mailto:${BIZ_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
 const smsLink = body => `sms:${BIZ_PHONE}?&body=${encodeURIComponent(body)}`;
 /* ================================== */
