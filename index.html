@@ -11,7 +11,8 @@
 <link rel="icon" href="photos/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="photos/brand/favicon.png" type="image/png" sizes="512x512"><link rel="apple-touch-icon" href="photos/brand/favicon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Guy With Ladder | Window, gutter and solar panel cleaning in Marshall, MI"><meta property="og:description" content="Residential and commercial window, gutter and solar panel cleaning in Marshall, Michigan and surrounding towns."><meta property="og:url" content="https://nmcg46.github.io/guywithladder/"><meta property="og:image" content="https://nmcg46.github.io/guywithladder/photos/brand/google-cover.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://nmcg46.github.io/guywithladder/photos/brand/google-cover.png">
 <link rel="preload" as="image" href="photos/w/g8-hero.webp" fetchpriority="high">
-<script>if (!/Mac|iP(hone|ad|od)/.test(navigator.userAgent)) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..800&display=swap'; document.head.append(l); }</script>
+<script>(function(){var d=document.documentElement,m=new Date().getMonth();d.dataset.season=m<2||m==11?'winter':m<5?'spring':m<8?'summer':'autumn';
+if(!/Mac|iP(hone|ad|od)/.test(navigator.userAgent))addEventListener('load',function(){setTimeout(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..800&display=swap';document.head.append(l)},300)})})();</script>
 <style>
 /*
 VOICE: confident local trade, premium but plain-spoken; facts only, no promises.
@@ -308,7 +309,7 @@ form .intro{color:var(--muted);margin-bottom:24px}
 .chips label{cursor:pointer;position:relative}
 .chips input{position:absolute;opacity:0;pointer-events:none}
 .chips span{display:inline-flex;align-items:center;min-height:42px;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--line-d);font-size:.9rem;color:var(--muted);transition:background .25s,border-color .25s,color .25s}
-.chips input:checked+span{background:var(--gold);border-color:var(--gold);color:var(--night);font-weight:700}
+.chips input:checked+span{background:rgba(214,176,114,.16);border-color:var(--gold);color:var(--gold-2);font-weight:700}
 .chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
 .drop{display:flex;align-items:center;gap:14px;padding:18px;border:1.5px dashed rgba(214,176,114,.45);border-radius:14px;background:rgba(214,176,114,.05);cursor:pointer;transition:background .3s,border-color .3s}
 .drop:hover,.drop.over{background:rgba(214,176,114,.12);border-color:var(--gold)}
@@ -374,8 +375,9 @@ footer{background:#050b12;border-top:1px solid var(--line-d);padding:70px 0 40px
 .mbar{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:none;gap:6px;padding:7px;border-radius:999px;background:rgba(8,18,29,.97);border:1px solid var(--line-d)}
 .mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:999px;font-weight:700;font-size:.9rem}
 .mbar a svg{width:16px;height:16px}
-.mbar a.g{flex:1.3;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--night)}
-.mbar a.c{flex:.7;color:var(--muted)}
+.mbar a{color:var(--text)}
+.mbar a.g{flex:1.3;background:rgba(214,176,114,.16);border:1px solid var(--gold);color:var(--gold-2)}
+.mbar a.c{flex:.7;color:var(--text)}
 @media(max-width:860px){.mbar{display:flex}}
 /* out of the way while they type, so it never covers a box or a suggestion */
 .mbar{transition:visibility 0s .4s}   /* come back late, so it never lands under a finger mid-tap */
@@ -385,6 +387,16 @@ body:has(#qf input:not([type=checkbox],[type=radio],[type=file]):focus) .mbar,bo
 
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
+/* ---- Season: set automatically from the date (winter now). Frosty touches, nothing that moves content ---- */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+[data-season=winter] .svc,[data-season=winter] .way,[data-season=winter] .mapcard,[data-season=winter] .card,[data-season=winter] .rev{border-color:rgba(190,225,255,.3);box-shadow:0 0 22px -8px rgba(160,210,255,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+[data-season=winter] .kicker{text-shadow:0 0 14px rgba(160,210,255,.45)}
+[data-season=winter] .btn-line{border-color:rgba(190,225,255,.4);box-shadow:0 0 18px -8px rgba(160,210,255,.6)}
+[data-season=winter] .mbar{border-color:rgba(190,225,255,.35);box-shadow:0 0 22px -8px rgba(160,210,255,.5)}
+[data-season=winter] .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;pointer-events:none;background:linear-gradient(to top,rgba(200,230,255,.14),transparent)}
+@media(max-width:860px){[data-season=winter] .hero{position:relative}}
+.hero{position:relative}
+#work,#how,#reviews,#area,#faq,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
 /* ---- Intro: everything loads first, then the whole page arrives together ---- */
 .js:not(.ready) .rv.in{opacity:0;transform:translateY(36px) scale(.985)}
 .js:not(.ready) .gal.rv.in>*{opacity:0;transform:translateY(40px) scale(.94)}
@@ -394,9 +406,7 @@ body:has(#qf input:not([type=checkbox],[type=radio],[type=file]):focus) .mbar,bo
 .bgs i{position:absolute;inset:0;opacity:0;transition:opacity .8s cubic-bezier(.4,0,.2,1)}
 .bgs i:nth-child(1){background:var(--night)}.bgs i:nth-child(2){background:var(--night-2)}.bgs i:nth-child(3){background:var(--ivory)}
 .js.scenes[data-scene="night"] .bgs i:nth-child(1),.js.scenes[data-scene="night-2"] .bgs i:nth-child(2),.js.scenes[data-scene="ivory"] .bgs i:nth-child(3){opacity:1}
-.js.scenes main>section{background:transparent;transition:opacity .6s cubic-bezier(.4,0,.2,1)}
-.js.scenes main>section:not(.on){opacity:.4}
-@media(max-width:860px),(hover:none){.js.scenes main>section:not(.on){opacity:1}}
+.js.scenes main>section{background:transparent}
 .js.scenes main>section:not(.hero){padding:150px 0}
 .js .rv{transform:translateY(36px) scale(.985);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
 .js .sec-head.rv{transform:translateY(48px)}
@@ -486,7 +496,7 @@ img,picture,video{filter:none!important;opacity:1;forced-color-adjust:none;color
     <div class="rv">
       <span class="kicker">Window · Gutter · Solar Panel Cleaning</span>
       <h1>Clean windows.<br>Clear gutters.<br><em>Brighter home.</em></h1>
-      <p class="sub">Window, gutter and solar panel cleaning for any home or business in Marshall, Michigan and the towns around it. Text us a few photos or send the form for a quote.</p>
+      <p class="sub">Window, gutter and solar panel cleaning for any home or business in Marshall, Michigan and surrounding towns. Text us a few photos or send the form for a quote.</p>
       <div class="hero-ctas">
         <a href="sms:+17347570915?&amp;body=Hi!%20I'd%20like%20a%20quote%20for%20" class="btn btn-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Text for a quote</a>
         <a href="#contact" class="btn btn-line">Send the quote form</a>
@@ -624,7 +634,7 @@ img,picture,video{filter:none!important;opacity:1;forced-color-adjust:none;color
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="kicker">05 · Service area</span><h2 class="h2">Marshall &amp; <em>beyond.</em></h2></div>
-      <p>Based in Marshall and serving the towns around it. If you're nearby, send your request.</p>
+      <p>Based in Marshall and serving surrounding towns. If you're nearby, send your request.</p>
     </div>
     <div class="mapcard rv">
       <div class="map" id="map" role="group" aria-label="Map of the towns we serve in southern Michigan. Use the arrow keys to move between towns.">
@@ -1229,6 +1239,23 @@ const bestFix = () => new Promise((res, rej) => {
     if (best.accuracy <= 20) end(); else if (!wait) wait = setTimeout(end, 5000);
   }, end, {enableHighAccuracy:true, timeout:10000, maximumAge:0});
 });
+// The nearest house: a real street address close to the spot, not just whatever the GPS point sits on
+async function nearHouse(la, lo) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 6000);
+  try {
+    const r = await fetch(`https://photon.komoot.io/reverse?lat=${la}&lon=${lo}&radius=0.2&limit=25&lang=en`, {signal:c.signal});
+    if (!r.ok) return null;
+    const rad = x => x * Math.PI / 180, dist = (a, b, c2, d) => { const x = rad(d - b) * Math.cos(rad((a + c2) / 2)); return 6371000 * Math.hypot(x, rad(c2 - a)); };
+    let best = null;
+    for (const f of (await r.json()).features || []) {
+      const q = f.properties || {}, g = f.geometry && f.geometry.coordinates;
+      if (!q.housenumber || !q.street || !g) continue;
+      const m = dist(la, lo, g[1], g[0]);
+      if (m <= 120 && (!best || m < best.m)) best = {m, house_number:q.housenumber, road:q.street, city:q.city || q.town || q.village || q.district || '', postcode:q.postcode || ''};
+    }
+    return best;
+  } catch { return null; } finally { clearTimeout(t); }
+}
 locBtn.addEventListener('click', async () => {
   locBtn.disabled = true; setLoc('Finding…'); closeList(); say('');
   const before = streetEl.value;
@@ -1236,10 +1263,11 @@ locBtn.addEventListener('click', async () => {
     const {latitude:la, longitude:lo, accuracy:acc} = await bestFix();
     let a = {};
     if (acc <= 3000) try { a = (await nom(`reverse?format=jsonv2&addressdetails=1&zoom=18&lat=${la}&lon=${lo}`)).address || {}; } catch {}
+    if (acc <= 200) { const h = await nearHouse(la, lo); if (h) a = {...a, road:h.road, house_number:h.house_number, city:h.city || a.city, postcode:h.postcode || a.postcode}; }
     const s = {...parts(a), ll: la + ',' + lo};
     if (acc <= 3000 && !s.town) { const near = nearest(la, lo); if (near[1] < 12) { s.town = near[0][0]; s.zip = s.zip || near[0][1]; } }
     // A house number is only suggested from a phone with a tight GPS fix
-    const num = IS_PHONE && acc <= 40 ? a.house_number || '' : '';
+    const num = acc <= 200 ? a.house_number || '' : '';
     const own = streetEl.value.trim() && (streetEl.value !== placed || streetEl.value !== before);
     if (s.road && acc <= 200 && !own) takeAddress(s, num, true);
     else {
@@ -1599,6 +1627,31 @@ if (IN_APP && !SEND_URL) { photoHint.textContent = 'Tip: you\'re in an app\'s bu
 /* ---------- Show the page straight away; photos further down load as they are reached ---------- */
 requestAnimationFrame(() => requestAnimationFrame(() => { document.documentElement.classList.add('ready'); dispatchEvent(new Event('scroll')); }));
 }
+/* ---------- Winter snow: light, starts after the page is up, stops when hidden or motion is reduced ---------- */
+if (document.documentElement.dataset.season === 'winter' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const start = () => {
+    const cv = document.createElement('canvas'); cv.id = 'snow'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv);
+    const cx = cv.getContext('2d'), low = (navigator.deviceMemory || 4) <= 2 || (navigator.hardwareConcurrency || 4) <= 2;
+    let W, H, fl = [], run = true, last = 0;
+    const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; const n = Math.round(Math.min(W, 900) / (low ? 45 : 28)); fl = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, r:.8+Math.random()*1.8, v:18+Math.random()*28, d:Math.random()*6.28, a:.25+Math.random()*.4})); };
+    size(); addEventListener('resize', size);
+    const tick = t => {
+      if (!run) return;
+      const dt = Math.min((t - last) / 1000, .1); last = t;
+      cx.clearRect(0, 0, W, H); cx.fillStyle = '#eaf4ff';
+      for (const f of fl) {
+        f.y += f.v * dt; f.d += dt * .8; f.x += Math.sin(f.d) * 14 * dt;
+        if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+        cx.globalAlpha = f.a; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
+      }
+      requestAnimationFrame(tick);
+    };
+    document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) { last = performance.now(); requestAnimationFrame(tick); } });
+    requestAnimationFrame(tick);
+  };
+  addEventListener('load', () => (window.requestIdleCallback || setTimeout)(start, {timeout: 2500}));
+}
+
 </script>
 </body>
 </html>
