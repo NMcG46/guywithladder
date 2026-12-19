@@ -448,8 +448,6 @@ body:has(#qf input:not([type=checkbox],[type=radio],[type=file]):focus) .mbar,bo
 
 /* ---- Every screen: big monitors, small phones, landscape phones ---- */
 @media(min-width:1700px){html{font-size:18px}.wrap{width:min(1400px,86%)}}
-@media(min-width:2200px){html{font-size:20px}.wrap{width:min(1640px,84%)}}
-@media(min-width:3000px){html{font-size:24px}.wrap{width:min(1900px,80%)}}
 @media(max-width:480px){
   .svc{padding:26px 22px}.panel{padding:28px 22px}.step{padding:28px 24px}
   summary{font-size:1.25rem;padding:18px 20px}details p{padding:0 20px 18px}
@@ -671,6 +669,16 @@ footer{padding:44px 0 28px}.foot{gap:28px}.foot-bot{margin-top:26px}
   .sec-head,.light .sec-head{margin-bottom:20px}.rev-score{padding:20px;gap:14px}.map{height:min(96vw,400px)}
 }
 @media(max-height:500px) and (orientation:landscape){.hero{padding:68px 0 28px}.hero-photo{aspect-ratio:auto}section,.js.scenes main>section:not(.hero){padding:40px 0}.map{height:calc(100vh - 110px);height:calc(100svh - 110px)}}
+/* ---- Big and ultrawide screens: content stays capped and centered; only very tall screens (4K) scale up ---- */
+@media(min-width:1700px){
+  html{scroll-padding-top:calc(4.75rem + 12px)}
+  .hero{padding-top:calc(4.75rem + 44px)}
+  .map{height:600px}
+  .field input,.field textarea,.find input{font-size:1rem}
+  .js.scenes main>section{background-position:right max(-40px,calc(50vw - 1010px)) top 90px}
+}
+@media(min-width:2200px){html{font-size:19px}.wrap{width:1520px}.map{height:640px}}
+@media(min-width:3000px) and (min-height:1700px){html{font-size:24px}.wrap{width:1900px}.map{height:800px}.js.scenes main>section{background-position:right max(-40px,calc(50vw - 1260px)) top 110px}}
 </style>
 </head>
 <body>
