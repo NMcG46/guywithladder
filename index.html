@@ -13,7 +13,7 @@
 <link rel="preload" as="image" href="photos/w/g8-hero.webp" fetchpriority="high">
 <script>/* Links from outside (e.g. Google Business Profile) that end in #something always open at the top */(function(){if(!location.hash)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){return}var t=function(){scrollTo(0,0)};t();addEventListener('DOMContentLoaded',t);addEventListener('load',function(){t();setTimeout(t,120);setTimeout(t,500)})})();</script>
 <script>(function(){var d=document.documentElement,m=new Date().getMonth();d.dataset.season=m<2||m==11?'winter':m<5?'spring':m<8?'summer':'autumn';
-addEventListener('load',function(){setTimeout(function(){var l=document.createElement('style');/* both fonts from their makers' releases: Google's copies leave out the slashed zero */l.textContent="@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/inter-ui@4.1.1/variable-latin/InterVariable-subset.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-weight:500 800;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@2.304/fonts/webfonts/JetBrainsMono-Bold.woff2) format('woff2')}";document.head.append(l)},300)})})();</script>
+addEventListener('load',function(){setTimeout(function(){var l=document.createElement('style');/* both fonts from their makers' releases: Google's copies leave out the slashed zero */l.textContent="@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/inter-ui@4.1.1/variable-latin/InterVariable-subset.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-weight:500 800;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@2.304/fonts/webfonts/JetBrainsMono-Bold.woff2) format('woff2')}";document.head.append(l);l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Overpass:wght@600;700&display=swap';document.head.append(l)},300)})})();</script>
 <style>
 /*
 VOICE: confident local trade, premium but plain-spoken; facts only, no promises.
@@ -37,7 +37,7 @@ body{background:var(--ivory);color:var(--text);font-family:var(--sans);line-heig
 a,button,summary,label{touch-action:manipulation}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-:where(p,.hint,.err,.lead,.why,.verdict,.status){max-width:65ch}
+:where(p,.hint,.err,.lead,.why,.verdict,.status){max-width:62ch}
 ::selection{background:var(--gold);color:var(--night)}
 .wrap{width:min(1180px,90%);margin-inline:auto}
 em{font-style:normal}
@@ -652,6 +652,11 @@ html{overflow-x:clip}.hero{overflow:clip}
 @media(max-width:640px){.prog button{font-family:var(--sans)}}
 @media(max-width:520px){.rev-score .btn{padding-inline:1rem}}
 @media(max-height:500px) and (orientation:landscape){.badge{left:10px;right:10px;bottom:10px;flex-wrap:wrap;gap:2px 10px}.badge .go{display:none}.stars{letter-spacing:1px}}
+/* ---- Map and town list: Overpass, drawn from highway-sign lettering. It sits high, so the padding nudges it to the middle ---- */
+.map .tag,.map .route,.map text,.county h4,.county li button{font-family:Overpass,var(--sans)}
+.map .tag{font-weight:600}.map .tag.main{font-weight:700}
+.map .route{padding-top:2px;line-height:14px}
+.county li button{font-size:1rem;font-weight:600;padding-top:.5rem}.county li.hit button{padding-top:.5rem}
 </style>
 </head>
 <body>
@@ -1380,7 +1385,7 @@ $('#pickQuote').addEventListener('click', () => {
   $('#contact').scrollIntoView({behavior:'smooth'});
 });
 new ResizeObserver(layout).observe(map);
-document.fonts.ready.then(layout);
+document.fonts.ready.then(layout); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', layout);   // labels are re-placed once the map font arrives
   document.fonts.addEventListener('loadingdone', layout);   // the web font can arrive after the map is drawn
 
 /* ---------- Quote form ---------- */
