@@ -149,7 +149,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-
 @media(max-width:520px){.ba{grid-template-columns:1fr 1fr}.ba button:last-child{display:none}}
 dialog.lightbox{border:0;padding:0;background:transparent;max-width:100%;max-height:100%;width:100%;height:100vh;height:100dvh;margin:0;overflow:hidden}
 dialog.lightbox::backdrop{background:rgba(4,9,15,.94)}
-.lb-in{position:relative;width:100%;height:100%;display:grid;place-items:center;padding:60px 70px;touch-action:pan-y pinch-zoom}
+.lb-in{position:relative;width:100%;height:100%;display:grid;place-items:center;padding:70px;touch-action:pan-y pinch-zoom}
 .lb-in img{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain;-webkit-user-select:none;user-select:none}
 .lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-d);background:rgba(8,18,29,.7);color:var(--text);font-size:1.4rem;cursor:pointer;display:grid;place-items:center}
 .lb-x{top:calc(14px + env(safe-area-inset-top));right:14px}.lb-p{left:12px;top:50%;transform:translateY(-50%)}.lb-n{right:12px;top:50%;transform:translateY(-50%)}
@@ -174,7 +174,6 @@ dialog.lightbox::backdrop{background:rgba(4,9,15,.94)}
 .faces img:first-child{margin-left:0}
 .faces .more{margin-left:12px;font-size:.88rem;color:var(--muted)}
 .rev-score .btns{display:grid;gap:10px}
-.rev-list{display:grid;gap:16px}
 .quote{background:#fff;border:1px solid var(--line-l);border-radius:22px;padding:30px 30px 26px}
 .q-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
 .av{width:48px;height:48px;border-radius:50%;flex:none;object-fit:cover}
@@ -499,6 +498,51 @@ h1,h2,h3{font-weight:700}
 .badge .num{flex:none;font-size:2.2rem}
 @media (max-width:370px){.brand-txt b{font-size:1.05rem}.nav-links .btn{padding:.5rem .75rem}}
 @media (max-width:900px) and (orientation:landscape){.badge{gap:8px;padding:10px 12px}.badge .num{font-size:1.8rem}.badge small{font-size:.72rem}}
+/* ---- Photo cards and review stack: lift, tilt and layered depth ---- */
+:root{--fan:cubic-bezier(.22,1,.36,1)}
+.gal button{box-shadow:0 0 0 1px rgba(255,255,255,.05),5px 6px 0 -1px #1b3049,10px 12px 0 -3px #142539}
+.gal img{transition:opacity .6s ease,transform .8s var(--fan)}
+.gal img.ld{opacity:0}
+.gal button:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+.js .gal.rv.seen>button{transition:transform .5s var(--fan),box-shadow .5s var(--fan);transition-delay:0s}
+@media(hover:hover){
+  .js .gal.rv.seen>button:hover{transform:translateY(-8px) rotate(-1.3deg);z-index:2;box-shadow:0 0 0 1px rgba(239,211,160,.45),9px 10px 0 -1px #27425f,18px 20px 0 -3px #1b3049,0 40px 60px -20px rgba(0,0,0,.85)}
+  .js .gal.rv.seen>button:nth-child(even):hover{transform:translateY(-8px) rotate(1.3deg)}
+}
+.rev-stack{display:grid;padding:0 22px 22px 0;touch-action:pan-y;cursor:pointer}
+.rev-stack .quote{grid-area:1/1;display:flex;flex-direction:column;min-height:280px;box-shadow:0 20px 40px -24px rgba(13,22,32,.45);transform-origin:30% 100%;transition:transform .55s var(--fan),box-shadow .55s var(--fan),opacity .35s}
+.rev-stack .quote[data-pos="0"]{z-index:3}
+.rev-stack .quote[data-pos="1"]{z-index:2;transform:translate(10px,12px) rotate(1.4deg)}
+.rev-stack .quote[data-pos="2"]{z-index:1;transform:translate(18px,20px) rotate(2.6deg)}
+.rev-stack .quote[data-pos="3"]{opacity:0;transform:translate(18px,20px) rotate(2.6deg)}
+.rev-stack .quote:not([data-pos="0"])>*{opacity:.35}
+@media(hover:hover){
+  .rev-stack:hover .quote[data-pos="0"]{transform:translate(-4px,-8px) rotate(-1.2deg);box-shadow:0 36px 60px -26px rgba(13,22,32,.55)}
+  .rev-stack:hover .quote[data-pos="1"]{transform:translate(18px,14px) rotate(3deg)}
+  .rev-stack:hover .quote[data-pos="2"]{transform:translate(28px,24px) rotate(5deg)}
+}
+.rev-nav{display:flex;align-items:center;gap:12px;margin-top:10px;color:var(--ink-soft);font-size:.9rem;font-weight:600}
+.rev-nav[hidden]{display:none}
+.rev-nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(13,22,32,.35);background:#fff;color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
+.rev-nav button:hover{border-color:var(--gold-deep)}
+.rev-nav button:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+/* A slow sweep of light over the 5.0 rating, nothing else */
+@supports((-webkit-background-clip:text) or (background-clip:text)){@media(prefers-reduced-motion:no-preference){
+  .num[data-live]{background:linear-gradient(100deg,currentColor 42%,var(--gold) 50%,currentColor 58%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sweep 7s ease-in-out infinite}
+  @keyframes sweep{0%,35%{background-position:100% 0}100%{background-position:0 0}}
+}}
+.lb-cap{position:absolute;left:76px;right:76px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.85rem;line-height:1.35;color:var(--muted);margin:auto}
+.lb-in img{transition:opacity .3s}.lb-in img.ld{opacity:0}
+/* Copy buttons, for computers only */
+.wayw{position:relative}
+.cp{display:none}
+@media(hover:hover) and (pointer:fine){
+  .cp{display:inline-block;min-height:32px;padding:.2rem .8rem;border-radius:999px;border:1px solid rgba(214,176,114,.5);background:rgba(214,176,114,.1);color:var(--gold-2);font:700 .78rem var(--sans);cursor:pointer}
+  .cp:hover{border-color:var(--gold-2)}.cp:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .wayw .cp{position:absolute;right:20px;top:50%;transform:translateY(-50%);min-height:38px}
+  .wayw .way{padding-right:104px}.wayw .way:hover{transform:none}
+  .foot li .cp{margin-left:8px}
+}
 /* ---- Fabric texture on the navy and night areas (brand kit) ---- */
 body,.dark,.dark-2,.facts,footer,.rev-score{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75 .35' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .9 0 0 0 -.4'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='.06'/></svg>")}
 img,picture,video{filter:none!important;opacity:1;forced-color-adjust:none;color-scheme:only light}
@@ -625,6 +669,7 @@ img,picture,video{filter:none!important;opacity:1;forced-color-adjust:none;color
     <button class="lb-btn lb-x" id="lbX" aria-label="Close">✕</button>
     <button class="lb-btn lb-p" id="lbP" aria-label="Previous photo">‹</button>
     <button class="lb-btn lb-n" id="lbN" aria-label="Next photo">›</button>
+    <p class="lb-cap" id="lbCap" aria-live="polite"></p>
   </div>
 </dialog>
 
@@ -661,7 +706,8 @@ img,picture,video{filter:none!important;opacity:1;forced-color-adjust:none;color
         </div>
       </div>
       <div>
-        <div class="rev-list" id="revList"></div>
+        <div class="rev-stack rv" id="revList" role="group" aria-label="Customer reviews"></div>
+        <div class="rev-nav"><button type="button" id="revP" aria-label="Previous review">‹</button><button type="button" id="revN" aria-label="Next review">›</button><span id="revAt" aria-live="polite"></span></div>
         <p class="live-note" id="liveNote">Showing 5-star reviews from Google.</p>
       </div>
     </div>
@@ -1030,8 +1076,13 @@ const ALL = GAL.map(g => g[0]);
 const PW = {g3:[800,1600],g1:[600,1200],fb2:[450,900],g5:[800,1600],fb3:[600,1200],g7:[450,720],fb7:[450,900],fb24:[800,1440]};
 const ALT = Object.fromEntries(GAL.map(g => [g[0], g[1]]));
 $('#gal').innerHTML = GAL.map(([f,a,c], i) => `<button class="${c}" style="--i:${i}" data-i="${f}" aria-label="View photo: ${esc(a)}"><img src="photos/w/${f}-sm.webp" srcset="photos/w/${f}-sm.webp ${PW[f][0]}w, photos/w/${f}.webp ${PW[f][1]}w" sizes="${c === 'w' ? '(max-width:860px) 90vw, 600px' : '(max-width:860px) 45vw, 300px'}" alt="${esc(a)}" loading="lazy" decoding="async"></button>`).join('');
+// Photos fade in once they have arrived (their boxes already have a fixed size, so nothing jumps)
+const fadeIn = im => { if (im.complete) return; im.classList.add('ld'); ['load','error'].forEach(t => im.addEventListener(t, () => im.classList.remove('ld'), {once:true})); };
+$$('#gal img').forEach(fadeIn);
+// once the cards have all come in, hover takes over without the entrance delay
+{ const g = $('#gal'), mo = new MutationObserver(() => { if (g.classList.contains('in')) { mo.disconnect(); setTimeout(() => g.classList.add('seen'), 1700); } }); mo.observe(g, {attributes:true, attributeFilter:['class']}); }
 const lb = $('#lb'); let cur = 0;
-const show = i => { cur = (i + ALL.length) % ALL.length; const f = ALL[cur]; $('#lbImg').src = `photos/w/${f}.webp`; $('#lbImg').alt = ALT[f]; };
+const show = i => { cur = (i + ALL.length) % ALL.length; const f = ALL[cur]; $('#lbImg').src = `photos/w/${f}.webp`; $('#lbImg').alt = ALT[f]; fadeIn($('#lbImg')); $('#lbCap').textContent = `Photo ${cur + 1} of ${ALL.length}. ${matchMedia('(hover:hover)').matches ? 'Use the arrows for the next one, or close to go back.' : 'Swipe for the next one, or close to go back.'}`; };
 $$('[data-i]').forEach(b => b.addEventListener('click', () => { show(ALL.indexOf(b.dataset.i)); openBox(lb); }));
 $('#lbX').onclick = () => lb.close(); $('#lbP').onclick = () => show(cur - 1); $('#lbN').onclick = () => show(cur + 1);
 lb.addEventListener('click', e => { if (e.target.classList.contains('lb-in')) lb.close(); });
@@ -1052,9 +1103,22 @@ const avatar = (r, cls) => r.pic ? `<img class="${cls}" src="${esc(r.pic)}" alt=
   : `<span class="${cls} ini" style="background:${COLORS[r.name.length % COLORS.length]}">${esc(r.name.trim()[0].toUpperCase())}</span>`;
 // Profile photos of more Google reviewers, for the row of faces
 const MORE_FACES = [{name:'Tina Clevenger', pic:'photos/w/rev-tc.webp'},{name:'Justin Girard', pic:'photos/w/rev-jg.webp'},{name:'susan driscoll', pic:'photos/w/rev-sd.webp'},{name:'K King', pic:'photos/w/rev-kk.webp'}];
+// The reviews sit in a stack: arrows, a tap or a swipe bring the next one to the top
+let revs = [], revTop = 0;
+function dealReviews(i){
+  const n = revs.length; revTop = (i + n) % n;
+  revs.forEach((el, k) => { const p = (k - revTop + n) % n; el.dataset.pos = Math.min(p, 3); el.setAttribute('aria-hidden', p > 0); });
+  $('#revAt').textContent = `Review ${revTop + 1} of ${n}`; $('.rev-nav').hidden = n < 2;
+}
+$('#revP').onclick = () => dealReviews(revTop - 1); $('#revN').onclick = () => dealReviews(revTop + 1);
+{ const s = $('#revList'); let x = 0, y = 0, swiped = false;
+  s.addEventListener('touchstart', e => { x = e.touches[0].clientX; y = e.touches[0].clientY; swiped = false; }, {passive:true});
+  s.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = t.clientX - x; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(t.clientY - y) * 1.5) { swiped = true; dealReviews(revTop + (dx < 0 ? 1 : -1)); } }, {passive:true});
+  s.addEventListener('click', () => { if (swiped) { swiped = false; return; } if (String(getSelection())) return; dealReviews(revTop + 1); }); }
 function renderReviews(list, total){
   const shown = list;
-  $('#revList').innerHTML = shown.map(r => `<article class="quote rv"><div class="q-top">${avatar(r,'av')}<div><b>${esc(r.name)}</b><small>${esc(r.when)}</small></div>${GLOGO}</div><div class="stars">★★★★★</div><p>“${esc(r.text)}”</p></article>`).join('');
+  $('#revList').innerHTML = shown.map(r => `<article class="quote"><div class="q-top">${avatar(r,'av')}<div><b>${esc(r.name)}</b><small>${esc(r.when)}</small></div>${GLOGO}</div><div class="stars">★★★★★</div><p>“${esc(r.text)}”</p></article>`).join('');
+  revs = $$('#revList .quote'); dealReviews(0);
   const faces = list.filter(r => r.pic).concat(MORE_FACES).slice(0,5);
   $('#faces').innerHTML = faces.map(r => avatar(r,'')).join('') + `<span class="more">+${Math.max(0,(total||29) - faces.length)} more</span>`;
 }
@@ -1755,6 +1819,20 @@ $('#pickBack').onclick = () => pick.close();
 if (!IS_PHONE) $$('a[href^="mailto:"]').filter(a => a.id !== 'failMail' && !a.closest('#picks')).forEach(a => a.addEventListener('click', e => {
   e.preventDefault(); openPicker('Quote request', 'Hi! I\'d like a quote for ', email.value.trim(), () => {}, []);
 }));
+
+// Computers: copy the number or the address with one click (the email link itself still offers a choice of mail apps)
+function copyBtn(what){
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'cp'; b.textContent = 'Copy'; b.setAttribute('aria-label', 'Copy ' + what);
+  b.onclick = async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(what); }
+    catch { const x = document.createElement('textarea'); x.value = what; x.style.cssText = 'position:fixed;opacity:0'; document.body.append(x); x.select(); ok = document.execCommand('copy'); x.remove(); b.focus(); }
+    toast(ok ? 'Copied!' : 'Couldn’t copy. Select it and press Ctrl+C.');
+  };
+  return b;
+}
+[['.ways .way[href^="mailto:"]', BIZ_EMAIL], ['.ways .way[href^="tel:"]', '(734) 757-0915']].forEach(([s, v]) => { const a = $(s), w = document.createElement('div'); w.className = 'wayw'; a.replaceWith(w); w.append(a, copyBtn(v)); });
+[['.foot a[href^="mailto:"]', BIZ_EMAIL], ['.foot a[href^="sms:"]', '(734) 757-0915']].forEach(([s, v]) => $(s).after(copyBtn(v)));
 
 const ty = $('#ty');
 function thanks(first, pref, app, mode, nPhotos, files){
