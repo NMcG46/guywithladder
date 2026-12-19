@@ -11,6 +11,7 @@
 <link rel="icon" href="photos/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="photos/brand/favicon.png" type="image/png" sizes="512x512"><link rel="apple-touch-icon" href="photos/brand/favicon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Guy With Ladder | Window, gutter and solar panel cleaning in Marshall, MI"><meta property="og:description" content="Residential and commercial window, gutter and solar panel cleaning in Marshall, Michigan and surrounding towns."><meta property="og:url" content="https://nmcg46.github.io/guywithladder/"><meta property="og:image" content="https://nmcg46.github.io/guywithladder/photos/brand/google-cover.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://nmcg46.github.io/guywithladder/photos/brand/google-cover.png">
 <link rel="preload" as="image" href="photos/w/g8-hero.webp" fetchpriority="high">
+<script>/* Links from outside (e.g. Google Business Profile) that end in #something always open at the top */(function(){if(!location.hash)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){return}var t=function(){scrollTo(0,0)};t();addEventListener('DOMContentLoaded',t);addEventListener('load',function(){t();setTimeout(t,120);setTimeout(t,500)})})();</script>
 <script>(function(){var d=document.documentElement,m=new Date().getMonth();d.dataset.season=m<2||m==11?'winter':m<5?'spring':m<8?'summer':'autumn';
 if(!/Mac|iP(hone|ad|od)/.test(navigator.userAgent))addEventListener('load',function(){setTimeout(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..800&display=swap';document.head.append(l)},300)})})();</script>
 <style>
@@ -1665,6 +1666,8 @@ if (document.documentElement.dataset.season === 'winter') {
   const go = () => setTimeout(start, 600);
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
 }
+/* Section heights settle as the page scrolls: re-aim in-page jumps so they land on target */
+document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href^="#"]');if(!l)return;var id=l.getAttribute('href').slice(1),el=id&&document.getElementById(id);if(!el)return;[700,1400,2200].forEach(function(ms){setTimeout(function(){var d=el.getBoundingClientRect().top-90;if(Math.abs(d)>24)scrollBy({top:d,behavior:'smooth'})},ms)})});
 </script>
 </body>
 </html>
