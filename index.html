@@ -37,6 +37,7 @@ body{background:var(--night);color:var(--text);font-family:var(--sans);line-heig
 a,button,summary,label{touch-action:manipulation}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
+:where(p,.hint,.err,.lead,.why,.verdict,.status){max-width:65ch}
 ::selection{background:var(--gold);color:var(--night)}
 .wrap{width:min(1180px,90%);margin-inline:auto}
 em{font-family:var(--serif);font-style:italic;font-weight:600}
@@ -226,9 +227,10 @@ dialog.lightbox::backdrop{background:rgba(4,9,15,.94)}
 .county{break-inside:avoid;margin-bottom:14px;background:var(--card-dark);border:1px solid var(--line-d);border-radius:18px;padding:20px 20px 16px}
 .county h4{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
 .county ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.county li button{min-height:40px;padding:.3rem .75rem;border:0;border-radius:999px;background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:.88rem;cursor:pointer;transition:background .3s,color .3s}
+.county li button{position:relative;min-height:44px;padding:.3rem 1.1rem;border:2px solid transparent;border-radius:999px;background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .county li button:hover{background:rgba(255,255,255,.14)}
-.county li.hit button{background:var(--gold);color:var(--night);font-weight:700}
+.county li.hit button{padding:.3rem .5rem .3rem 1.7rem;background:rgba(214,176,114,.24);border-color:var(--gold-2);color:#fff}
+.county li.hit button::before{left:.65rem}
 @media(max-width:860px){.counties{columns:2}}
 @media(max-width:640px){.map{height:min(108vw,440px)}.mapbar{flex-wrap:wrap;gap:14px;padding:14px}.locator{width:44px;height:52px}.mapbar .btn{width:100%}.tag{font-size:.68rem}.tag.main{font-size:.76rem}}
 @media(max-width:560px){.counties{columns:1}}
@@ -263,17 +265,18 @@ details p{padding:0 26px 22px;color:var(--ink-soft)}
 .way b{font-size:1.08rem;font-weight:600;overflow-wrap:anywhere}
 .way i{display:block;font-style:normal;font-size:.85rem;color:var(--muted)}
 .way .tag{margin-left:auto;flex:none;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .6rem;border-radius:999px;background:var(--gold);color:var(--night)}
+.way .tag,.pk .tag{position:static;text-shadow:none}
 .way.small{padding:16px 24px}.way.small .ic{width:40px;height:40px}
 .why{margin-top:6px;padding:20px 22px;border-radius:18px;border:1px dashed var(--line-d);color:var(--muted);font-size:.92rem}
 .why b{color:var(--text)}
 
-form{background:var(--card-dark);border:1px solid var(--line-d);border-radius:24px;padding:38px}
+form{--fp:38px;background:var(--card-dark);border:1px solid var(--line-d);border-radius:24px;padding:var(--fp)}
 form h3{font-family:var(--serif);font-weight:600;font-size:2.2rem;line-height:1;margin-bottom:6px}
 form .intro{color:var(--muted);margin-bottom:24px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .row3{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
 .field{margin-bottom:16px;position:relative}
-.lbl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;min-height:1.35rem;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .opt{font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);font-size:.8rem}
 .field input,.field textarea{width:100%;min-height:52px;padding:.85rem 1rem;border-radius:12px;border:1px solid var(--line-d);background:var(--night);color:var(--text);font:inherit;font-size:16px;transition:border-color .3s,box-shadow .3s}
 .field textarea{min-height:104px;resize:vertical}
@@ -309,8 +312,10 @@ form .intro{color:var(--muted);margin-bottom:24px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chips label{cursor:pointer;position:relative}
 .chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:inline-flex;align-items:center;min-height:42px;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--line-d);font-size:.9rem;color:var(--muted);transition:background .25s,border-color .25s,color .25s}
-.chips input:checked+span{background:rgba(214,176,114,.16);border-color:var(--gold);color:var(--gold-2);font-weight:700}
+/* Selected pills: the side padding shifts to make room for the tick, so nothing around them moves */
+.chips span{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1.3rem;border-radius:999px;border:2px solid rgba(255,255,255,.16);font-size:.9rem;font-weight:600;color:var(--muted);transition:background .25s,border-color .25s,color .25s}
+.chips input:checked+span{padding:.5rem .7rem .5rem 1.9rem;background:rgba(214,176,114,.24);border-color:var(--gold-2);color:#fff}
+.chips input:checked+span::before,.county li.hit button::before{content:"";position:absolute;left:.75rem;top:50%;width:.42rem;height:.75rem;margin-top:-.5rem;border:solid var(--gold-2);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
 .drop{display:flex;align-items:center;gap:14px;padding:18px;border:1.5px dashed rgba(214,176,114,.45);border-radius:14px;background:rgba(214,176,114,.05);cursor:pointer;transition:background .3s,border-color .3s}
 .drop:hover,.drop.over{background:rgba(214,176,114,.12);border-color:var(--gold)}
@@ -322,16 +327,47 @@ form .intro{color:var(--muted);margin-bottom:24px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:10px}
 .thumbs div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--night)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
-.thumbs button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(8,18,29,.85);color:#fff;cursor:pointer;font-size:.9rem;line-height:1}
-.send{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.send .btn{width:100%}
+.thumbs button{position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(8,18,29,.8);color:#cfd9e3;cursor:pointer;font-size:.9rem;line-height:1}
+/* Steps: the panes share one grid cell, so the card keeps one height and the main button never moves */
+.prog{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.prog button{width:100%;min-height:44px;padding:10px 0 0;border:0;border-top:4px solid rgba(255,255,255,.16);background:none;color:var(--muted);font:600 .82rem/1.25 var(--sans);text-align:left;cursor:pointer;transition:border-color .3s,color .3s}
+.prog button.done{border-color:var(--gold)}
+.prog button[aria-current]{border-color:var(--gold-2);color:var(--text)}
+.prog button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.step-h{font-size:1.15rem;font-weight:700;line-height:1.3;margin:0 0 18px}
+.step-h:focus{outline:none}
+.panes{display:grid}
+.pane{grid-area:1/1;visibility:hidden}
+.pane.on{visibility:visible;animation:pane .35s cubic-bezier(.22,1,.36,1)}
+@keyframes pane{from{opacity:0}}
+.field input,.field textarea{scroll-margin:100px 0 150px}
+.fbar{position:sticky;bottom:0;z-index:20;margin:14px calc(var(--fp)*-1) calc(var(--fp)*-1);padding:12px var(--fp) calc(16px + env(safe-area-inset-bottom));background:var(--card-dark);border-top:1px solid var(--line-d);border-radius:0 0 23px 23px}
+.status{min-height:2.8em;display:flex;align-items:center;font-size:.88rem;line-height:1.4;color:var(--muted);margin-bottom:8px}
+.status.need{color:var(--gold-2);font-weight:600}
+.fbtns{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fbtns .btn{margin-left:auto;min-width:210px;min-height:52px;padding-inline:1.1rem}
+.fbtns .btn[aria-disabled=true]{background:rgba(214,176,114,.16);color:var(--gold-2);border-color:rgba(214,176,114,.45);box-shadow:none}
+.quiet{background:none;border:0;min-height:44px;padding:.5rem .6rem .5rem 0;color:var(--muted);font:600 .9rem var(--sans);text-align:left;cursor:pointer}
+.quiet:hover{color:var(--text);text-decoration:underline}
+.quiet:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.quiet[hidden]{display:none}
+.ty .ty-foot{margin-top:20px;padding-top:10px;border-top:1px solid var(--line-d)}
+.alt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;color:var(--muted);font-size:.9rem;margin-bottom:8px}
+.alt[hidden]{display:none}
+.err{font-size:.85rem;line-height:1.4;margin-top:6px;color:#ffb4a6}
+.err:empty{display:none}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));z-index:80;transform:translate(-50%,16px);opacity:0;visibility:hidden;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 20px;border-radius:999px;background:var(--ivory);color:var(--ink);font-weight:700;font-size:.92rem;white-space:nowrap;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);transition:opacity .25s,transform .25s,visibility .25s}
+#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#toast button{min-height:44px;padding:0 6px;border:0;background:none;color:#7a5517;font:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:940px){#toast{bottom:calc(150px + env(safe-area-inset-bottom))}}
+@media(max-height:500px){.fbar{position:static}}
+@media(prefers-reduced-motion:reduce){.pane.on{animation:none}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 #fail .btn{width:100%;margin-top:10px}
-#sendMain{grid-column:1/-1}
 .invalid{border-color:#e07a6a!important}
 #photoHint{margin-top:8px}
-@media(max-width:940px){.contact-grid{grid-template-columns:1fr}form{padding:28px 20px}}
-@media(max-width:560px){.row,.row3,.send{grid-template-columns:1fr;gap:0}.send{gap:10px}}
+@media(max-width:940px){.contact-grid{grid-template-columns:1fr}form{--fp:20px;padding-top:28px}}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr;gap:0}.prog button{font-size:.74rem}.fbtns .btn{min-width:190px}}
 
 /* Thank-you modal */
 dialog.thanks{margin:auto;border:1px solid rgba(214,176,114,.4);border-radius:26px;background:var(--night-2);color:var(--text);width:min(520px,92vw);padding:0;box-shadow:0 60px 120px -40px rgba(0,0,0,.9);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
@@ -381,7 +417,9 @@ footer{background:#050b12;border-top:1px solid var(--line-d);padding:70px 0 40px
 .mbar a.c{flex:.7;color:var(--text)}
 @media(max-width:860px){.mbar{display:flex}}
 /* out of the way while they type, so it never covers a box or a suggestion */
-.mbar{transition:visibility 0s .4s}   /* come back late, so it never lands under a finger mid-tap */
+.mbar{transition:visibility 0s .4s,opacity .3s .1s}
+.formview .mbar{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}   /* the form has its own button at the bottom */
+   /* come back late, so it never lands under a finger mid-tap */
 body:has(#qf input:not([type=checkbox],[type=radio],[type=file]):focus) .mbar,body:has(#qf textarea:focus) .mbar{visibility:hidden;transition:none}
 
 /* Phone preview (only shown inside the Claude viewer, never on the live site) */
@@ -685,21 +723,32 @@ img,picture,video{filter:none!important;opacity:1;forced-color-adjust:none;color
       <form id="qf" class="rv" novalidate autocomplete="on">
         <h3>Quote request</h3>
         <p class="intro">Only your name and a phone or email are needed. Tap a box and your phone can fill it in.</p>
-        <p class="saved" id="saved" hidden>Filled in from last time, saved only on this device. <button type="button" class="linkbtn" id="clearSaved">Clear</button></p>
+        <p class="saved" id="saved" hidden>Filled in from last time, saved only on this device. <button type="button" class="quiet" id="clearSaved">Clear</button><span id="clearAsk" hidden><br><b>Clear everything you filled in?</b> <button type="button" class="quiet" id="clearYes">Yes, clear it</button> <button type="button" class="linkbtn" id="clearNo">Keep it</button></span></p>
+
+        <ol class="prog" aria-label="Steps">
+          <li><button type="button" data-go="1" aria-current="step">1. Contact info</button></li>
+          <li><button type="button" data-go="2">2. Services &amp; property</button></li>
+          <li><button type="button" data-go="3">3. Photos &amp; details</button></li>
+        </ol>
+        <h4 class="step-h" id="stepH" tabindex="-1">Step 1 of 3: Contact info</h4>
+
+        <div class="panes">
+        <div class="pane on" data-step="1" role="group" aria-labelledby="stepH">
 
         <div class="row">
-          <div class="field"><label class="lbl" for="name">Name</label><input id="name" name="name" required autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="First and last name"></div>
-          <div class="field"><label class="lbl" for="phone">Phone</label><input id="phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" enterkeyhint="next" placeholder="(269) 555-0123"></div>
+          <div class="field"><label class="lbl" for="name">Name</label><input id="name" name="name" required autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="First and last name" aria-describedby="nameErr"><p class="err" id="nameErr" aria-live="polite"></p></div>
+          <div class="field"><label class="lbl" for="phone">Phone <span class="opt">phone or email</span></label><input id="phone" name="phone" type="tel" inputmode="tel" aria-describedby="phoneErr" autocomplete="tel" enterkeyhint="next" placeholder="(734) 555-0199"><p class="err" id="phoneErr" aria-live="polite"></p></div>
         </div>
 
         <div class="field">
           <label class="lbl" for="email">Email <span class="opt">optional</span></label>
-          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="you@example.com">
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="you@example.com" aria-describedby="emailErr">
+          <p class="err" id="emailErr" aria-live="polite"></p>
           <div class="sugg" id="emailSugg" aria-live="polite"></div>
         </div>
 
         <div class="field">
-          <label class="lbl" for="street">Address</label>
+          <label class="lbl" for="street">Address <span class="opt">optional</span></label>
           <div class="addr">
             <input id="street" name="street" autocomplete="address-line1" enterkeyhint="next" placeholder="Street address" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="addrList">
             <button type="button" class="locbtn" id="locBtn" aria-label="Fill in my address from my location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg><span>Locate me</span></button>
@@ -713,13 +762,22 @@ img,picture,video{filter:none!important;opacity:1;forced-color-adjust:none;color
         </div>
         <div class="row3">
           <div class="field"><label class="lbl" for="town">Town</label><input id="town" name="town" list="townList" autocomplete="address-level2" autocapitalize="words" enterkeyhint="next" placeholder="Marshall"></div>
-          <div class="field"><label class="lbl" for="zip">ZIP</label><input id="zip" name="zip" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="postal-code" enterkeyhint="next" placeholder="49068"></div>
+          <div class="field"><label class="lbl" for="zip">ZIP</label><input id="zip" name="zip" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="postal-code" enterkeyhint="next" placeholder="49068" aria-describedby="zipErr"><p class="err" id="zipErr" aria-live="polite"></p></div>
         </div>
         <datalist id="townList"></datalist>
         <div class="hint" id="townHint" aria-live="polite" style="margin:-8px 0 14px"></div>
 
-        <div class="lbl">Services needed</div>
-        <div class="chips" id="chips">
+        <div class="lbl" id="prefL">Best way to reach you</div>
+        <div class="chips" id="prefChips" role="radiogroup" aria-labelledby="prefL">
+          <label><input type="radio" name="contact_preference" value="Text" checked><span>Text</span></label>
+          <label><input type="radio" name="contact_preference" value="Email"><span>Email</span></label>
+          <label><input type="radio" name="contact_preference" value="Call"><span>Call</span></label>
+        </div>
+        </div>
+
+        <div class="pane" data-step="2" role="group" aria-labelledby="stepH">
+        <div class="lbl" id="svcL">Services needed <span class="opt">pick all that apply</span></div>
+        <div class="chips" id="chips" role="group" aria-labelledby="svcL">
           <label><input type="checkbox" name="service" value="Windows"><span>Windows</span></label>
           <label><input type="checkbox" name="service" value="Storefront"><span>Storefront</span></label>
           <label><input type="checkbox" name="service" value="Screens & tracks"><span>Screens &amp; tracks</span></label>
@@ -728,20 +786,17 @@ img,picture,video{filter:none!important;opacity:1;forced-color-adjust:none;color
           <label><input type="checkbox" name="service" value="Specialty"><span>Specialty</span></label>
         </div>
 
+        <div class="field" id="specField" hidden><label class="lbl" for="spec">Specialty details <span class="opt">what needs cleaning</span></label><textarea id="spec" name="specialty_details" placeholder="Tell us what the job is…"></textarea></div>
         <div class="row">
-          <div><div class="lbl">Property</div>
-            <div class="chips"><label><input type="radio" name="property_type" value="Home" checked><span>Home</span></label><label><input type="radio" name="property_type" value="Business"><span>Business</span></label></div></div>
-          <div><div class="lbl">Stories <span class="opt">optional</span></div>
-            <div class="chips"><label><input type="radio" name="stories" value="1"><span>1</span></label><label><input type="radio" name="stories" value="2"><span>2</span></label><label><input type="radio" name="stories" value="3+"><span>3+</span></label><label><input type="checkbox" name="walkout" value="Walkout basement"><span>Walkout basement</span></label></div></div>
+          <div><div class="lbl" id="propL">Property type</div>
+            <div class="chips" role="radiogroup" aria-labelledby="propL"><label><input type="radio" name="property_type" value="Home" checked><span>Home</span></label><label><input type="radio" name="property_type" value="Business"><span>Business</span></label></div></div>
+          <div><div class="lbl" id="storL">Stories <span class="opt">optional</span></div>
+            <div class="chips" role="group" aria-labelledby="storL"><label><input type="radio" name="stories" value="1"><span>1</span></label><label><input type="radio" name="stories" value="2"><span>2</span></label><label><input type="radio" name="stories" value="3+"><span>3+</span></label><label><input type="checkbox" name="walkout" value="Walkout basement"><span>Walkout basement</span></label></div></div>
         </div>
 
-        <div class="lbl">Best way to reach you</div>
-        <div class="chips" id="prefChips">
-          <label><input type="radio" name="contact_preference" value="Text" checked><span>Text</span></label>
-          <label><input type="radio" name="contact_preference" value="Email"><span>Email</span></label>
-          <label><input type="radio" name="contact_preference" value="Call"><span>Call</span></label>
         </div>
 
+        <div class="pane" data-step="3" role="group" aria-labelledby="stepH">
         <div class="field">
           <div class="lbl">Photos <span class="opt">optional, up to 8</span></div>
           <label class="drop" id="drop" for="photos">
@@ -753,13 +808,20 @@ img,picture,video{filter:none!important;opacity:1;forced-color-adjust:none;color
           <div class="hint" id="photoHint" aria-live="polite"></div>
         </div>
 
-        <div class="field" id="specField" hidden><label class="lbl" for="spec">Specialty details <span class="opt">what needs cleaning</span></label><textarea id="spec" name="specialty_details" placeholder="Tell us what the job is…"></textarea></div>
         <div class="field"><label class="lbl" for="msg">Details <span class="opt">optional</span></label><textarea id="msg" name="message" placeholder="Approximate number of windows, anything we should know…"></textarea></div>
 
         <input class="hp" type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="send" id="sendBtns">
-          <button type="submit" class="btn btn-gold" data-via="send" id="sendMain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Send my request</span></button>
-          <button type="submit" class="btn btn-line" data-via="text" id="sendAlt">Text it instead</button>
+        <div class="alt" id="altRow"><span>Rather text? Messages opens with your request filled in. You just tap Send.</span><button type="submit" class="btn btn-line" data-via="text" id="sendAlt">Text it instead</button></div>
+        </div>
+        </div>
+
+        <div class="fbar" id="sendBtns">
+          <p class="status" id="status" aria-live="polite">Enter your name and a phone number or email to continue.</p>
+          <div class="fbtns">
+            <button type="button" class="quiet" id="stepBack" hidden>‹ Back</button>
+            <button type="button" class="btn btn-gold" id="stepNext" aria-disabled="true" aria-describedby="status">Continue</button>
+            <button type="submit" class="btn btn-gold" data-via="send" id="sendMain" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Send my request</span></button>
+          </div>
         </div>
       </form>
     </div>
@@ -803,22 +865,22 @@ img,picture,video{filter:none!important;opacity:1;forced-color-adjust:none;color
 <dialog class="thanks" id="sp" aria-labelledby="spH">
   <div class="ty">
     <h3 id="spH">Add your photos</h3>
-    <p class="lead" id="spLead">Next, your phone asks which app to use. Pick Messages, then send it to:</p>
+    <p class="lead" id="spLead">Next: your phone asks which app to use. Pick Messages, send it to the number below, and tap Send.</p>
     <div class="last" id="spTo"></div>
     <button class="btn btn-gold" id="spGo" type="button">Choose app and attach photos</button>
     <button class="btn btn-line" id="spNo" type="button">Send without photos</button>
-    <button class="btn btn-line" id="spBack" type="button">Back to the form</button>
+    <div class="ty-foot"><button class="quiet" id="spBack" type="button">‹ Back to the form</button></div>
   </div>
 </dialog>
 
 <dialog class="thanks" id="fail" aria-labelledby="failH">
   <div class="ty">
     <h3 id="failH">Not sent</h3>
-    <p class="lead" id="failLead">We couldn’t send your request from this page. Your details are still here. Send it one of these ways:</p>
+    <p class="lead" id="failLead">We couldn’t send your request from this page. Your details are still here. Next: pick a way below, then tap Send in the app that opens.</p>
     <a class="btn btn-gold" id="failText">Text it to (734) 757-0915</a>
     <a class="btn btn-line" id="failMail">Email it to us</a>
     <a class="btn btn-line" href="tel:+17347570915">Call (734) 757-0915</a>
-    <button class="btn btn-line" id="failBack" type="button">Back to the form</button>
+    <div class="ty-foot"><button class="quiet" id="failBack" type="button">‹ Back to the form</button></div>
   </div>
 </dialog>
 
@@ -827,7 +889,7 @@ img,picture,video{filter:none!important;opacity:1;forced-color-adjust:none;color
     <h3 id="pickH">Send it your way</h3>
     <p class="lead" id="pickLead">Pick the email you use. It opens a new email to us with your request already filled in.</p>
     <div class="picks" id="picks"></div>
-    <button class="btn btn-line" id="pickBack" type="button" style="width:100%">Close</button>
+    <div class="ty-foot"><button class="quiet" id="pickBack" type="button">‹ Close</button></div>
   </div>
 </dialog>
 
@@ -845,6 +907,8 @@ img,picture,video{filter:none!important;opacity:1;forced-color-adjust:none;color
     <div class="foot-bot"><span>© <span id="yr"></span> Guy With Ladder L.L.C.</span><span>Marshall, Michigan</span></div>
   </div>
 </footer>
+
+<div id="toast" role="status"></div>
 
 <nav class="mbar" aria-label="Quick contact">
   <a href="sms:+17347570915?&amp;body=Hi!%20I'd%20like%20a%20quote%20for%20" class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Text us</a>
@@ -872,6 +936,57 @@ const smsLink = body => `sms:${BIZ_PHONE}?&body=${encodeURIComponent(body)}`;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('#yr').textContent = new Date().getFullYear();
+
+/* ---------- Pop-ups, the Back button and scroll position ----------
+   One history entry stands for "a pop-up is open", shared by pop-ups that follow each other.
+   nav.trail lists the form steps gone through, each as [step, position in the history], so Back walks through them
+   even when in-page links were tapped in between. */
+const nav = {trail:[[1, 0]], pos:0, back:false, y:0};
+const push = box => { nav.pos++; history.pushState(state(box), ''); };
+const boxOpen = () => document.querySelector('dialog[open]');
+const state = box => ({gwl:1, trail:nav.trail, pos:nav.pos, box:!!box});
+const inBox = () => !!(history.state && history.state.box);
+const jump = y => { if (Math.abs(scrollY - y) > 1) scrollTo({top:y, behavior:'instant'}); };
+function openBox(d){
+  if (!inBox() || nav.back) nav.y = scrollY;
+  if (!inBox()) push(true);
+  d.showModal ? d.showModal() : d.setAttribute('open','');
+}
+$$('dialog').forEach(d => {
+  d.addEventListener('close', () => {
+    if (boxOpen()) return;   // another pop-up took over
+    jump(nav.y);
+    if (inBox() && !nav.back) { nav.back = true; history.back(); }
+  });
+  // Tab stays inside the pop-up
+  d.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const f = [...d.querySelectorAll('a[href],button,input,textarea')].filter(x => !x.disabled && x.offsetParent !== null); if (!f.length) return;
+    const a = f[0], z = f[f.length - 1], on = document.activeElement;
+    if (e.shiftKey && (on === a || !f.includes(on))) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && (on === z || !f.includes(on))) { e.preventDefault(); a.focus(); }
+  });
+});
+addEventListener('popstate', e => {
+  if (nav.back) {   // our own step back after a pop-up closed
+    nav.back = false; nav.pos--;
+    if (boxOpen()) push(true); else jump(nav.y);
+    return;
+  }
+  const s = e.state, d = boxOpen();
+  if (d) d.close();
+  if (!s || !s.gwl) { nav.pos++; return history.replaceState(state(), ''); }   // an in-page link: stay on the same form step
+  nav.pos = s.pos; nav.trail = s.trail;
+  if (s.box) history.replaceState(state(), '');
+  const n = s.trail[s.trail.length - 1][0]; if (n !== step) showStep(n);
+});
+// Small message at the bottom, with an optional button
+let toastT;
+function toast(text, btn, act){
+  const b = $('#toast'); b.textContent = text; clearTimeout(toastT);
+  if (btn) { const x = document.createElement('button'); x.type = 'button'; x.textContent = btn; x.onclick = () => { b.classList.remove('on'); act(); }; b.append(x); }
+  b.classList.add('on'); toastT = setTimeout(() => b.classList.remove('on'), btn ? 6000 : 2200);
+}
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.08, rootMargin:'0px 0px -8% 0px'});
 // Cards in the same row come in one after another, then lose the delay so hover stays snappy
@@ -917,7 +1032,7 @@ const ALT = Object.fromEntries(GAL.map(g => [g[0], g[1]]));
 $('#gal').innerHTML = GAL.map(([f,a,c], i) => `<button class="${c}" style="--i:${i}" data-i="${f}" aria-label="View photo: ${esc(a)}"><img src="photos/w/${f}-sm.webp" srcset="photos/w/${f}-sm.webp ${PW[f][0]}w, photos/w/${f}.webp ${PW[f][1]}w" sizes="${c === 'w' ? '(max-width:860px) 90vw, 600px' : '(max-width:860px) 45vw, 300px'}" alt="${esc(a)}" loading="lazy" decoding="async"></button>`).join('');
 const lb = $('#lb'); let cur = 0;
 const show = i => { cur = (i + ALL.length) % ALL.length; const f = ALL[cur]; $('#lbImg').src = `photos/w/${f}.webp`; $('#lbImg').alt = ALT[f]; };
-$$('[data-i]').forEach(b => b.addEventListener('click', () => { show(ALL.indexOf(b.dataset.i)); lb.showModal ? lb.showModal() : lb.setAttribute('open',''); }));
+$$('[data-i]').forEach(b => b.addEventListener('click', () => { show(ALL.indexOf(b.dataset.i)); openBox(lb); }));
 $('#lbX').onclick = () => lb.close(); $('#lbP').onclick = () => show(cur - 1); $('#lbN').onclick = () => show(cur + 1);
 lb.addEventListener('click', e => { if (e.target.classList.contains('lb-in')) lb.close(); });
 lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
@@ -1046,7 +1161,7 @@ function layout(){
 function pickTown(name){
   picked = pins.find(p => p.name === name) || null;
   pins.forEach(p => { p.el.classList.toggle('on', p === picked); p.tag.classList.toggle('on', p === picked); p.el.setAttribute('aria-pressed', p === picked); if (picked) p.el.tabIndex = p === picked ? 0 : -1; });
-  $$('.county li').forEach(li => li.classList.toggle('hit', !!picked && li.dataset.t === picked.name.toLowerCase()));
+  $$('.county li').forEach(li => { const on = !!picked && li.dataset.t === picked.name.toLowerCase(); li.classList.toggle('hit', on); li.firstChild.setAttribute('aria-pressed', on); });
   $('#pickName').textContent = picked ? picked.name : 'Tap a town on the map';
   $('#pickSub').textContent = picked ? `${picked.county} · in our service area` : 'Or pick it from the list below.';
   $('#pickQuote').textContent = picked ? `Get a quote in ${picked.name}` : 'Request a quote';
@@ -1325,7 +1440,12 @@ function addFiles(files){
   drawThumbs();
 }
 pin.addEventListener('change', () => { addFiles(pin.files); pin.value = ''; });
-thumbs.addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; URL.revokeObjectURL(PHOTOS[b.dataset.x].url); PHOTOS.splice(b.dataset.x,1); drawThumbs(); photoHint.textContent = ''; });
+thumbs.addEventListener('click', e => {
+  const b = e.target.closest('[data-x]'); if (!b) return;
+  const i = +b.dataset.x, p = PHOTOS.splice(i, 1)[0]; drawThumbs(); photoHint.textContent = '';
+  toast('Photo removed', 'Undo', () => { if (PHOTOS.length < 8) { PHOTOS.splice(i, 0, p); drawThumbs(); } });
+  setTimeout(() => { if (!PHOTOS.includes(p)) URL.revokeObjectURL(p.url); }, 8000);   // after the undo has gone
+});
 ['dragenter','dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
 ['dragleave','drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
@@ -1356,9 +1476,85 @@ const KEY = 'gwl-quote-draft', TXT = ['name','phone','email','street','town','zi
 TXT.push('specialty_details');
 const KEEP = 7 * 24 * 60 * 60 * 1000;
 let sentDone = false;   // set by a confirmed send, so leaving the page doesn't save it again
+
+if ('IntersectionObserver' in window) new IntersectionObserver(es => document.documentElement.classList.toggle('formview', es[es.length-1].isIntersecting)).observe(form);
+/* ---------- Steps, the line above the main button, and messages under the boxes ---------- */
+const STEPS = ['Contact info', 'Services & property', 'Photos & details'];
+const touched = new Set(); let step = 1, tried = false, busy = '', addrAsked = false;
+const prefNow = () => (form.querySelector('input[name=contact_preference]:checked')||{}).value;
+// What still stops the request: [box, how to fix it]. A name plus a phone number or an email address is enough.
+function check(){
+  const ph = phone.value.replace(/\D/g,''), em = email.value.trim(), bad = [];
+  if (!form.elements.name.value.trim()) bad.push(['name', 'Enter your name, like Sam Smith.']);
+  if (ph ? ph.length < 10 : !em && prefNow() !== 'Email') bad.push(['phone', ph ? 'Enter a 10-digit phone number including area code, like (734) 555-0199.' : 'Enter a 10-digit phone number, or an email address below, so we can reply.']);
+  if (em ? !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em) : prefNow() === 'Email') bad.push(['email', em ? 'Enter the full email address, like sam@gmail.com.' : 'Enter your email address, or pick Text or Call below and enter a phone number.']);
+  return bad;
+}
+function refresh(){
+  const bad = Object.fromEntries(check()), n = Object.keys(bad).length, ph = phone.value.replace(/\D/g,'');
+  ['name','phone','email'].forEach(id => {
+    const el = $('#' + id), msg = bad[id] && (tried || (touched.has(id) && el.value.trim())) ? bad[id] : '';
+    if ($('#' + id + 'Err').textContent !== msg) $('#' + id + 'Err').textContent = msg;
+    el.classList.toggle('invalid', !!msg); el.setAttribute('aria-invalid', !!msg);
+  });
+  const z = zip.value.length && zip.value.length < 5 && touched.has('zip');
+  $('#zipErr').textContent = z ? 'Enter all 5 digits, like 49068, or leave it empty.' : '';
+  let s;
+  if (busy) s = busy;
+  else if (n) {
+    const way = ph && bad.phone ? `${10 - ph.length} more digit${ph.length === 9 ? '' : 's'} of your phone number`
+      : bad.email ? (email.value.trim() ? 'the rest of your email address' : 'your email address') : bad.phone ? 'a phone number or email' : '';
+    s = 'Enter ' + [bad.name && 'your name', way].filter(Boolean).join(' and ') + ' to continue.';
+  }
+  else if (step === 1) s = !ph && prefNow() !== 'Email' ? 'Next: tap Continue. With no phone number, we’ll reply by email.' : 'Next: tap Continue to pick your services.';
+  else if (step === 2) s = $('#chips input:checked') ? 'Next: tap Continue to add photos and details.' : 'Pick the services you need. Not sure? Tap Continue and tell us in Details.';
+  else if (sentDone) s = 'Sent. There’s nothing else you need to do.';
+  else s = SEND_URL ? `Next: tap Send my request. It comes straight to us, and we reply by ${{Email:'email', Call:'phone'}[prefNow()] || 'text'}.` : 'Next: tap Send my request, then pick how to send it.';
+  const line = $('#status'); if (line.textContent !== s) line.textContent = s;
+  line.classList.toggle('need', !!n && !busy);
+  $('#stepNext').setAttribute('aria-disabled', !!n);
+  $$('.prog button').forEach(b => { const i = +b.dataset.go; b.classList.toggle('done', i < step); i === step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+}
+function showStep(n, focus){
+  if (n > 1 && check().length) { n = 1; nav.trail = [[1, nav.pos]]; history.replaceState(state(inBox()), ''); }
+  step = n;
+  $$('.pane').forEach(p => p.classList.toggle('on', +p.dataset.step === n));
+  $('#stepH').textContent = `Step ${n} of 3: ${STEPS[n-1]}`;
+  $('#stepBack').hidden = n === 1; $('#stepNext').hidden = n === 3; $('#sendMain').hidden = n !== 3;
+  refresh();
+  if (focus) $('#stepH').focus({preventScroll:true});
+}
+// Step 1 has to be right before moving on or sending. Problems are shown where they can be fixed.
+function ready(){
+  const bad = check(), st = streetEl.value.trim();
+  if (bad.length) { tried = true; if (step !== 1) goStep(1); refresh(); $('#' + bad[0][0]).focus(); return false; }
+  // Ask once about an address with no house number; a second tap goes on with it as it is
+  if (!addrAsked && st && !/\d/.test(st)) {
+    addrAsked = true; if (step !== 1) goStep(1);
+    say('No house number yet. Add it, or tap Continue again to leave it as it is.', 'warn'); streetEl.classList.add('invalid'); streetEl.focus(); return false;
+  }
+  if (!phone.value.trim() && prefNow() !== 'Email') { const r = form.querySelector('input[name=contact_preference][value=Email]'); r.checked = true; r.dispatchEvent(new Event('change', {bubbles:true})); }
+  return true;
+}
+function goStep(n){
+  if (n === step) return;
+  if (n > step) { if (step === 1 && !ready()) return; nav.trail = [...nav.trail, [n, nav.pos + 1]]; push(); }
+  else {
+    const was = nav.trail.find(x => x[0] === n);
+    if (was && was[1] < nav.pos) return history.go(was[1] - nav.pos);   // popstate shows the step
+    nav.trail = [...nav.trail.filter(x => x[0] < n), [n, nav.pos]]; history.replaceState(state(), '');
+  }
+  showStep(n, true);
+  const top = form.getBoundingClientRect().top; if (top < 0 || top > innerHeight / 2) form.scrollIntoView({block:'start'});
+}
+$('#stepNext').onclick = () => goStep(step + 1);
+$('#stepBack').onclick = () => goStep(step - 1);
+$('.prog').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) goStep(+b.dataset.go); });
+[form.elements.name, phone, email, zip].forEach(el => el.addEventListener('change', () => { touched.add(el.id); refresh(); }));
 const stored = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
 const forget = () => { try { localStorage.removeItem(KEY); } catch {} };
 function save(){
+  refresh();
   try {
     const d = {}; TXT.forEach(n => d[n] = form.elements[n].value);
     d.service = $$('#chips input:checked').map(i => i.value);
@@ -1391,14 +1587,19 @@ addEventListener('pagehide', leaving);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leaving(); });
 // Next visit: show that the details came from this device, with a way to wipe them
 if (form.elements.name.value || phone.value) $('#saved').hidden = false;
-$('#clearSaved').onclick = () => {
-  forget();
+const askClear = on => { $('#clearAsk').hidden = !on; $('#clearSaved').hidden = on; };
+$('#clearSaved').onclick = () => { askClear(true); $('#clearNo').focus(); };
+$('#clearNo').onclick = () => { askClear(false); $('#clearSaved').focus(); };
+$('#clearYes').onclick = () => {
+  forget(); askClear(false); touched.clear(); tried = addrAsked = false;
   form.reset(); syncSpec(); PHOTOS.splice(0).forEach(p => URL.revokeObjectURL(p.url)); drawThumbs();
   areaHint(); say(''); mapBox.hidden = true; placed = guessed = ''; $('#saved').hidden = true;
+  email.closest('.field').querySelector('.opt').textContent = 'optional';
+  goStep(1); refresh(); toast('Cleared'); form.elements.name.focus({preventScroll:true});
 };
+{ const s = history.state; if (s && s.gwl) { nav.pos = s.pos; nav.trail = check().length ? [[1, s.pos]] : s.trail; } history.replaceState(state(), ''); showStep(nav.trail[nav.trail.length - 1][0]); }
 const IS_PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
-$('#sendAlt').hidden = !IS_PHONE;   // computers can't open a text message
-if (!IS_PHONE) $('#sendMain').style.marginBottom = '0';
+$('#altRow').hidden = !IS_PHONE;   // computers can't open a text message
 
 // Preferred contact: Email needs an email address
 form.addEventListener('change', e => { if (e.target.name === 'contact_preference') email.closest('.field').querySelector('.opt').textContent = e.target.value === 'Email' ? 'needed for email replies' : 'optional'; });
@@ -1411,42 +1612,26 @@ function summary(){
   return [`Quote request`, `Name: ${f.name.value.trim()}`, f.phone.value.trim() && `Phone: ${f.phone.value.trim()}`, f.email.value.trim() && `Email: ${f.email.value.trim()}`, addr && `Address: ${addr}`, `Services: ${svc}`, `Property: ${val('property_type')}${val('stories') ? `, ${val('stories')} stories` : ''}${f.walkout.checked ? ', walkout basement' : ''}`, `Reach me by: ${val('contact_preference')}`, f.specialty_details.value.trim() && `Specialty: ${f.specialty_details.value.trim()}`, f.message.value.trim() && `Details: ${f.message.value.trim()}`].filter(Boolean).join('\n');
 }
 
-let addrAsked = false, sending = false;
+let sending = false;
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (sending) return;
   const via = (e.submitter && e.submitter.dataset.via) || 'send';
-  const name = form.elements.name.value.trim(), ph = phone.value.replace(/\D/g,''), em = email.value.trim();
-  let pref = (form.querySelector('input[name=contact_preference]:checked')||{}).value;
-  const emOk = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em);
-  // A name plus a phone number or an email address is enough
-  const phBad = ph.length ? ph.length < 10 : !emOk;
-  const emBad = (em && !emOk) || (pref === 'Email' && !em);
-  form.elements.name.classList.toggle('invalid', !name); phone.classList.toggle('invalid', phBad);
-  email.classList.toggle('invalid', emBad);
-  if (!name) return form.elements.name.focus();
-  if (phBad) return phone.focus();
-  if (emBad) return email.focus();
-  if (!ph && pref !== 'Email') { pref = 'Email'; const r = form.querySelector('input[name=contact_preference][value=Email]'); r.checked = true; r.dispatchEvent(new Event('change', {bubbles:true})); }
-  // Ask once about an address with no house number; a second tap sends it as it is
-  const st = streetEl.value.trim();
-  if (!addrAsked && st && !/\d/.test(st)) {
-    addrAsked = true; say('No house number yet. Add it, or tap send again to send it as it is.', 'warn'); streetEl.classList.add('invalid'); return streetEl.focus();
-  }
-
+  if (!ready()) return;
+  const name = form.elements.name.value.trim(), em = email.value.trim(), pref = prefNow();
   const text = summary(), first = name.split(' ')[0], n = PHOTOS.length;
   const subject = 'Quote request from ' + name;
   if (via === 'text') {
     const files = n ? await photoFiles() : [];
     const done = (app, mode) => { thanks(first, pref, app, mode, n, files); save(); };
-    const openApp = () => { location.href = smsLink(text); done('messages app', 'app'); };
+    const openApp = () => { done('messages app', 'app'); location.href = smsLink(text); };
     if (n && CAN_FILES && navigator.canShare({files})) return askShare(files, text, openApp, done);
     return openApp();
   }
 
   const btn = $('#sendMain'), label = btn.querySelector('span');
   if (!SEND_URL) { save(); return showFail(subject, text, em, n ? await photoFiles() : [], 'choose'); }
-  sending = true; btn.disabled = true; label.textContent = 'Sending…';
+  sending = true; btn.disabled = true; label.textContent = 'Sending…'; busy = 'Sending your request. Keep this page open.'; refresh();
   const files = n ? await photoFiles() : [];
   let ok = false, slow = false, missed = files;
   if (!$('#honey').value) {
@@ -1460,7 +1645,7 @@ form.addEventListener('submit', async e => {
     const msg = form.elements.message.value.trim(); if (msg) data.Details = msg;
     const {sent, list} = await packPhotos(files);
     if (n) {
-      label.textContent = 'Sending photos…';
+      label.textContent = 'Sending photos…'; busy = `Sending your request and ${n} photo${n>1?'s':''}. Keep this page open.`; refresh();
       data._photos = list;
       data.Photos = `${list.length} of ${n} attached` + (list.length < n ? '. The customer was asked to send the rest separately.' : '');
     }
@@ -1475,32 +1660,32 @@ form.addEventListener('submit', async e => {
     } catch (err) { slow = err.name === 'AbortError'; }   // no answer: it may or may not have arrived
     clearTimeout(t);
   }
-  sending = false; btn.disabled = false; label.textContent = 'Send my request';
-  if (ok) { thanks(first, pref, '', 'sent', n, missed); sentDone = true; $('#saved').hidden = true; return forget(); }
+  sending = false; btn.disabled = false; label.textContent = 'Send my request'; busy = ''; refresh();
+  if (ok) { thanks(first, pref, '', 'sent', n, missed); sentDone = true; $('#saved').hidden = true; refresh(); return forget(); }
   save(); showFail(subject, text, em, files, slow);
 });
 
 const fail = $('#fail');
 function showFail(subject, text, em, files, why){   // why: 'choose' (no sender set up), true (no answer) or false (refused)
   $('#failH').textContent = why === 'choose' ? 'One more tap' : why ? 'Not confirmed' : 'Not sent';
-  $('#failLead').textContent = why === 'choose' ? 'Your request is written up. It isn’t sent yet. Send it one of these ways:'
-    : (why ? 'We didn’t get an answer, so your request may not have reached us.' : 'We couldn’t send your request from this page.') + ' Your details are still here. Send it one of these ways:';
+  $('#failLead').textContent = why === 'choose' ? 'Your request is written up. It isn’t sent yet. Next: pick a way below, then tap Send in the app that opens.'
+    : (why ? 'We didn’t get an answer, so your request may not have reached us.' : 'We couldn’t send your request from this page.') + ' Your details are still here. Next: pick a way below, then tap Send in the app that opens.';
   const t = $('#failText'), m = $('#failMail');
   t.hidden = !IS_PHONE; t.href = smsLink(text); m.href = mailLink(subject, text);
   // a text or email link can't carry photos, so with photos picked the phone's share sheet does it
   const share = IS_PHONE && files.length > 0 && CAN_FILES && navigator.canShare({files});
   const done = (app, mode) => { thanks(form.elements.name.value.trim().split(' ')[0], (form.querySelector('input[name=contact_preference]:checked')||{}).value, app, mode, files.length, files); save(); };
   t.onclick = e => {
-    if (!share) return setTimeout(() => fail.close(), 200);
+    if (!share) return setTimeout(() => { fail.close(); done('messages app', 'app'); }, 200);   // the link opens the app; say what to do there
     e.preventDefault(); fail.close();
-    askShare(files, text, () => { location.href = smsLink(text); done('messages app', 'app'); }, done);
+    askShare(files, text, () => { done('messages app', 'app'); location.href = smsLink(text); }, done);
   };
   m.onclick = e => {
-    if (IS_PHONE && !share) return setTimeout(() => fail.close(), 200);
+    if (IS_PHONE && !share) return setTimeout(() => { fail.close(); done('email app', 'app'); }, 200);
     e.preventDefault(); fail.close();   // computers: offer Gmail, Outlook, Yahoo, mail app or copy
     openPicker(subject, text, em, done, files);
   };
-  fail.showModal ? fail.showModal() : fail.setAttribute('open','');
+  openBox(fail);
 }
 $('#failBack').onclick = () => fail.close();
 
@@ -1516,7 +1701,7 @@ function askShare(files, text, openApp, done){
   };
   $('#spNo').onclick = () => { sp.close(); openApp(); };
   $('#spBack').onclick = () => sp.close();
-  sp.showModal ? sp.showModal() : sp.setAttribute('open','');
+  openBox(sp);
 }
 
 const MAILERS = [
@@ -1539,7 +1724,7 @@ function openPicker(subject, text, em, done, files){
   const base = guess ? [guess, ...MAILERS.filter(m => m !== guess)] : MAILERS;
   const list = canShare ? [SHARE, ...base] : base;
   $('#pickH').textContent = 'Send it from your email';
-  $('#pickLead').textContent = 'Pick the email you use. It opens a new email to us, already filled in.';
+  $('#pickLead').textContent = 'Next: pick the email you use. A new email to us opens, already filled in. Press Send there.';
   if (hasPhotos && !canShare) $('#pickLead').textContent += ' Email websites can\'t attach photos on their own, so your photos show up next, ready to save and add.';
   // Real links (not script-opened windows) so they work everywhere, including framed previews
   $('#picks').innerHTML = list.map(m => {
@@ -1563,7 +1748,7 @@ function openPicker(subject, text, em, done, files){
     // let the link open, then show what happens next
     setTimeout(() => { pick.close(); done(m.id === 'app' ? 'email app' : m.name.split(' /')[0], 'app'); }, 60);
   };
-  pick.showModal ? pick.showModal() : pick.setAttribute('open','');
+  openBox(pick);
 }
 $('#pickBack').onclick = () => pick.close();
 // Email links on a computer: many people only have webmail, where a plain mailto does nothing
@@ -1620,7 +1805,7 @@ function thanks(first, pref, app, mode, nPhotos, files){
     ['We reach out with a quote', `By ${how}, the way you asked.`],
     ['You pick a time', 'We schedule the job when it works for you.']
   ].map(([b,s]) => `<li><div><b>${b}</b><span>${s}</span></div></li>`).join('');
-  ty.showModal ? ty.showModal() : ty.setAttribute('open','');
+  openBox(ty);
 }
 $('#tyClose').onclick = () => ty.close();
 if (IN_APP && !SEND_URL) { photoHint.textContent = 'Tip: you\'re in an app\'s built-in browser. To attach photos automatically, tap the ••• menu and choose Open in browser.'; photoHint.className = 'hint warn'; }
