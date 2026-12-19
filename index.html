@@ -221,17 +221,7 @@ dialog.lightbox::backdrop{background:rgba(4,9,15,.94)}
 .find input:focus{border-color:var(--gold);outline:1px solid var(--gold)}
 .verdict{min-height:28px;margin-top:10px;font-weight:600}
 .verdict.yes{color:#8fd6a5}.verdict.no{color:var(--gold-2)}
-.counties{columns:3;column-gap:14px}
-.county{break-inside:avoid;margin-bottom:14px;background:var(--card-dark);border:1px solid var(--line-d);border-radius:18px;padding:20px 20px 16px}
-.county h4{font-size:.9rem;letter-spacing:.03em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-.county ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.county li button{position:relative;min-height:44px;padding:.3rem 1.1rem;border:2px solid transparent;border-radius:999px;background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
-.county li button:hover{background:rgba(255,255,255,.14)}
-.county li.hit button{padding:.3rem .5rem .3rem 1.7rem;background:rgba(214,177,114,.24);border-color:var(--gold-2);color:#fff}
-.county li.hit button::before{left:.65rem}
-@media(max-width:860px){.counties{columns:2}}
 @media(max-width:640px){.map{height:min(108vw,440px)}.mapbar{flex-wrap:wrap;gap:14px;padding:14px}.locator{width:44px;height:52px}.mapbar .btn{width:100%}.tag{font-size:.9rem}.tag.main{font-size:.9rem}}
-@media(max-width:560px){.counties{columns:1}}
 @media(orientation:landscape) and (max-height:500px){.map{height:calc(100vh - 110px);height:calc(100svh - 110px);min-height:250px}}
 /* Michigan outline behind the whole page */
 .bgs .mi{position:absolute;right:-4vw;top:8vh;width:100%;height:86vh;fill:none;stroke:var(--gold);stroke-opacity:.2;stroke-width:1.4}
@@ -313,7 +303,7 @@ form .intro{color:var(--muted);margin-bottom:24px}
 /* Selected pills: the side padding shifts to make room for the tick, so nothing around them moves */
 .chips span{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1.3rem;border-radius:999px;border:2px solid rgba(255,255,255,.16);font-size:.9rem;font-weight:600;color:var(--muted);transition:background .25s,border-color .25s,color .25s}
 .chips input:checked+span{padding:.5rem .7rem .5rem 1.9rem;background:rgba(214,177,114,.24);border-color:var(--gold-2);color:#fff}
-.chips input:checked+span::before,.county li.hit button::before{content:"";position:absolute;left:.75rem;top:50%;width:.42rem;height:.75rem;margin-top:-.5rem;border:solid var(--gold-2);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.chips input:checked+span::before{content:"";position:absolute;left:.75rem;top:50%;width:.42rem;height:.75rem;margin-top:-.5rem;border:solid var(--gold-2);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
 .drop{display:flex;align-items:center;gap:14px;padding:18px;border:1.5px dashed rgba(214,177,114,.45);border-radius:14px;background:rgba(214,177,114,.05);cursor:pointer;transition:background .3s,border-color .3s}
 .drop:hover,.drop.over{background:rgba(214,177,114,.12);border-color:var(--gold)}
@@ -558,7 +548,7 @@ p,li,.hint,.err{text-wrap:pretty}
 .svc-type span,.way .tag,.pk .tag{text-transform:none;font-size:.9rem}
 .h2{letter-spacing:-.025em;line-height:1.05;max-width:18ch}
 /* ---- Buttons give when pressed ---- */
-.btn:active,.locbtn:active,.pk:active,.sugg button:active,.chips label:active span,.county li button:active,.rev-nav button:active,.quiet:active,.social a:active,.mbar a:active,.drop:active{transform:translateY(1px)}
+.btn:active,.locbtn:active,.pk:active,.sugg button:active,.chips label:active span,.rev-nav button:active,.quiet:active,.social a:active,.mbar a:active,.drop:active{transform:translateY(1px)}
 /* ---- Bright sections: ink text, deeper gold; navy cards keep their own light text ---- */
 .hero .wrap{position:relative}
 .light.hero .sub,.light .callnote,.light .why,.light .anytime span{color:var(--ink-soft)}
@@ -604,12 +594,12 @@ small,.hint,.err,.live-note,.opt,.more,.status,.callnote,.foot a,.foot-bot,.way 
 .svc p,.step p,details p{color:hsl(211 20% 34%)}
 summary{color:var(--navy);font-weight:700}summary::after{color:hsl(38 55% 36%)}
 .quote b{color:var(--navy)}.quote .stars{color:hsl(38 60% 48%)}
-.foot h4,.county h4,.lbl,.way small{color:var(--sun)}
-.county h4,.foot h4,.lbl,.way small,.ba .lb{text-transform:none;font-size:1rem;font-weight:700}
+.foot h4,.lbl,.way small{color:var(--sun)}
+.foot h4,.lbl,.way small,.ba .lb{text-transform:none;font-size:1rem;font-weight:700}
 /* ---- Highlights that stick out ---- */
 ::selection{background:var(--sun);color:#08121d}
-.chips input:checked+span,.county li.hit button,.county li.hit button:hover{background:var(--sun);border-color:hsl(38 100% 86%);color:hsl(211 75% 11%);font-weight:700}
-.chips input:checked+span::before,.county li.hit button::before{border-color:hsl(211 75% 11%)}
+.chips input:checked+span{background:var(--sun);border-color:hsl(38 100% 86%);color:hsl(211 75% 11%);font-weight:700}
+.chips input:checked+span::before{border-color:hsl(211 75% 11%)}
 .prog button[aria-current]{border-color:var(--sun);color:var(--sun);border-top-width:6px;padding-top:8px;font-weight:700}
 .way.top{background:hsl(211 42% 27%);border-color:var(--sun);border-width:2px}.way.top i{color:hsl(211 30% 88%)}
 .way .tag,.tag.on,.pin.main::before{background:var(--sun)}.way .tag{padding:.3rem .8rem}
@@ -619,10 +609,10 @@ summary{color:var(--navy);font-weight:700}summary::after{color:hsl(38 55% 36%)}
 .svc .ask,.mapbar,.foot-bot,.ty .ty-foot{border-top:0}.svc .ask{padding-top:0}.foot-bot{padding-top:0}footer{border-top:0}
 .svc,.quote,details,.step,.mapcard,.way,form,.rev-score,.why{border-color:transparent}
 [data-season=winter] .svc,[data-season=winter] .way,[data-season=winter] .mapcard{border-color:transparent}[data-season=winter] .way.top{border-color:var(--sun)}
-.light .why{background:#fff;border:0}.county{border:0}.fbar{border-top:0;box-shadow:0 -12px 18px -12px hsl(211 80% 4%/.7)}
+.light .why{background:#fff;border:0}.fbar{border-top:0;box-shadow:0 -12px 18px -12px hsl(211 80% 4%/.7)}
 /* ---- Shadows carry the color they fall on ---- */
 .light .quote,.hero-photo,.light .why,.light form,.light .way,.light .rev-score{box-shadow:var(--sh-l)}
-.svc,.step,details,.mapcard,.county,dialog.thanks,.mbar{box-shadow:var(--sh-d)}
+.svc,.step,details,.mapcard,dialog.thanks,.mbar{box-shadow:var(--sh-d)}
 .btn-gold,.way.top .ic{box-shadow:var(--sh-g)}.btn-gold[aria-disabled=true]{box-shadow:none}
 .gal button{border-color:hsl(211 50% 78%);box-shadow:var(--sh-l)}
 @media(hover:hover){.js .gal.rv.seen>button:hover{border-color:var(--blue);box-shadow:0 2px 4px hsl(211 70% 25%/.18),0 18px 34px -10px hsl(211 70% 25%/.38)}}
@@ -652,11 +642,35 @@ html{overflow-x:clip}.hero{overflow:clip}
 @media(max-width:640px){.prog button{font-family:var(--sans)}}
 @media(max-width:520px){.rev-score .btn{padding-inline:1rem}}
 @media(max-height:500px) and (orientation:landscape){.badge{left:10px;right:10px;bottom:10px;flex-wrap:wrap;gap:2px 10px}.badge .go{display:none}.stars{letter-spacing:1px}}
-/* ---- Map and town list: Overpass, drawn from highway-sign lettering. It sits high, so the padding nudges it to the middle ---- */
-.map .tag,.map .route,.map text,.county h4,.county li button{font-family:Overpass,var(--sans)}
+/* ---- Map: Overpass, drawn from highway-sign lettering ---- */
+.map .tag,.map .route,.map text{font-family:Overpass,var(--sans)}
 .map .tag{font-weight:600}.map .tag.main{font-weight:700}
 .map .route{padding-top:2px;line-height:14px}
-.county li button{font-size:1rem;font-weight:600;padding-top:.5rem}.county li.hit button{padding-top:.5rem}
+/* ---- Compact: less empty space between and inside sections ---- */
+section,.js.scenes main>section:not(.hero){padding:68px 0}
+.hero{padding:116px 0 56px}.hero-grid{gap:48px}.hero-photo{aspect-ratio:4/3.9}.hero-ctas{margin-top:1.5rem}.hero h1{margin-bottom:1.1rem}
+.sec-head,.light .sec-head{gap:10px;margin-bottom:26px}
+.svc-grid,.steps{gap:16px}
+.svc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px 14px;align-content:start;padding:22px}
+.svc-ic{width:44px;height:44px;border-radius:12px;margin:0}.svc-ic svg{width:22px;height:22px}
+.svc h3{font-size:1.5rem;margin:0;align-self:center}.svc p,.svc .ask{grid-column:1/-1;margin:0}
+.gal{grid-auto-rows:10.5rem}.gal-foot{margin-top:20px}
+.step{display:grid;align-content:start;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:22px}.step .n{grid-row:1/3;font-size:3rem}.step h3{font-size:1.5rem;margin:0}
+.rev-grid{gap:16px}.rev-score{padding:20px 26px}.quote{padding:18px 20px}.q-top{margin-bottom:10px}.rev-stack{column-gap:14px}.rev-stack .quote{margin-bottom:14px}
+.map{height:clamp(340px,42vw,520px)}.mapbar{padding:12px 18px}.find{margin:18px 0 0}.verdict:empty{display:none}
+.anytime{margin:-8px 0 20px}.contact-grid{gap:16px}.way{padding:16px 20px}.way.small{padding:12px 20px}.why{padding:14px 18px}
+form{--fp:28px}form .intro{margin-bottom:16px}
+.faq{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-items:start}.faq details{margin:0}.faq summary{padding:15px 20px;font-size:1.15rem}.faq details p{padding:0 20px 16px}
+footer{padding:44px 0 28px}.foot{gap:28px}.foot-bot{margin-top:26px}
+@media(max-width:940px){.hero{padding-top:104px}.hero-grid{gap:28px}.hero-photo{aspect-ratio:4/2.9}form{--fp:20px;padding-top:22px}}
+@media(max-width:860px){.gal{grid-auto-rows:140px;gap:10px}.faq{grid-template-columns:1fr;gap:8px}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+@media(max-width:640px){
+  .foot{gap:22px}.foot>div:first-child{grid-column:1/-1}
+  section,.js.scenes main>section:not(.hero){padding:46px 0}.hero{padding:98px 0 40px}
+  .svc-grid{gap:10px}.steps{gap:10px}.svc,.step{padding:16px 18px}.svc{gap:8px 14px}.svc h3{font-size:1.35rem}
+  .sec-head,.light .sec-head{margin-bottom:20px}.rev-score{padding:20px;gap:14px}.map{height:min(96vw,400px)}
+}
+@media(max-height:500px) and (orientation:landscape){.hero{padding:68px 0 28px}.hero-photo{aspect-ratio:auto}section,.js.scenes main>section:not(.hero){padding:40px 0}.map{height:calc(100vh - 110px);height:calc(100svh - 110px)}}
 </style>
 </head>
 <body>
@@ -845,7 +859,7 @@ html{overflow-x:clip}.hero{overflow:clip}
       </div>
       <div class="mapbar">
         <svg class="locator" viewBox="-6 -6 586 678" aria-hidden="true"><path d="M468.4 237.5L471.1 232.3L473.9 236.6L476.8 232.4L482.4 231.3L483.1 227.7L479.1 226.3L481.4 224.6L489.9 226L493.3 234.2L497.6 236.6L494.6 242.6L491.3 243.7L488.1 240.9L486.4 242.1L486.4 239.3L480.3 242L476.8 239.5L475.3 241.7L473 239.6L471.7 241.2L468.4 237.5ZM417.9 253.7L429.1 256.3L430.1 253.9L434.7 257.9L431.1 262.8L425.7 262L417.9 253.7ZM344.1 274.8L348.2 259.1L353 259.6L351.5 261.1L353.1 262.4L353.6 274.2L348.7 277.8L344.1 274.8ZM312.8 321L314.2 319L318.2 319.9L320.2 328.9L316.9 329.3L312.8 321ZM266.8 180.5L270.8 178.9L272.7 181.5L271.3 186.3L274 185.7L273 189.3L271.8 187.8L268.4 189.4L266.8 180.5ZM258.6 659L274.8 643.2L282.5 623.4L294 605.2L299.8 586L302.7 564L301.7 539.4L299.2 526.7L279 473.2L279.3 468.2L285 459.3L286.7 452.2L280.7 429.2L287.4 422.1L298.2 400.5L301.7 378.2L299.2 365.8L311 360.8L312.6 344.4L318.5 344.7L322.3 338.1L326.7 341.1L331.1 340L344.6 316.3L346.9 317L350.2 313.9L348.9 321.7L347.8 319.5L344.9 322.2L348.3 330.6L346.7 329.5L342.4 337.5L346 336L345.9 342.5L342.2 350.1L343.2 357.8L346.3 358.3L351.3 345.4L348.5 345.5L351.6 337.6L354.8 335.8L353.1 349.4L349.1 353.2L347.6 359L351.1 360.2L361 340.2L362.2 307.9L374.2 298.8L386 298.8L394.8 295.4L394.3 292.8L389.8 293.1L384.3 289.9L380.5 281.1L383.7 271.6L392.7 264L391.7 260.7L388.1 258.8L402.4 260.5L403.6 256.8L408.1 256.2L408.6 258.4L420.3 264.1L425.9 269.3L429.5 270.5L429.5 268.1L436.5 268.6L444.6 271.5L453.6 285.6L464.6 285.8L475.2 294L480.3 293.6L488.6 299.8L496.1 301.1L496.4 299.2L496.7 302L504.2 308L501.9 311.1L508.8 320.8L508.9 329.7L512.7 332.5L503.9 327.3L500.1 329.5L498.8 333.3L500.6 334.2L498.3 334.7L500.5 341.7L508.8 346.9L512.1 364.1L508.9 374.1L507.7 401L499.3 409.8L499.9 408L497.2 407L493 410.2L490 430.1L483.5 430.8L482.8 436.2L478.7 434.5L477 436.4L470.9 436L466 445.1L463.3 460L466.8 468L482.5 476.6L492.9 464.2L496.4 464.7L503.5 450.2L508.2 446.6L507.9 444.7L502.8 443.3L509.3 443L512.7 437.5L526.7 434.7L533.9 428.2L544.6 431.8L549.8 436L558.8 457.1L565.4 512.5L573.2 537.3L569.2 546.3L569.3 558.9L565.4 574.3L561 579.6L556.8 579.6L554.3 582.8L556.5 579.1L553.2 579.1L555.9 575.8L551.8 575.2L556.1 569.9L557.7 570.8L557.7 567.7L553 566L545.2 570.1L544.2 573.5L547.7 575.7L546.9 578.5L543.2 578.2L540.3 582.6L539.8 594.5L534.2 601L524.4 606L522.4 611.2L522 626L517.7 627.3L518 630.6L516.2 630.7L518.1 634.1L514.7 635.5L512.5 641.9L508.6 641.7L506.9 647.1L500 653.7L500.9 660.8L497.1 659.3L498.9 661.7L402.6 665.4L402.6 659L258.6 659ZM84.7 48L90.6 41.5L118.6 28.7L129.6 20.1L144.6 15.9L144.8 17.9L127 33.9L103.1 44.3L103.4 45.9L110.6 44.8L109.7 45.9L91.9 52.6L86.7 49.8L88.9 46.4L84.7 48ZM2.3 178.4L8.3 174.1L30.1 167.6L47.2 153.2L73.1 150.9L87.2 143.7L94.2 135.7L105.4 134.8L111.3 124.9L126.8 113.1L133.6 110.6L144.5 98.1L159.2 90L176.5 87L188.9 87.7L194.8 90.7L195.3 94.9L177.8 96.3L178.8 101.4L158.4 115.1L158.2 120.4L155 120.9L153.5 125.1L149.8 127.4L148.5 133.1L142.9 138L140.2 151.7L141.7 156.3L139.3 159.5L142.6 158.7L147.5 151.2L146.9 148.3L149.6 149.3L164.6 138.3L154.5 152.7L159.4 145.9L168.9 143L187.8 145.9L193.2 148.5L194.2 152.4L197.5 150.8L204 156.8L204.5 161.9L208.9 165.9L210.2 170.3L215.1 175.8L219.2 176L218 181.7L220.4 184.7L237.8 185.5L245.7 181.6L255 191.3L259.2 191.2L261.1 187.2L263.9 187.1L267.2 191.1L270.7 190.7L271.4 193.9L284 179.8L292.4 177.2L305.9 168.1L311.1 169.5L326.1 165.9L353 167.4L370.4 159.7L391.8 157.8L386.6 166.5L386.9 180.4L384.7 182.3L387.6 187L393.3 186.1L401.8 190.6L415 186.5L418.4 193.6L424.4 190.3L426.4 191.6L430.1 184.9L440.4 185.7L443.9 181.6L450.9 182L452.1 184.6L449.6 193.1L453.1 209.3L449.1 213.4L447.5 210.4L444.9 210.3L440.6 214.9L444.3 218.7L447.3 216.4L451.3 217.1L453.2 220.2L457.9 221.5L454.9 225.8L461.6 233.1L464.6 232L467.5 236.4L466.2 239.4L461.6 238.1L460.4 240.4L451.7 236.7L447.2 236.8L447.9 238.4L441 235.9L441.6 239.3L434.7 239.1L434.7 241L432.2 240.1L432.8 241.6L429 238.9L429.5 235.7L432.1 236.5L429.9 234.8L426.9 234.5L427 238.1L424 235.2L422.1 238.1L421.2 232.7L413.2 229.7L410.8 232.2L411.2 237.7L407.3 240.8L410 249.9L406.4 251L400.7 247.8L387.7 233.9L364.8 225.7L361.8 227.5L359.3 224.9L356.7 226.5L352.6 225.4L341.7 238.4L324.9 238.3L322.9 240.2L323.5 243.1L312.3 238.5L297.7 240.6L294.3 244.4L292.7 255.3L287.7 255.6L286.3 258.8L279.4 260.3L279.1 264.2L276 263.8L275.5 268.4L272.6 269L273.6 275L266.9 270.2L266.2 267L272.9 259.9L272.4 256.8L277.5 257.8L275.9 255.5L279.7 249.7L279.2 246.4L275.9 245.4L271.2 251.6L261.6 249L261.1 257.8L258.8 258L257.3 263L250.2 264.8L248.4 268.2L245.7 252.1L249.8 247.3L247.6 244.4L244.5 249L246.1 250.2L242 253.8L241.5 259.1L243.3 260.8L232 271.1L222.7 292.5L203.3 320L203.8 325.5L199 324.2L193.5 317.7L199.8 301.1L199.2 298.1L196.6 296L192.3 300.1L182.7 299.5L185.5 294.6L184.6 291.6L189.5 285L186.6 278.7L189.6 278.7L190.6 276.2L187.3 269.7L190.3 266.7L183.6 259.6L177.4 259.2L175.4 255.5L169.6 257L165.5 254.1L169.8 247.7L167.5 246.6L167.4 242.8L157.2 238.7L151.4 239.5L147.6 235.8L145 237.5L142 235.1L139.6 235.8L138 233L131.8 233.2L130.8 236.2L126.9 236.1L126.3 233.6L119.1 233.5L118 231.6L116.5 232.9L96.9 221.1L23.5 201.3L16.6 184.8L9.5 183.3L8.4 179.7L4 181.7L2.3 178.4Z"/><rect id="locBox"/></svg>
-        <div class="picked" aria-live="polite"><b id="pickName">Tap a town on the map</b><span id="pickSub">Or pick it from the list below.</span></div>
+        <div class="picked" aria-live="polite"><b id="pickName">Tap a town on the map</b><span id="pickSub">Or type it in the box below.</span></div>
         <button type="button" class="btn btn-gold" id="pickQuote">Get a quote now</button>
       </div>
     </div>
@@ -854,7 +868,6 @@ html{overflow-x:clip}.hero{overflow:clip}
       <input id="areaQ" placeholder="e.g. Battle Creek or 49014" autocomplete="address-level2">
       <div class="verdict" id="areaV" aria-live="polite"></div>
     </div>
-    <div class="counties rv" id="counties"></div>
   </div>
 </section>
 
@@ -993,7 +1006,7 @@ html{overflow-x:clip}.hero{overflow:clip}
       <details><summary>How do I get a quote?</summary><p>Text <span class="nums">(734) 757-0915</span>, email guywithladder@gmail.com or send the quote form above. Photos of the job help us price it accurately.</p></details>
       <details><summary>When can I reach you?</summary><p>Any time. Text, email or send the form whenever it suits you, whether that’s evenings, weekends or early mornings.</p></details>
       <details><summary>Can I send photos?</summary><p>Yes. Attach them to the quote form, or text them to <span class="nums">(734) 757-0915</span>.</p></details>
-      <details><summary>What areas do you serve?</summary><p>Marshall and the surrounding area. See the list of towns above, and if yours isn’t there, send your request anyway.</p></details>
+      <details><summary>What areas do you serve?</summary><p>Marshall and the surrounding area. See the map above, and if your town isn’t on it, send your request anyway.</p></details>
       <details><summary>How is pricing determined?</summary><p>Pricing depends on the size of the property and the work involved. Every job is quoted individually.</p></details>
       <details><summary>Do you work with businesses?</summary><p>Yes. Homes, storefronts, offices and other commercial properties.</p></details>
       <details><summary>Can I combine services?</summary><p>Yes. Select every service you need on the quote form and we’ll quote them together.</p></details>
@@ -1269,7 +1282,6 @@ const ZIPX = {'49015':'Battle Creek','49017':'Battle Creek','49001':'Kalamazoo',
 const TOWNS = Object.values(AREA).flat();
 const byZip = z => { const t = TOWNS.find(t => t[1] === z); return t ? t[0] : ZIPX[z]; };
 const byName = n => TOWNS.find(t => t[0].toLowerCase() === n.trim().toLowerCase());
-$('#counties').innerHTML = Object.entries(AREA).map(([c,ts]) => `<div class="county"><h4>${c}</h4><ul>${ts.map(t => `<li data-t="${t[0].toLowerCase()}"><button type="button">${t[0]}</button></li>`).join('')}</ul></div>`).join('');
 $('#townList').innerHTML = TOWNS.map(t => `<option value="${t[0]}">`).join('');
 $('#areaQ').addEventListener('input', e => {
   const q = e.target.value.trim(), v = $('#areaV'); pickTown(null);
@@ -1355,9 +1367,8 @@ function layout(){
 function pickTown(name){
   picked = pins.find(p => p.name === name) || null;
   pins.forEach(p => { p.el.classList.toggle('on', p === picked); p.tag.classList.toggle('on', p === picked); p.el.setAttribute('aria-pressed', p === picked); if (picked) p.el.tabIndex = p === picked ? 0 : -1; });
-  $$('.county li').forEach(li => { const on = !!picked && li.dataset.t === picked.name.toLowerCase(); li.classList.toggle('hit', on); li.firstChild.setAttribute('aria-pressed', on); });
   $('#pickName').textContent = picked ? picked.name : 'Tap a town on the map';
-  $('#pickSub').textContent = picked ? `${picked.county} · in our service area` : 'Or pick it from the list below.';
+  $('#pickSub').textContent = picked ? `${picked.county} · in our service area` : 'Or type it in the box below.';
   $('#pickQuote').textContent = picked ? `Get a quote in ${picked.name}` : 'Get a quote now';
   layout();
 }
@@ -1374,11 +1385,6 @@ map.addEventListener('keydown', e => {
   const step = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1}[e.key], i = pins.findIndex(p => p.el === e.target);
   if (!step || i < 0) return;
   e.preventDefault(); const p = pins[(i + step + pins.length) % pins.length]; pickTown(p.name); p.el.focus();
-});
-$('#counties').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  pickTown(b.textContent);
-  const r = map.getBoundingClientRect(); if (r.bottom < 120 || r.top > innerHeight - 120) $('.mapcard').scrollIntoView({behavior:'smooth', block:'start'});
 });
 $('#pickQuote').addEventListener('click', () => {
   if (picked) { $('#town').value = picked.name; $('#zip').value = picked.zip; $('#town').dispatchEvent(new Event('input', {bubbles:true})); }
