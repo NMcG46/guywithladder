@@ -2135,6 +2135,32 @@ function thanks(first, pref, app, mode, nPhotos, files){
 $('#tyClose').onclick = () => ty.close();
 if (IN_APP && !SEND_URL) { photoHint.textContent = 'Tip: you’re in an app’s built-in browser. To attach photos automatically, tap the ••• menu and choose Open in browser.'; photoHint.className = 'hint warn'; }
 
+/* ---------- Visit counter: no cookies, names or addresses. Sends only: visit or tap, phone or computer, and the kind of site they came from.
+   Open the site once with ?me=1 to leave this device out (?me=0 counts it again). ---------- */
+try {
+  const me = new URLSearchParams(location.search).get('me');
+  if (me === '1') { localStorage.setItem('gwl-me', '1'); toast('Your visits on this device are not counted'); }
+  if (me === '0') { localStorage.removeItem('gwl-me'); toast('Your visits on this device are counted again'); }
+  if (SEND_URL && location.hostname === 'nmcg46.github.io' && !navigator.webdriver && !localStorage.getItem('gwl-me')) {
+    let host = ''; try { host = new URL(document.referrer).hostname; } catch {}
+    const ua = navigator.userAgent, from = /Instagram/.test(ua) || /(^|\.)instagram\.com$/.test(host) ? 'Instagram' : /FBAN|FBAV|FB_IAB/.test(ua) || /(^|\.)(facebook|fb)\.com$/.test(host) ? 'Facebook'
+      : /(^|\.)google\./.test(host) ? 'Google' : /(^|\.)(bing|duckduckgo|yahoo|ecosia)\./.test(host) ? 'Other search' : !host || host === location.hostname ? 'Direct' : 'Other site';
+    // every name starts with _ so the mail script can never mistake a count for a request
+    const count = what => {
+      if (sessionStorage.getItem('gwl-' + what)) return;   // a refresh or a second tap is not counted again
+      sessionStorage.setItem('gwl-' + what, '1');
+      const body = JSON.stringify({_count:what, _device:IS_PHONE ? 'Phone' : 'Computer', _from:from});
+      if (!(navigator.sendBeacon && navigator.sendBeacon(SEND_URL, body))) fetch(SEND_URL, {method:'POST', mode:'no-cors', keepalive:true, body}).catch(() => {});
+    };
+    const seen = () => { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', seen); setTimeout(() => count('visit'), 1500); } };
+    document.addEventListener('visibilitychange', seen); seen();
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href^="sms:"],a[href^="tel:"],a[href^="mailto:"]');
+      if (a) count({s:'text', t:'call', m:'email'}[a.getAttribute('href')[0]]);
+    }, true);
+  }
+} catch {}
+
 /* ---------- Show the page straight away; photos further down load as they are reached ---------- */
 requestAnimationFrame(() => requestAnimationFrame(() => { document.documentElement.classList.add('ready'); dispatchEvent(new Event('scroll')); }));
 }
