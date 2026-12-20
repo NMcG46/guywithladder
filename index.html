@@ -1640,6 +1640,7 @@ const isImg = f => /^image\//.test(f.type) || /\.(jpe?g|png|gif|webp|heic|heif|a
 function drawThumbs(){
   thumbs.innerHTML = PHOTOS.map((p,i) => `<div><img src="${p.url}" alt="Attached photo ${i+1}"><button type="button" data-x="${i}" aria-label="Remove photo ${i+1}">×</button></div>`).join('');
   drop.querySelector('b').textContent = PHOTOS.length ? `${PHOTOS.length} photo${PHOTOS.length>1?'s':''} added. Add more` : 'Add photos of the job';
+  keepPhotos();
 }
 async function shrink(f, name){
   try {
@@ -1682,6 +1683,53 @@ drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
 const CAN_FILES = (() => { try { return !!(navigator.canShare && navigator.share && navigator.canShare({files:[new File(['x'], 'a.jpg', {type:'image/jpeg'})]})); } catch { return false; } })();
 const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|Snapchat|Line\/|MicroMessenger|GSA\//i.test(navigator.userAgent);
 const photoFiles = () => Promise.all(PHOTOS.map(p => p.ready));
+// Keep the photos on this device too (IndexedDB, never sent anywhere), so a refresh or a closed tab doesn't lose them
+const PHOTO_DAYS = 7 * 24 * 60 * 60 * 1000;
+let photoJobs = 0, photoFail = false, photoWipe = 0;
+const photoDB = (mode, run) => new Promise((res, rej) => {
+  const o = indexedDB.open('gwl-quote', 1);
+  o.onupgradeneeded = () => o.result.createObjectStore('photos');
+  o.onerror = o.onblocked = () => rej(o.error);
+  o.onsuccess = () => {
+    const db = o.result, t = db.transaction('photos', mode), r = run(t.objectStore('photos'));
+    t.oncomplete = () => { db.close(); res(r.result); };
+    t.onerror = t.onabort = () => { db.close(); rej(t.error); };
+  };
+});
+// First bring back what was saved; every later save waits its turn behind this
+let photoLine = (async () => {
+  const wipe = photoWipe;
+  try {
+    const d = await photoDB('readonly', st => st.get('draft'));
+    if (!d || !d.list.length) return;
+    if (Date.now() - d.at > PHOTO_DAYS) return void await photoDB('readwrite', st => st.delete('draft'));
+    if (wipe !== photoWipe) return;   // cleared while this was loading
+    PHOTOS.unshift(...d.list.slice(0, 8 - PHOTOS.length).map(x => {
+      const f = new File([x.data], 'photo-' + (++seq) + (x.name.match(/\.\w+$/) || ['.jpg'])[0], {type:x.type});
+      return {file:f, url:URL.createObjectURL(f), ready:Promise.resolve(f)};
+    }));
+    drawThumbs(); $('#saved').hidden = false;
+  } catch {}
+})();
+function keepPhotos(empty){
+  photoJobs++;
+  photoLine = photoLine.then(async () => {
+    try {
+      const files = empty ? [] : await photoFiles();
+      const list = await Promise.all(files.map(async f => ({name:f.name, type:f.type, data:await f.arrayBuffer()})));
+      await photoDB('readwrite', st => list.length ? st.put({at:Date.now(), list}, 'draft') : st.delete('draft'));
+      photoFail = false;
+    } catch { photoFail = !empty; }
+    photoJobs--;
+  });
+}
+// "Leave site?" only when leaving would really lose something: while sending, or when this browser couldn't save the form
+let appLink = 0, textFail = false;
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href^="sms:"],a[href^="tel:"],a[href^="mailto:"]')) appLink = Date.now(); }, true);
+addEventListener('beforeunload', e => {
+  const unsaved = !sentDone && !document.querySelector('dialog[open]') && Date.now() - appLink > 1500 && ((PHOTOS.length && (photoJobs || photoFail)) || textFail);
+  if (sending || unsaved) { e.preventDefault(); e.returnValue = ''; }
+});
 // Photos travel inside the request as text. Anything that would push the email past its size limit is left out.
 const MAX_BYTES = 18 * 1024 * 1024;
 const readPhoto = f => new Promise(res => {
@@ -1789,10 +1837,10 @@ function save(){
     d.service = $$('#chips input:checked').map(i => i.value);
     RADIOS.forEach(n => d[n] = (form.querySelector(`input[name=${n}]:checked`)||{}).value);
     d.walkout = form.elements.walkout.checked; d.guessed = guessed;
-    if (!d.service.length && !TXT.some(n => d[n])) return forget();   // nothing typed yet
+    if (!d.service.length && !TXT.some(n => d[n])) { textFail = false; return forget(); }   // nothing typed yet
     const old = stored() || {}, at = old.at; delete old.at;
     d.at = at && JSON.stringify(old) === JSON.stringify(d) ? at : Date.now();   // only a real change restarts the 7 days
-    localStorage.setItem(KEY, JSON.stringify(d));
+    textFail = true; localStorage.setItem(KEY, JSON.stringify(d)); textFail = false;
   } catch {}
 }
 try {
@@ -1821,7 +1869,7 @@ $('#clearSaved').onclick = () => { askClear(true); $('#clearNo').focus(); };
 $('#clearNo').onclick = () => { askClear(false); $('#clearSaved').focus(); };
 $('#clearYes').onclick = () => {
   forget(); askClear(false); touched.clear(); tried = addrAsked = false;
-  form.reset(); syncSpec(); PHOTOS.splice(0).forEach(p => URL.revokeObjectURL(p.url)); drawThumbs();
+  photoWipe++; form.reset(); syncSpec(); PHOTOS.splice(0).forEach(p => URL.revokeObjectURL(p.url)); drawThumbs();
   areaHint(); say(''); mapBox.hidden = true; placed = guessed = ''; $('#saved').hidden = true;
   email.closest('.field').querySelector('.opt').textContent = 'optional';
   goStep(1); refresh(); toast('Cleared'); form.elements.name.focus({preventScroll:true});
@@ -1890,7 +1938,7 @@ form.addEventListener('submit', async e => {
     clearTimeout(t);
   }
   sending = false; btn.disabled = false; label.textContent = 'Send my request'; busy = ''; refresh();
-  if (ok) { thanks(first, pref, '', 'sent', n, missed); sentDone = true; $('#saved').hidden = true; refresh(); return forget(); }
+  if (ok) { thanks(first, pref, '', 'sent', n, missed); sentDone = true; $('#saved').hidden = true; refresh(); keepPhotos(true); return forget(); }
   save(); showFail(subject, text, em, files, slow);
 });
 
