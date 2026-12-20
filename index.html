@@ -689,7 +689,8 @@ footer{padding:44px 0 28px}.foot{gap:28px}.foot-bot{margin-top:26px}
 .cb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 18px;padding:14px 16px;border:1px solid var(--line-d);border-radius:14px}
 .cb p{flex:1 1 12rem;margin:0;font-size:.95rem;line-height:1.4;font-weight:600;color:var(--muted)}.cb b{display:block;color:var(--text);font-size:1.05rem}
 .cb .btn{min-height:48px}.cb .btn[disabled]{opacity:.75;cursor:default}
-.consent{margin:10px 0 0}
+.consent{margin:10px 0 0}.consent .quiet,.foot-bot .quiet{display:inline;min-height:0;padding:.4rem 0;font-size:inherit;text-decoration:underline;color:inherit}.foot-bot .quiet{padding:0}
+#priv h4{color:var(--text);font-size:1rem;margin:22px 0 6px}#priv p:not(.lead){color:var(--muted)}#priv a{color:var(--gold-2);text-decoration:underline}#priv .btn{margin-top:14px}#priv .hint{margin:8px 0 0}
 @media(max-width:560px){.cb .btn{width:100%}}
 /* ---- First screen: shows with the first paint, one short fade, no waiting for scripts ---- */
 .js .hero .rv,.js .hero .rv.in,.js:not(.ready) .hero .rv.in{opacity:1;transform:none;transition:none;animation:heroIn .45s ease-out}
@@ -1011,7 +1012,7 @@ footer{padding:44px 0 28px}.foot{gap:28px}.foot-bot{margin-top:26px}
         </div>
         </div>
 
-        <p class="hint consent">Your request is only sent to us when you tap Send my request or Call me back. We never share it.</p>
+        <p class="hint consent">Your request is only sent to us when you tap Send my request or Call me back. We never share it. <button class="quiet" type="button" data-priv>Privacy</button></p>
         <div class="fbar" id="sendBtns">
           <p class="status" id="status" aria-live="polite">Enter your name and a phone number or email to continue.</p>
           <div class="fbtns">
@@ -1090,6 +1091,24 @@ footer{padding:44px 0 28px}.foot{gap:28px}.foot-bot{margin-top:26px}
   </div>
 </dialog>
 
+<dialog class="thanks" id="priv" aria-labelledby="privH">
+  <div class="ty">
+    <h3 id="privH">Privacy</h3>
+    <p class="lead">What this website collects and why. Last updated December 20, 2026.</p>
+    <h4>When you ask for a quote or a callback</h4>
+    <p>What you enter, such as your name, phone number, email, address, details and photos, is emailed to us through Google’s email service. We use it to reply, quote and do the work. We don’t sell it or use it for ads.</p>
+    <h4>While you fill in the form</h4>
+    <p>What you type and the photos you add are saved on your own device for up to 7 days, so a refresh doesn’t lose them. Clear on the form removes them. To suggest and show an address, what you type there, or your location if you tap that button, goes to OpenStreetMap, Photon and Google Maps.</p>
+    <h4>Visits to this site</h4>
+    <p>We count visits and taps to see how the site is used. We also use Google Analytics, which uses cookies and collects things like your device type, general location, and which parts of the site you use. It never gets what you type in the form. Ad features are off. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses this information</a></p>
+    <button class="btn btn-line" id="privOff" type="button">Don’t count my visits</button>
+    <p class="hint" id="privNote" role="status"></p>
+    <h4>Questions, or want your details deleted?</h4>
+    <p>Email <a href="mailto:guywithladder@gmail.com?subject=Privacy">guywithladder@gmail.com</a>.</p>
+    <div class="ty-foot"><button class="quiet" id="privX" type="button">‹ Close</button></div>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <div class="foot">
@@ -1101,7 +1120,7 @@ footer{padding:44px 0 28px}.foot{gap:28px}.foot-bot{margin-top:26px}
       <div><h4>Contact</h4><ul><li><a href="sms:+17347570915">Text <span class="nums">(734) 757-0915</span></a></li><li><a href="mailto:guywithladder@gmail.com?subject=Quote%20request&amp;body=Hi!%20I%27d%20like%20a%20quote%20for%20">guywithladder@gmail.com</a></li><li><a href="#area">Service area</a></li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="https://www.facebook.com/guywithladder" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/guywithladder/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://search.google.com/local/reviews?placeid=ChIJU--HwPLjF4gRxasgp0ArVFM" target="_blank" rel="noopener">Google reviews</a></li></ul></div>
     </div>
-    <div class="foot-bot"><span>© <span id="yr"></span> Guy With Ladder L.L.C.</span><span>Marshall, Michigan</span></div>
+    <div class="foot-bot"><span>© <span id="yr"></span> Guy With Ladder L.L.C.</span><button class="quiet" type="button" data-priv>Privacy</button><span>Marshall, Michigan</span></div>
   </div>
 </footer>
 
@@ -1938,7 +1957,7 @@ form.addEventListener('submit', async e => {
     clearTimeout(t);
   }
   sending = false; btn.disabled = false; label.textContent = 'Send my request'; busy = ''; refresh();
-  if (ok) { thanks(first, pref, '', 'sent', n, missed); sentDone = true; $('#saved').hidden = true; refresh(); keepPhotos(true); return forget(); }
+  if (ok) { dispatchEvent(new CustomEvent('gwl-sent', {detail:{type:'quote', photos:n}})); thanks(first, pref, '', 'sent', n, missed); sentDone = true; $('#saved').hidden = true; refresh(); keepPhotos(true); return forget(); }
   save(); showFail(subject, text, em, files, slow);
 });
 
@@ -1970,6 +1989,7 @@ cbBtn.onclick = async () => {
   }
   save(); cbReset();
   if (!ok) return showFail(subject, text, '', [], slow);
+  dispatchEvent(new CustomEvent('gwl-sent', {detail:{type:'callback', photos:0}}));
   cbBtn.disabled = true; cbBtn.textContent = 'Callback requested';   // until the name or number changes
   thanks(name.split(' ')[0], 'Call', '', 'sent', 0, []);
   $('#tyLead').textContent = 'Your callback request is sent.';
@@ -2159,6 +2179,122 @@ try {
       if (a) count({s:'text', t:'call', m:'email'}[a.getAttribute('href')[0]]);
     }, true);
   }
+} catch {}
+
+/* ---------- Privacy pop-up, with a switch that leaves this device out of every count ---------- */
+{
+  const off = () => { try { return !!localStorage.getItem('gwl-me'); } catch { return false; } };
+  const show = () => { $('#privOff').textContent = off() ? 'Count my visits again' : 'Don’t count my visits'; };
+  $$('[data-priv]').forEach(b => b.onclick = () => { show(); $('#privNote').textContent = ''; openBox($('#priv')); $('#priv').scrollTop = 0; });
+  $('#privX').onclick = () => $('#priv').close();
+  $('#privOff').onclick = () => {
+    const stop = !off(); let saved = true;
+    try { stop ? localStorage.setItem('gwl-me', '1') : localStorage.removeItem('gwl-me'); } catch { saved = false; }
+    window['ga-disable-' + GA_ID] = stop;   // Google's own off switch, works at once
+    if (stop) document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(c => /^_ga/.test(c)).forEach(c => ['', ';domain=' + location.hostname, ';domain=.' + location.hostname].forEach(d => { document.cookie = c + '=;path=/;max-age=0' + d; }));
+    show(); $('#privNote').textContent = !saved ? 'Off for now. This browser won’t let us remember it for next time.' : stop ? 'Done. Visits on this device are no longer counted.' : 'Visits on this device are counted again.';
+  };
+}
+
+/* ==================== GOOGLE ANALYTICS 4 ====================
+   THE ID: the Measurement ID goes between the quotes in GA_ID below. It comes from Google Analytics:
+     Admin > Data streams > Guy With Ladder website. Put G-XXXXXXXXXX back to turn all of this off.
+   KEEP "Enhanced measurement" OFF in that same stream. (Links that open a filled-in email hold the customer's details.)
+   WATCH EVENTS LIVE: open the site with ?ga_debug=1 added. Events show in Admin > DebugView, and in the
+     browser console (F12).
+   TO SEE EXTRA DETAILS in reports: Admin > Custom definitions > add event_label, last_field, service_type,
+     has_photos, utm_source, utm_medium and utm_campaign.
+   PRIVACY: only fixed words and counts are sent, never anything typed into the form. Ad features are off.
+   GA4 does set its own first-party cookies. Your own device is left out after opening the site with ?me=1.
+   ============================================================ */
+const GA_ID = 'G-FJY2EN78S3';
+try {
+  const q = new URLSearchParams(location.search), debug = q.get('ga_debug') === '1';
+  const mem = (k, v) => { try { return v === undefined ? sessionStorage.getItem('gwl-ga-' + k) : sessionStorage.setItem('gwl-ga-' + k, v); } catch { return null; } };
+  let mine = false; try { mine = !!localStorage.getItem('gwl-me'); } catch {}
+  // Campaign tags from the link they came in on, kept for this visit. Anything that could be an email or phone number is dropped.
+  const utm = {};
+  ['utm_source', 'utm_medium', 'utm_campaign'].forEach(k => {
+    const v = (q.get(k) || '').trim().slice(0, 60);
+    if (v && /^[\w .+-]+$/.test(v) && v.replace(/[ .+-]/g, '').search(/\d{7}/) < 0) mem(k, v);
+    const kept = mem(k); if (kept) utm[k] = kept;
+  });
+  if (/^G-[A-Z0-9]{6,}$/.test(GA_ID) && GA_ID !== 'G-XXXXXXXXXX' && ((location.hostname === 'nmcg46.github.io' && !navigator.webdriver && !mine) || debug)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'granted'});
+    gtag('js', new Date());
+    const tags = new URLSearchParams(utm).toString();   // the address goes out with the campaign tags only
+    gtag('config', GA_ID, {allow_google_signals:false, allow_ad_personalization_signals:false, page_location:location.origin + location.pathname + (tags ? '?' + tags : ''), ...(debug && {debug_mode:true})});
+    const load = () => setTimeout(() => { const el = document.createElement('script'); el.async = true; el.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.append(el); }, 1000);
+    if (document.readyState === 'complete') load(); else addEventListener('load', load);
+  }
+  const track = (name, params) => {
+    try {
+      const p = {...params, ...utm};
+      if (debug) console.log('[analytics]', name, JSON.stringify(p));
+      if (typeof window.gtag === 'function') gtag('event', name, p);
+    } catch {}
+  };
+  const safe = fn => e => { try { fn(e); } catch {} };
+  const once = (key, fn) => { if (!mem(key)) { mem(key, '1'); fn(); } };   // once per visit
+  const services = () => $$('#chips input:checked').map(i => i.value).join(', ') || 'none';
+
+  // Form: started, how far they got, sent, left unfinished
+  const FIELDS = {name:'name', phone:'phone', email:'email', street:'address', town:'town', zip:'zip', contact_preference:'contact_preference', service:'service', specialty_details:'specialty_details', property_type:'property_type', stories:'stories', walkout:'walkout', photos:'photos', message:'details'};
+  let last = '', told = '', handed = false;
+  const touch = safe(e => {
+    const f = FIELDS[e.target.name || e.target.id]; if (!f) return;
+    last = f; handed = false;
+    once('started', () => track('quote_form_started', {event_category:'quote_form', event_label:f}));
+  });
+  form.addEventListener('focusin', touch); form.addEventListener('input', touch);
+  const milestone = (label, more) => once('step-' + label, () => track('quote_form_step', {event_category:'quote_form', event_label:label, ...more}));
+  $('#chips').addEventListener('change', safe(e => { if (e.target.checked) milestone('service_selected', {service_type:e.target.value}); }));
+  locBtn.addEventListener('click', safe(() => { last = 'address'; milestone('address_helper'); }));
+  list.addEventListener('click', safe(() => milestone('address_suggestion')));
+  new MutationObserver(safe(() => { if (step > 1) milestone('reached_step_' + step); })).observe($('#stepH'), {childList:true, characterData:true, subtree:true});
+  let photosSeen = 0;
+  const photosAdded = safe(() => { if (PHOTOS.length > photosSeen) { last = 'photos'; track('photo_uploaded', {event_category:'quote_form', event_label:'photos_attached', value:PHOTOS.length, photo_count:PHOTOS.length}); } photosSeen = PHOTOS.length; });
+  pin.addEventListener('click', () => { photosSeen = PHOTOS.length; }); pin.addEventListener('change', photosAdded); drop.addEventListener('drop', photosAdded);
+  addEventListener('gwl-sent', safe(e => {
+    last = ''; mem('started', '');
+    track('quote_form_submitted', {event_category:'quote_form', event_label:e.detail.type, form_type:e.detail.type, service_type:services(), has_photos:e.detail.photos > 0 ? 'yes' : 'no', photo_count:e.detail.photos, value:1});
+  }));
+  document.addEventListener('visibilitychange', safe(() => {
+    if (document.visibilityState !== 'hidden' || !mem('started') || !last || last === told || handed || sending) return;
+    told = last;   // looking away twice on the same box is one event
+    track('quote_form_abandoned', {event_category:'quote_form', event_label:last, last_field:last, form_step:step, transport_type:'beacon'});
+  }));
+
+  // Calls, texts and emails, by where the link is
+  const PLACES = [['header', 'header_cta'], ['.hero', 'hero_cta'], ['.mbar', 'mobile_bar'], ['#contact', 'contact_card'], ['#fail', 'form_fallback'], ['#pick', 'form_fallback'], ['#ty', 'thank_you'], ['footer', 'footer']];
+  const engaged = new Set(), engage = label => { if (!engaged.has(label)) { engaged.add(label); track('gallery_or_review_engaged', {event_category:'trust', event_label:label}); } };
+  document.addEventListener('click', safe(e => {
+    const t = e.target, a = t.closest('a[href^="sms:"],a[href^="tel:"],a[href^="mailto:"]');
+    if (a) {
+      const place = (PLACES.find(x => a.closest(x[0])) || [, 'other'])[1]; if (place === 'form_fallback') handed = true;
+      track('direct_contact_click', {event_category:'contact', event_label:place, method:{s:'text', t:'call', m:'email'}[a.getAttribute('href')[0]], transport_type:'beacon'});
+    } else if (t.closest('#picks [data-m]')) handed = true;
+    else if (t.closest('#sendAlt')) { if (!check().length) { handed = true; track('direct_contact_click', {event_category:'contact', event_label:'form_text_instead', method:'text', transport_type:'beacon'}); } }
+    else if (t.closest('#gal [data-i]')) engage('photo_lightbox');
+    else if (t.closest('a[href*="/local/writereview"]')) engage('leave_review');
+    else if (t.closest('a[href*="/local/reviews"]')) engage('google_reviews');
+    else if (t.closest('#revP,#revN,#revList')) engage('review_cards');
+  }), true);
+  // These links hold the customer's own details, so their clicks stop here and Google's automatic link tracking never sees them
+  ['#picks', '#mapBox'].forEach(id => ['click', 'auxclick', 'mousedown', 'mouseup'].forEach(ev => $(id).addEventListener(ev, e => e.stopPropagation())));
+
+  // How far down the page: 25, 50, 75 and 90%, once per page load
+  const marks = [25, 50, 75, 90]; let waiting = false;
+  const depth = safe(() => {
+    waiting = false;
+    const room = document.documentElement.scrollHeight - innerHeight, at = room > 0 ? scrollY / room * 100 : 0;
+    while (marks.length && at >= marks[0]) { const m = marks.shift(); track('scroll_depth', {event_category:'engagement', event_label:m + '%', value:m}); }
+    if (!marks.length) removeEventListener('scroll', onScroll);
+  });
+  const onScroll = () => { if (!waiting) { waiting = true; setTimeout(depth, 250); } };
+  addEventListener('scroll', onScroll, {passive:true});
 } catch {}
 
 /* ---------- Show the page straight away; photos further down load as they are reached ---------- */
