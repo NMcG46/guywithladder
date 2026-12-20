@@ -679,6 +679,12 @@ footer{padding:44px 0 28px}.foot{gap:28px}.foot-bot{margin-top:26px}
 }
 @media(min-width:2200px){html{font-size:19px}.wrap{width:1520px}.map{height:640px}}
 @media(min-width:3000px) and (min-height:1700px){html{font-size:24px}.wrap{width:1900px}.map{height:800px}.js.scenes main>section{background-position:right max(-40px,calc(50vw - 1260px)) top 110px}}
+/* ---- Quick callback and the line above the send button ---- */
+.cb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 18px;padding:14px 16px;border:1px solid var(--line-d);border-radius:14px}
+.cb p{flex:1 1 12rem;margin:0;font-size:.95rem;line-height:1.4;font-weight:600;color:var(--muted)}.cb b{display:block;color:var(--text);font-size:1.05rem}
+.cb .btn{min-height:48px}.cb .btn[disabled]{opacity:.75;cursor:default}
+.consent{margin:10px 0 0}
+@media(max-width:560px){.cb .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -915,6 +921,10 @@ footer{padding:44px 0 28px}.foot{gap:28px}.foot-bot{margin-top:26px}
           <div class="field"><label class="lbl" for="name">Name</label><input id="name" name="name" required autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="First and last name" aria-describedby="nameErr"><p class="err" id="nameErr" aria-live="polite"></p></div>
           <div class="field"><label class="lbl" for="phone">Phone <span class="opt">phone or email</span></label><input id="phone" name="phone" type="tel" inputmode="tel" aria-describedby="phoneErr" autocomplete="tel" enterkeyhint="next" placeholder="(734) 555-0199"><p class="err" id="phoneErr" aria-live="polite"></p></div>
         </div>
+        <div class="cb" id="cb">
+          <p><b>Quick callback</b>Just your name and phone number, one tap.</p>
+          <button type="button" class="btn btn-line" id="cbBtn">Call me back</button>
+        </div>
 
         <div class="field">
           <label class="lbl" for="email">Email <span class="opt">optional</span></label>
@@ -991,6 +1001,7 @@ footer{padding:44px 0 28px}.foot{gap:28px}.foot-bot{margin-top:26px}
         </div>
         </div>
 
+        <p class="hint consent">Your request is only sent to us when you tap Send my request or Call me back. We never share it.</p>
         <div class="fbar" id="sendBtns">
           <p class="status" id="status" aria-live="polite">Enter your name and a phone number or email to continue.</p>
           <div class="fbtns">
@@ -1872,6 +1883,40 @@ form.addEventListener('submit', async e => {
   if (ok) { thanks(first, pref, '', 'sent', n, missed); sentDone = true; $('#saved').hidden = true; refresh(); return forget(); }
   save(); showFail(subject, text, em, files, slow);
 });
+
+// Quick callback: name and phone only. Same sender and same backup choices as the full request; the rest of the form is left alone.
+const cbBtn = $('#cbBtn');
+const cbReset = () => { if (!sending) { cbBtn.disabled = false; cbBtn.textContent = 'Call me back'; } };
+[form.elements.name, phone].forEach(el => el.addEventListener('input', cbReset));
+$('#clearYes').addEventListener('click', cbReset);
+cbBtn.onclick = async () => {
+  if (sending) return;
+  const name = form.elements.name.value.trim(), ph = phone.value.trim(), digits = ph.replace(/\D/g, '').length;
+  const bad = [!name && ['name', 'Enter your name, like Sam Smith.'], digits < 10 && ['phone', 'Enter a 10-digit phone number including area code, like (734) 555-0199.']].filter(Boolean);
+  if (bad.length) {
+    bad.forEach(([id, msg]) => { $('#' + id + 'Err').textContent = msg; $('#' + id).classList.add('invalid'); $('#' + id).setAttribute('aria-invalid', true); });
+    return $('#' + bad[0][0]).focus();
+  }
+  const call = form.querySelector('input[name=contact_preference][value=Call]');
+  if (!call.checked) { call.checked = true; call.dispatchEvent(new Event('change', {bubbles:true})); }
+  const subject = 'Callback request from ' + name, text = `Callback request\nName: ${name}\nPhone: ${ph}\nReach me by: Call`;
+  let ok = false, slow = SEND_URL ? false : 'choose';
+  if (SEND_URL && !$('#honey').value) {
+    sending = true; cbBtn.disabled = true; cbBtn.textContent = 'Sending…'; busy = 'Sending your callback request. Keep this page open.'; refresh();
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+    try {
+      const r = await fetch(SEND_URL, {method:'POST', signal:c.signal, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({_subject:subject, Request:'Quick callback', Name:name, Phone:ph, 'Reach me by':'Call'})});
+      ok = r.ok && String((await r.json()).success) === 'true';   // anything else counts as not sent
+    } catch (err) { slow = err.name === 'AbortError'; }
+    clearTimeout(t); sending = false; busy = ''; refresh();
+  }
+  save(); cbReset();
+  if (!ok) return showFail(subject, text, '', [], slow);
+  cbBtn.disabled = true; cbBtn.textContent = 'Callback requested';   // until the name or number changes
+  thanks(name.split(' ')[0], 'Call', '', 'sent', 0, []);
+  $('#tyLead').textContent = 'Your callback request is sent.';
+  $('#tySteps').innerHTML = `<li><div><b>We call you</b><span>At ${esc(ph)}.</span></div></li><li><div><b>You tell us about the job</b><span>Want to add details or photos now? Tap Done and fill in the rest of the form.</span></div></li>`;
+};
 
 const fail = $('#fail');
 function showFail(subject, text, em, files, why){   // why: 'choose' (no sender set up), true (no answer) or false (refused)
